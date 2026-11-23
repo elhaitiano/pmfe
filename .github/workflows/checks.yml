@@ -12,6 +12,7 @@ jobs:
       - run: docker compose build
       - run: docker compose run --rm --no-deps -e PMF_DATA_DIR=/tmp/pmfe-ci backend python manage.py check
       - run: docker compose run --rm --no-deps -e PMF_DATA_DIR=/tmp/pmfe-ci backend python manage.py makemigrations --check --dry-run
+      - run: docker compose run --rm --no-deps -e PMF_DATA_DIR=/tmp/pmfe-ci backend python manage.py test training.test_360_readiness training.test_evaluation_profile training.test_competencies
       - run: docker compose run --rm --no-deps -e PMF_DATA_DIR=/tmp/pmfe-ci backend python manage.py test training.test_docker_pdf training.test_formation_surveys training.test_formation_survey_workflow training.test_attendance_excel training.test_edit_navigation training.test_home_card_values
   functional:
     runs-on: ubuntu-latest

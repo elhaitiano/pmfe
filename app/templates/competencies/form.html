@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block heading %}{{ title|upper }}{% endblock %}
+{% block heading %}{{ title }}{% endblock %}
 {% block content %}
 <section class="content p-10 space-y-6">
   {% include 'evaluation_nav.html' with employee=cycle.employee %}
@@ -49,6 +49,8 @@
         <button class="gf-btn mt-4">Guardar</button>
         {% if cycle %}
         <a class="gf-btn alt" href="{% url 'cycle_detail' cycle.pk %}">Voltar ao ciclo</a>
+        {% elif employee %}
+        <a class="gf-btn alt" href="{% url 'evaluation_profile' employee.pk %}">Voltar ao mapa do técnico</a>
         {% else %}
         <a class="gf-btn alt" href="{% url 'competency_index' %}">Voltar</a>
         {% endif %}

@@ -31,13 +31,21 @@
     root.querySelectorAll('[data-axis]').forEach(axis => {
       axis.classList.toggle('active', Number(axis.dataset.axis) === index + 1);
     });
-    if (detail && rows[index]) detail.textContent = rows[index].textContent.trim().replace(/\s+/g, ' ');
+    if (detail && rows[index]) detail.textContent = Array.from(rows[index].children).map(node=>node.textContent.trim().replace(/\s+/g,' ')).filter(Boolean).join(' · ');
   }
 
   rows.forEach((row, index) => row.addEventListener('click', () => {
     stop();
     select(index);
   }));
+  rows.forEach((row,index)=>row.addEventListener('mouseenter',()=>{stop();select(index);}));
+  root.querySelectorAll('[data-radar-pick]').forEach(dot=>{
+    const pick=()=>{stop();select(Number(dot.dataset.radarPick));};
+    dot.addEventListener('click',pick);
+    dot.addEventListener('mouseenter',pick);
+    dot.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();pick();}});
+  });
+  root.addEventListener('keydown',event=>{if(event.key==='Escape'){stop();select(-1);if(detail)detail.textContent='Visão global das competências.';}});
   if (cycle && previous) cycle.addEventListener('change', () => { previous.value = 'none'; });
   if (!controls || !rows.length) return;
   controls.hidden = false;

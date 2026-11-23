@@ -2007,11 +2007,14 @@
       "id": "competencias",
       "title": "38. Competências, 360° e desenvolvimento",
       "steps": [
-        "A partir dos acessos do módulo de Avaliação, consulte o catálogo de competências e os perfis funcionais.",
-        "Quando autorizado, configure as competências e os elementos de um ciclo de avaliação.",
-        "Associe os avaliadores e utilize os acessos de avaliação disponibilizados pela plataforma.",
-        "Os participantes consultam as tarefas disponíveis em Minhas avaliações, conforme o respectivo acesso.",
-        "Registe e acompanhe acções de desenvolvimento pelos formulários existentes e consulte os indicadores efectivamente disponíveis."
+        "Em Gestão de Formações → Avaliação, seleccione o técnico e abra Mapa de competências · Visão 360°. Sem ciclos, o ecrã apresenta os quatro passos de preparação, sem acrescentar notas demonstrativas.",
+        "Seleccione Configurar competências e função. Registe as competências e o perfil da função; associe as competências ao perfil, com níveis esperados de 1 a 5 e pesos relativos. A validação das regras exige responsável RH e data.",
+        "No mapa do técnico, seleccione Preparar avaliação 360º. O trabalhador fica seleccionado. Escolha o perfil, o momento, o período e, quando aplicável, a sua participação ou grupo. Confira os pesos dos tipos de avaliador: devem somar exactamente 100%; os valores propostos no formulário precisam de confirmação institucional.",
+        "Guarde o ciclo e abra Contas e autorizações. Associe contas activas aos tipos de avaliador e autorize-as expressamente. Havendo peso para colegas, são necessários pelo menos três colegas distintos. Cada tipo com peso positivo precisa de avaliadores autorizados.",
+        "Confirme e abra o ciclo. Cada avaliador entra com a sua própria conta em Minhas avaliações, selecciona o técnico e marca por clique uma nota entre 1 e 5. Não observado fica sem nota; não representa zero. Pode guardar rascunho antes de entregar a resposta.",
+        "O responsável acompanha o número de respostas entregues no mapa e no ciclo, sem consultar notas ou comentários individuais. Feche o ciclo apenas depois de conferir as entregas: o fecho é definitivo e impede novas respostas.",
+        "Regresse ao mapa. Com cobertura suficiente, o radar apresenta resultados, metas, pontos fortes e lacunas. Para um radar são necessárias pelo menos três competências; com menos competências consulte a tabela. Seleccione uma linha ou ponto para explorar a competência, ou Visão 360° para percorrer as dimensões. A tecla Escape regressa à visão global; com movimento reduzido, o avanço é manual.",
+        "Para comparar avaliações, escolha um ciclo anterior compatível. A comparação exige a mesma função, competências, descrições, metas e pesos. Utilize as lacunas divulgáveis para planear e acompanhar acções de desenvolvimento."
       ],
       "important": "A aplicação não envia automaticamente mensagens externas por estes passos. Resultados de formação não demonstram, por si só, impacto no trabalho.",
       "example_case": {

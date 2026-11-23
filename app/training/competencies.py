@@ -9,7 +9,7 @@ from django.core.paginator import Paginator
 from django.db import transaction, IntegrityError
 from django.db.models import F, Q
 from django.forms import inlineformset_factory, model_to_dict
-from django.http import HttpResponse
+from django.http import HttpResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from .forms import StyledModelForm
@@ -110,7 +110,7 @@ class ResponseForm(forms.Form):
             name = f'item_{item.pk}'
             self.fields[name] = forms.IntegerField(label='Nota (1–5)', required=False, min_value=1, max_value=5,
                 initial=previous.score if previous else None,
-                widget=forms.NumberInput(attrs={'class': 'gf-field','min':1,'max':5}))
+                widget=forms.RadioSelect(choices=[('', 'Não observado')]+[(n,str(n)) for n in range(1,6)],attrs={'class':'competency-score-options'}))
             self.fields[name + '_comment'] = forms.CharField(label='Comentário privado', required=False, max_length=5000,
                 initial=previous.comment if previous else '', widget=forms.Textarea(attrs={'class':'gf-field','rows':3}))
             self.rows.append((item, self[name], self[name + '_comment']))
@@ -207,7 +207,16 @@ def cycle_edit(request, pk=None):
         return conflict()
     before = model_to_dict(cycle)
     data = request.POST if request.method == 'POST' else None
-    form = CycleForm(data, instance=cycle, initial={'revision':cycle.revision})
+    initial={'revision':cycle.revision}
+    employee=None
+    if not pk and request.method=='GET' and request.GET.get('employee'):
+        if not request.GET['employee'].isdecimal():raise Http404
+        employee=get_object_or_404(Employee,pk=request.GET['employee'])
+        initial['employee']=employee.pk
+    form = CycleForm(data, instance=cycle, initial=initial)
+    if employee:
+        form.fields['training'].queryset=Training.objects.filter(employee=employee)
+        form.fields['group'].queryset=TrainingGroup.objects.filter(enrollments__employee=employee,enrollments__state='Activa').distinct()
     if request.method == 'POST' and form.is_valid():
         with transaction.atomic():
             if pk and EvaluationCycle.objects.filter(pk=pk, revision=form.cleaned_data['revision'], state='draft').update(revision=F('revision')+1) != 1:
@@ -217,7 +226,7 @@ def cycle_edit(request, pk=None):
             obj.save()
             record(request,'CYCLE_CONFIG',f'Ciclo #{obj.pk}; motivo: {form.cleaned_data["reason"]}; BEFORE {before}; AFTER {model_to_dict(obj)}')
         return redirect('cycle_detail', pk=obj.pk)
-    return form_page(request, 'Preparar ciclo 360°', form, cycle=cycle if cycle.pk else None)
+    return form_page(request, 'Preparar ciclo 360°', form, cycle=cycle if cycle.pk else None, employee=employee)
 
 
 @login_required

@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import Http404
 from django.shortcuts import get_object_or_404, render
 from .models import Employee
+from .competency_models import Competency, RoleProfile
 from .competencies import managed_cycles
 from .competency_services import cycle_results
 from .indicators import analyse_indicators
@@ -36,6 +37,12 @@ def radar_geometry(items, previous=None):
         axes.append({'number':i+1,'name':item['name'],'x':f'{x:.2f}','y':f'{y:.2f}',
             'lx':f'{lx:.2f}','ly':f'{ly:.2f}',
             'dx':f'{dot[0]:.2f}' if dot else None,'dy':f'{dot[1]:.2f}' if dot else None})
+        words=item['name'].split();lines=[];line=''
+        for word in words:
+            if line and len(line+' '+word)>20:lines.append(line);line=word
+            else:line=(line+' '+word).strip()
+        if line:lines.append(line)
+        axes[-1]['lines']=lines
     return {'axes':axes,'rings':[polygon([level]*len(items)) for level in range(1,6)],
         'target':polygon([item['expected'] for item in items]),
         'current':polygon([item['score'] for item in items]) if all(i['score'] is not None for i in items) else None,
@@ -77,13 +84,21 @@ def profile(request, pk):
         scores={i['id']:i['score'] for i in comparison['result']['items']}
         previous_scores=[scores[i.pk] for i in comparison['cycle'].items.order_by('competency_id')]
     for index,item in enumerate(items):
+        item['percent']=item['score']*20 if item['score'] is not None else None
         item['previous']=previous_scores[index] if previous_scores is not None else None
         item['delta']=item['score']-item['previous'] if item['score'] is not None and item['previous'] is not None else None
     trainings=list(employee.trainings.select_related('evaluation','reaction').all())
     metrics=analyse_indicators(trainings)
+    setup={'competencies':Competency.objects.filter(active=True).count(),
+        'roles':RoleProfile.objects.filter(active=True).count()}
+    progress=None
+    if selected:
+        raters=selected['cycle'].raters.filter(authorized=True)
+        progress={'expected':raters.count(),'submitted':raters.filter(submitted_at__isnull=False).count()}
     response=render(request,'evaluation_profile.html',{'employee':employee,'history':history,
         'selected':selected,'comparison':comparison,'previous_options':eligible_previous,
         'items':items,'radar':radar_geometry(items,previous_scores),'trainings':trainings,'metrics':metrics,
+        'setup':setup,'progress':progress,
         'strengths':[i for i in items if i['score'] is not None and i['score']>=i['expected']],
         'gaps':[i for i in items if i['gap'] is not None and i['gap']>0]})
     response['Cache-Control']='private, no-store'

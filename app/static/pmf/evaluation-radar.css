@@ -1,4 +1,41 @@
-/* Uses the original evaluation layout and palette already in platform-original.css. */
+/* Competency evaluation, using the approved EPAL light palette. */
+#viewAvaliacao .profile-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#viewAvaliacao .profile-steps{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0;padding:0}
+#viewAvaliacao .profile-steps li{padding:17px;border:1px solid #d9e8f7;border-radius:14px;background:linear-gradient(135deg,#f5fbff,#fff);display:flex;flex-direction:column;gap:9px}
+#viewAvaliacao .profile-steps strong{color:#003366;font-size:14px}
+#viewAvaliacao .profile-steps span{color:#60748b;font-size:13px}
+#viewAvaliacao .profile-steps a{font-weight:600;color:#0064cf;font-size:13px}
+#viewAvaliacao .profile-help{margin-top:12px}
+#viewAvaliacao summary{cursor:pointer;color:#0064cf;font-size:13px}
+#viewAvaliacao details p{margin-top:10px;color:#60748b;font-size:13px}
+#viewAvaliacao .eval-layout{grid-template-columns:minmax(0,1.6fr) minmax(260px,.85fr)}
+#viewAvaliacao .eval-radar-wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding:24px 18px}
+#viewAvaliacao .eval-panel-head{gap:12px;flex-wrap:wrap}
+#viewAvaliacao .profile-comp-description{display:none}
+#viewAvaliacao .profile-comp.active .profile-comp-description{display:block;color:#60748b}
+#viewAvaliacao .profile-score-track{grid-column:1/-1;height:6px;border-radius:9px;background:#e5eef8;overflow:hidden}
+#viewAvaliacao .profile-score-track>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#35dab6,#0064cf)}
+#viewAvaliacao .profile-radar-centre{fill:#fff;stroke:#b8dcf3;stroke-width:1.5}
+html.epal-reference #viewAvaliacao .profile-radar-score{fill:#003366!important;font-size:25px;font-weight:800}
+html.epal-reference #viewAvaliacao .profile-radar-scale{fill:#60748b!important;font-size:10px}
+#viewAvaliacao .profile-radar-dot{cursor:pointer;stroke:white;stroke-width:2}
+#viewAvaliacao .profile-radar-dot:focus{outline:none;stroke:#0064cf;stroke-width:4}
+html.epal-reference #viewAvaliacao .profile-radar-axis.active{stroke:#0064cf!important;stroke-width:2}
+html.epal-reference #viewAvaliacao .profile-radar-dot.active{stroke:#0064cf;stroke-width:3}
+#viewAvaliacao .profile-comp{transition:background .2s,transform .2s;border-radius:10px}
+#viewAvaliacao .comp-list{padding:0;min-width:0}
+#viewAvaliacao .profile-comp{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:12px 10px;font-size:13px;line-height:1.4}
+#viewAvaliacao .profile-comp strong{white-space:nowrap;font-size:14px}
+#viewAvaliacao .profile-comp .comp-meta{grid-column:1/-1;color:#60748b;font-size:11px}
+#viewAvaliacao .comp-detail{min-height:0;font-size:12px;line-height:1.5;padding:12px}
+#viewAvaliacao table{width:100%}
+#viewAvaliacao .profile-comp:hover{background:#f0f8ff;transform:translateY(-2px)}
+.competency-response .competency-score-options{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.competency-response .competency-score-options label{display:flex;gap:8px;align-items:center;padding:12px 16px;border:1px solid #c9e1f6;border-radius:12px;background:#fff;cursor:pointer;color:#003366;transition:transform .2s,box-shadow .2s}
+.competency-response .competency-score-options label:has(input:checked){border-color:#0064cf;background:#eaf8ff;box-shadow:0 0 0 2px #0064cf18}
+.competency-response .competency-score-options label:hover{transform:translateY(-2px);box-shadow:0 5px 14px #00336615}
+@media(max-width:1250px){#viewAvaliacao .eval-layout{grid-template-columns:1fr}#viewAvaliacao .profile-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#viewAvaliacao .eval-radar-wrap,#viewAvaliacao .profile-steps{grid-template-columns:minmax(0,1fr)}#viewAvaliacao .eval-hero{padding:22px}#viewAvaliacao .profile-actions .gf-btn{white-space:normal}}
 #viewAvaliacao [data-radar-controls][hidden] {
   display: none;
 }
@@ -69,6 +106,8 @@
   text-align: left;
 }
 @media (prefers-reduced-motion: reduce) {
+  .competency-response .competency-score-options label,
+  #viewAvaliacao .profile-comp,
   #viewAvaliacao .radar-svg,
   #viewAvaliacao .eval-card {
     transition: none;

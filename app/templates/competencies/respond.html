@@ -1,7 +1,9 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'pmf/evaluation-radar.css' %}?v=360-20261123">{% endblock %}
 {% block heading %}Resposta privada 360°{% endblock %}
 {% block content %}
-<section class="content p-10 space-y-6">
+<section class="content p-10 space-y-6 competency-response">
   {% include 'evaluation_nav.html' %}
   <section class="gf-panel">
     <div class="gf-body space-y-4">
