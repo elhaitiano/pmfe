@@ -27,6 +27,8 @@ O backend inclui Python/Django, Waitress, os modelos de exportação, as fontes 
 
 ## Dados persistentes e privacidade
 
+Consulte também o [guia de operação, actualização e cópia de segurança](docs/OPERACAO_DOCKER.md).
+
 O volume Compose `database` guarda `/data`: SQLite, `secret.key`, índices privados, documentos e relatórios. O nome completo predefinido é `pmfe-principal_database`.
 
 O Git contém **código, testes, design, modelos vazios e imagens do manual com identificadores ocultados**. Não contém a base dos funcionários, credenciais, certificados pessoais, anexos privados ou cópias operacionais de segurança. Esses dados são transferidos por procedimento privado e nunca por commit.
