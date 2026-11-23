@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static %}
 {% block extra_styles %}<link rel="stylesheet" href="{% static 'pmf/historical-regularization.css' %}">{% endblock %}
-{% block heading %}REGULARIZAÇÃO DO HISTÓRICO{% endblock %}
+{% block heading %}Regularização do histórico{% endblock %}
 {% block content %}
 <section class="historical-ui content p-10 space-y-6">
 {% if review_snapshot.report.certificate_folder_regularization %}{% with batch=review_snapshot.report.certificate_folder_regularization %}

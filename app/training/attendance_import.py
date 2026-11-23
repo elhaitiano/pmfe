@@ -91,7 +91,7 @@ def parse_file(content,group):
         official={}
         for person in Employee.objects.all():
             key=number(person.number)
-            if key in official:raise ValidationError('Há números mecanográficos ambíguos no cadastro. Contacte o administrador.')
+            if key in official:raise ValidationError('Há números mecanográficos ambíguos no registo. Contacte o administrador.')
             official[key]=person
         result=[];seen=set()
         common_reference=str(safe_cell(cfg['B7']) or '').strip()
@@ -102,7 +102,7 @@ def parse_file(content,group):
                 key=number(values[0])
                 if key in seen:raise ValidationError('Funcionário repetido no mesmo Excel.')
                 person=official.get(key)
-                if person is None:raise ValidationError('O número não pertence ao cadastro oficial. Não será criado um funcionário novo.')
+                if person is None:raise ValidationError('O número não pertence ao registo oficial. Não será criado um funcionário novo.')
                 if values[1] and canonical(values[1])!=canonical(person.name):raise ValidationError('O nome não corresponde ao número mecanográfico; confirme ou deixe o nome em branco.')
                 marks=[mark(safe_cell(sheet.cell(row_idx,positions[d]))) for d in expected]
                 if any(d>timezone.localdate() for d in expected):raise ValidationError('Não registe presenças ou ausências em dias futuros.')
@@ -142,7 +142,7 @@ def preview(user,group,payload):
     if payload['group']!=group.pk or payload['course']!=group.course_id or payload['dates']!=[d.isoformat() for d in dates(group)]:raise ValidationError('O grupo mudou. Volte a importar o Excel.')
     new,same=validate_existing(group,payload)
     known=dict(Employee.objects.filter(pk__in=[r['employee'] for r in payload['rows']]).values_list('pk','name'))
-    if len(known)!=len(payload['rows']):raise ValidationError('O cadastro mudou. Volte a importar.')
+    if len(known)!=len(payload['rows']):raise ValidationError('O registo mudou. Volte a importar.')
     items=[{'name':known[r['employee']],'number':r['number'],**row_facts(r,payload['hours'])} for r in payload['rows']]
     signed={'user':user.pk,'identity':identity(group),'digest':payload['digest']}
     return {'items':items,'new':len(new),'unchanged':len(same),'hours':payload['hours'],'certificates':sum(r['certificate'] is True for r in payload['rows']),'token':signing.dumps(signed,salt=SALT,compress=True)}
@@ -161,7 +161,7 @@ def apply(user,group_id,payload,token):
         if signed['identity']!=identity(group):raise ValidationError('O grupo mudou após a pré-visualização. Volte a importar.')
         new,same=validate_existing(group,payload);validate_group(group)
         official={p.pk:p for p in Employee.objects.filter(pk__in=[r['employee'] for r in payload['rows']])}
-        if len(official)!=len(payload['rows']):raise ValidationError('Um funcionário deixou de pertencer ao cadastro oficial.')
+        if len(official)!=len(payload['rows']):raise ValidationError('Um funcionário deixou de pertencer ao registo oficial.')
         if Decimal(payload['hours'])!=group.hours_per_day:
             from .scheduling import save_group
             values={k:getattr(group,k) for k in ['start','end','provider','location','capacity','break_hours','start_time','end_time','centre','room','planning_confirmation']}

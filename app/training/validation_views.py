@@ -11,7 +11,7 @@ from django.db import OperationalError
 from django.core import signing
 from . import data_validation as service
 
-LABELS={'identity':'Identidade','roster':'Cadastro actual','category':'Categoria profissional','function':'Função exercida','participation':'Participação documental','attendance':'Assiduidade','completion':'Conclusão','evaluation':'Avaliação','issued':'Emissão','learner_delivered':'Entrega ao formando','hr_delivered':'Entrega aos RH'}
+LABELS={'identity':'Identidade','roster':'Registo actual','category':'Categoria profissional','function':'Função exercida','participation':'Participação documental','attendance':'Assiduidade','completion':'Conclusão','evaluation':'Avaliação','issued':'Emissão','learner_delivered':'Entrega ao formando','hr_delivered':'Entrega aos RH'}
 class DecisionForm(forms.Form):
     dimension=forms.ChoiceField(label='Informação a verificar')
     state=forms.ChoiceField(label='Estado',choices=list(service.STATES.items()))

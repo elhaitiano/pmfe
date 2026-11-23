@@ -24,7 +24,7 @@
       </p>
     </article>
     {% endfor %}
-  </section><section class="epal-graphs"><article class="exec-glass-box epal-evolution-card">
+  </section>{% include 'formation_surveys/dashboard_strip.html' %}<section class="epal-graphs"><article class="exec-glass-box epal-evolution-card">
       <div class="exec-panel-heading">
         <h3>
           <span class="material-symbols-outlined text-secondary">monitoring</span>{{ timeline_title }}
@@ -82,7 +82,7 @@
           <title>
             {{ segment.label }} — {{ segment.value|floatformat:1 }} horas
           </title>
-          </circle></a>{% endif %}{% endfor %}<text x="60" y="60" text-anchor="middle" class="exec-donut-total">{% if stats.verified_hours_records %}{{ stats.hours|floatformat:0 }}{% else %}Sem registo{% endif %}</text><text x="60" y="72" text-anchor="middle" class="exec-donut-unit">HORAS</text></svg><small>Horas verificadas de participantes</small>
+          </circle></a>{% endif %}{% endfor %}<text x="60" y="60" text-anchor="middle" class="exec-donut-total">{% if stats.verified_hours_records %}{{ stats.hours|floatformat:0 }}{% else %}Sem registo{% endif %}</text><text x="60" y="72" text-anchor="middle" class="exec-donut-unit">Horas</text></svg><small>Horas verificadas de participantes</small>
           <div class="exec-donut-mini">
             <span>Conclusão<strong>{% if completion_rate is None %}—{% else %}{{ completion_rate|floatformat:1 }}%{% endif %}</strong></span><span>Formadores<strong>{{ trainers }}</strong></span>
           </div>

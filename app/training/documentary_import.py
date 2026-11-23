@@ -61,19 +61,19 @@ def prepare_package(folder):
             admission_date=parse_date(r.get('Data de admissão')), source_data=r,
         )
     if not employees:
-        raise ValueError('O cadastro oficial não pode estar vazio.')
+        raise ValueError('O registo oficial não pode estar vazio.')
     # The verified source defines the roster size; an old total is not a rule.
     manifest=json.loads((Path(folder)/'MANIFESTO.json').read_text(encoding='utf-8'))
     entry=next(e for e in manifest if e['file']=='CADASTRO_EPAL.json')
     declared=entry.get('rows',entry.get('row_count'))
     if declared is not None and len(employees)!=declared:
-        raise ValueError('O total do cadastro não corresponde ao manifesto verificado da fonte.')
+        raise ValueError('O total do registo não corresponde ao manifesto verificado da fonte.')
     records, seen = [], set()
     for table, kind in TABLES.items():
         for r in tables[table]:
             number = r.get('number')
             if number is not None and number not in employees:
-                raise ValueError('Registo fora do cadastro oficial: ' + str(number))
+                raise ValueError('Funcionário fora do registo oficial: ' + str(number))
             if kind != 'context' and number is None:
                 raise ValueError('Registo individual sem número mecanográfico.')
             if kind == 'attendance_assertion' and r.get('state') not in ('PRESENTE_DECLARADO', 'AUSENTE_DECLARADO'):
@@ -108,7 +108,7 @@ def import_package(folder, apply=False, preserve_legacy=False):
     with transaction.atomic():
         existing = {e.number: e for e in Employee.objects.all()}
         if set(existing) - set(employees) and not preserve_legacy:
-            raise ValueError('A base contém trabalhadores fora do cadastro; reconciliação necessária antes da carga.')
+            raise ValueError('A base contém trabalhadores fora do registo; reconciliação necessária antes da carga.')
         report['legacy_employees_preserved_outside_package'] = len(set(existing) - set(employees))
         for number, fields in employees.items():
             employee = existing.get(number)

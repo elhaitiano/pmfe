@@ -22,6 +22,8 @@ if database.exists():
         shutil.copytree(data / 'documents', snapshot / 'documents')
     if (data / 'secret.key').exists():
         shutil.copy2(data / 'secret.key', snapshot / 'secret.key')
+    if (data / 'private').exists():
+        shutil.copytree(data / 'private', snapshot / 'private')
 
 subprocess.run(['python', 'manage.py', 'migrate', '--noinput'], cwd='/app', check=True)
 os.chdir('/app')

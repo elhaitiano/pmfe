@@ -1,6 +1,6 @@
 {% load static %}
 <!doctype html>
-<html lang="pt" class="epal-reference">
+<html lang="pt-PT" class="epal-reference">
   <head>
     {% include 'favicon_links.html' %}
     <meta charset="utf-8">
@@ -13,7 +13,8 @@
     <link rel="stylesheet" href="{% static 'pmf/epal-reference.css' %}?v=20261116-1">
   <link rel="stylesheet" href="{% static 'pmf/epal-typography.css' %}?v=20261117-1">
   <link rel="stylesheet" href="{% static 'pmf/epal-light-controls.css' %}?v=20261117-1">
-  </head>
+  <link rel="stylesheet" href="{% static 'pmf/ui-language-ptpt.css' %}?v=20261123-1">
+</head>
   <body class="epal-print">{% include 'validation/notice.html' %}
     <div class="toolbar">
       <button id="printButton" onclick="window.print()">
@@ -28,7 +29,7 @@
             <img src="{% static 'pmf/epal-oficial.png' %}" alt="EPAL - Empresa Pública de Águas">
           </div>
           <div class="title">
-            FICHA INDIVIDUAL DO FORMANDO
+            Ficha individual do formando
           </div>
           <div class="filebox">
             <div>
@@ -38,7 +39,7 @@
         </div>
         <div class="section">
           <div class="section-title">
-            INFORMAÇÕES DO(A) FORMANDO(A)
+            Informações do(a) formando(a)
           </div>
           <div class="profile">
             <div class="photo-wrap" aria-label="{{ employee.name }}">
@@ -68,7 +69,7 @@
           <div class="cards">
             <div class="card">
               <div class="card-half">
-                <div class="card-title"> 1. HORAS FREQUENTADAS</div>
+                <div class="card-title"> 1. horas frequentadas</div>
                 <div class="card-value">
                   {% if stats.verified_hours_records %}{{ stats.hours|floatformat:0 }} H{% else %}Sem registo{% endif %}
                 </div>
@@ -77,7 +78,7 @@
               </div>
               <div class="card-half">
                 <div class="card-title">
-                  2. CERTIFICADOS OBTIDOS
+                  2. certificados obtidos
                 </div>
                 <div class="card-value">
                   {% if stats.certificate_obtained_known %}{{ stats.certificates_obtained }}{% else %}Sem registo{% endif %}
@@ -88,7 +89,7 @@
             <div class="card">
               <div class="card-half">
                 <div class="card-title">
-                  3. TOTAL FORMAÇÕES
+                  3. total formações
                 </div>
                 <div class="card-value">
                   {{ stats.total }}
@@ -98,7 +99,7 @@
               </div>
               <div class="card-half">
                 <div class="card-title">
-                  4. ASSIDUIDADE
+                  4. assiduidade
                 </div>
                 <div class="card-value">
                   {% if stats.attendance is not None %}{{ stats.attendance|floatformat:1 }}%{% else %}—{% endif %}
@@ -109,7 +110,7 @@
           </div>
           <div class="chart-box">
             <div class="chart-title">
-              DISTRIBUIÇÃO DE CARGA HORÁRIA
+              Distribuição de carga horária
             </div>
             <div class="chart-content">
               <canvas id="competencyChart" width="220" height="220" role="img" aria-label="Distribuição de horas por área de formação"></canvas>
@@ -131,7 +132,7 @@
         <div class="table-section">
           <table>
             <colgroup><col style="width:6%"><col style="width:34%"><col style="width:15%"><col style="width:11%"><col style="width:12%"><col style="width:9%"><col style="width:13%"></colgroup>
-            <thead><tr class="history-title-row"><th colspan="7">HIST&#211;RICO DE FORMA&#199;&#213;ES</th></tr><tr><th>ANO</th><th>FORMA&#199;&#195;O</th><th>FORMADOR(A)</th><th>CATEGORIA</th><th>PER&#205;ODO</th><th>HORAS</th><th>ASSIDUIDADE</th></tr></thead>
+            <thead><tr class="history-title-row"><th colspan="7">Hist&#211;rico de forma&#199;&#213;es</th></tr><tr><th>Ano</th><th>Forma&#199;&#195;o</th><th>Formador(a)</th><th>Categoria</th><th>Per&#205;odo</th><th>Horas</th><th>Assiduidade</th></tr></thead>
             <tbody>
               {% for t in trainings %}
               <tr>

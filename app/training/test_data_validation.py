@@ -192,6 +192,9 @@ class ValidationPolicyTests(TestCase):
 
 
     def test_worker_selector_same_population_search_and_separate_pending(self):
+        # Employee fixtures must not reuse the directory cached by another case.
+        from django.core.cache import cache
+        cache.clear()
         people=Employee.objects.bulk_create([Employee(number=f'SYNTH-D-{i:04}',name=f'Pessoa sintetica {i:04}') for i in range(1533)])
         raw=v.raw_records('employee')
         for i,e in enumerate(people):
@@ -207,7 +210,7 @@ class ValidationPolicyTests(TestCase):
             for scope,count in [('pending',16),('pending_historical',15),('pending_conflict',1)]:
                 response=self.client.get(reverse('employee_data_select'),{'scope':scope})
                 self.assertEqual(response.context['page'].paginator.count,count)
-                self.assertContains(response,'Cadastro actual:')
+                self.assertContains(response,'Registo actual:')
                 self.assertContains(response,'não altera estados')
             for q in ['SYNTH-D-0000','Pessoa sintetica 0000']:
                 self.assertEqual(self.client.get(reverse('home'),{'q':q}).context['page'].paginator.count,1)

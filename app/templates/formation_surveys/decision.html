@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% load static %}{% block heading %}{{ title }}{% endblock %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'pmf/formation-surveys.css' %}">{% endblock %}
+{% block content %}<section class="content p-10 space-y-6 fs-layout"><section class="gf-panel"><div class="gf-body"><h2>{{ title }}</h2><p>{{ survey.group.title }} · {{ survey.group.code }}</p>
+{% include 'formation_surveys/progress.html' %}{% for warning in progress.warnings %}<p role="status">{{ warning }}</p>{% endfor %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<div class="fs-actions"><button class="gf-btn">Confirmar</button><a class="gf-btn alt" href="{% url 'formation_survey_detail' survey.pk %}">Cancelar</a></div></form></div></section></section>{% endblock %}

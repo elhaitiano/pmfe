@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load static %}
-{% block heading %}CORRIGIR AVALIAÇÃO{% endblock %}
+{% block heading %}Corrigir avaliação{% endblock %}
 {% block extra_styles %}<link rel="stylesheet" href="{% static 'pmf/consultations.css' %}">{% endblock %}
 {% block content %}<section class="cr-page"><h2>{{ training.title }}</h2><p>{{ training.employee.number|unlocalize }} · {{ training.start|date:'d/m/Y' }} — {{ training.end|date:'d/m/Y' }} · Revisão {{ training.version|unlocalize }}</p>
 <article class="cr-panel"><h3>Resultado actual</h3><p>{% include 'evaluation_value.html' with t=training %}</p><details><summary>Original preservado</summary><p>{% if original %}{{ original.raw }} · {{ original.source_sheet }}{% for ref in original.source_refs %}<br>{{ ref }}{% endfor %}{% else %}Sem avaliação registada na fonte.{% endif %}</p></details></article>

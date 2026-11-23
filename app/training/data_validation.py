@@ -183,7 +183,7 @@ def context(request):
     review_kind='training' if can_review(request.user) else 'employee'
     result={'validation_enabled':True,'validation_can_review':can_review(request.user,review_kind),'validation_review_kind':review_kind}
     if employee:
-        labels={'identity':'Identidade','roster':'Cadastro actual','category':'Categoria profissional','function':'Função exercida'}
+        labels={'identity':'Identidade','roster':'Registo actual','category':'Categoria profissional','function':'Função exercida'}
         result['validation_employee_states']=[{'dimension':labels[d],**policy().decision('employee',employee,d)} for d in DIMENSIONS['employee']]
     return result
 

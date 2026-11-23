@@ -97,7 +97,7 @@ def render_report(data,report_id='Pré-visualização',actor=''):
         if logo.exists():c.drawImage(str(logo),18*mm,A4[1]-28*mm,width=50*mm,height=24*mm,mask='auto',preserveAspectRatio=True,anchor='c')
         c.setFillColor(BLUE);c.setFont('Exec',6)
         c.drawCentredString(43*mm,A4[1]-31*mm,'Empresa Pública de Água, EPAL - EP')
-        c.setFillColor(BLUE);c.setFont('ExecBold',10);c.drawRightString(A4[0]-18*mm,A4[1]-17*mm,'RELATÓRIO EXECUTIVO DE FORMAÇÃO')
+        c.setFillColor(BLUE);c.setFont('ExecBold',10);c.drawRightString(A4[0]-18*mm,A4[1]-17*mm,'Relatório executivo de formação')
         c.setFont('Exec',7);c.setFillColor(GREY);c.drawRightString(A4[0]-18*mm,A4[1]-23*mm,f"Gerado em {data['generated_at']:%d/%m/%Y %H:%M} - Luanda")
         c.setStrokeColor(TEAL);c.line(18*mm,A4[1]-33*mm,A4[0]-18*mm,A4[1]-33*mm)
     story=[para('Relatório Executivo','ExecTitle'),para(data['period_label'],'ExecHeading'),para(data['selected'].get('direction') or 'Visão geral - todas as direcções')]
@@ -162,5 +162,8 @@ def render_report(data,report_id='Pré-visualização',actor=''):
     story.append(para('A distribuição temporal é feita pela data de início; não é uma repartição diária das horas. O indicador de dias efectivos utiliza as datas diárias disponíveis nas importações, sem alterar esta agregação temporal. Cada grupo segue a identificação da grelha de actualização em lote.'))
     archive_note = 'Pré-visualização não arquivada. Utilize Gerar, arquivar e descarregar PDF para conservar o documento.' if report_id == 'Pré-visualização' else 'O arquivo conserva este PDF e os filtros utilizados, mesmo que os registos sejam corrigidos posteriormente.'
     story.append(para(f'Identificador: {report_id}. Responsável pela geração: {actor or "Utilizador autenticado"}. {archive_note}','ExecSmall'))
+    if data.get('formation_evaluation_export_allowed') and data.get('formation_evaluation',{}).get('received'):
+        survey=data['formation_evaluation'];story.extend([Spacer(1,14),para('Avaliação da Formação — questionário oficial','ExecHeading'),para(f"Fichas confirmadas: {survey['received']}; respostas válidas: {survey['valid_responses']}. Médias ponderadas por respostas; percentagens são conversões da escala /5.")])
+        story.append(table(['Dimensão','Respostas','Média /5'],[[d['title'],str(d['n']),fmt(d['average'])] for d in survey['dimensions']],[WIDTH*.65,WIDTH*.15,WIDTH*.2]))
     doc.build(story,onFirstPage=header,onLaterPages=header,canvasmaker=lambda *a,**kw:PagedCanvas(*a,**kw))
     return output.getvalue()

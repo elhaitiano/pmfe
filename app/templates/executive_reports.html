@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block heading %}
-CENTRO DE RELATÓRIOS{% endblock %}{% block extra_styles %}
+Centro de relatórios{% endblock %}{% block extra_styles %}
 <link rel="stylesheet" href="{% static 'pmf/dashboard.css' %}">
 {% endblock %}
 {% block content %}
@@ -39,7 +39,7 @@ CENTRO DE RELATÓRIOS{% endblock %}{% block extra_styles %}
         {% for field in filter_form %}
         <input type="hidden" name="{{ field.name|unlocalize }}" value="{{ field.value|default_if_none:''|unlocalize }}">{% endfor %}
         <button class="exec-button primary" type="submit">
-          <span class="material-symbols-outlined">archive</span>Gerar, arquivar e descarregar PDF
+          <span class="material-symbols-outlined">archive</span>Exportar, arquivar e descarregar PDF
         </button>
       </form>
       {% endif %}

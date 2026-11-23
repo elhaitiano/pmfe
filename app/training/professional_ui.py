@@ -106,37 +106,14 @@ def manual(request):
 @require_GET
 def manual_image(request,name):
     manual_access(request.user);data=manual_data();allowed={s['image'] for s in data['sections'] if s.get('image')}
+    allowed.update(f['image'] for s in data['sections'] for f in s.get('figures',[]))
     if name not in allowed:raise Http404
     path=Path(settings.BASE_DIR)/'manual_assets'/name
     if not path.is_file():raise Http404
     return private(FileResponse(path.open('rb'),content_type='image/png'))
 def manual_bytes():
-    from reportlab.platypus import SimpleDocTemplate,Paragraph,Spacer,Image,PageBreak
-    from reportlab.lib.styles import getSampleStyleSheet,ParagraphStyle
-    from reportlab.lib import colors
-    from reportlab.lib.pagesizes import A4
-    from reportlab.lib.units import mm
-    from reportlab.lib.utils import ImageReader
-    from xml.sax.saxutils import escape
-    from .executive_pdf import FONT_PATH
-    from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
-    if 'Manual' not in pdfmetrics.getRegisteredFontNames():pdfmetrics.registerFont(TTFont('Manual',str(FONT_PATH/'Vera.ttf')))
-    data=manual_data();out=io.BytesIO();doc=SimpleDocTemplate(out,pagesize=A4,leftMargin=18*mm,rightMargin=18*mm,topMargin=22*mm,bottomMargin=20*mm,title=data['title'],author='PMFE')
-    styles=getSampleStyleSheet();styles.add(ParagraphStyle(name='ManualText',fontName='Manual',fontSize=9,leading=14,spaceAfter=8,textColor=colors.HexColor('#123149')))
-    story=[Paragraph(escape(data['title']),styles['Title']),Paragraph(escape(data['intro']),styles['ManualText']),Paragraph('Versão isolada · 12/11/2026',styles['ManualText']),Spacer(1,12)]
-    for s in data['sections']:story.append(Paragraph(f'<link href="#{s["id"]}">{escape(s["title"])}</link>',styles['ManualText']))
-    story.append(PageBreak())
-    for s in data['sections']:
-        story.append(Paragraph(f'<a name="{s["id"]}"/>'+escape(s['title']),styles['Heading1']))
-        for i,step in enumerate(s['steps'],1):story.append(Paragraph(f'{i}. '+escape(step),styles['ManualText']))
-        if s.get('important'):story.append(Paragraph('Atenção: '+escape(s['important']),styles['ManualText']))
-        path=Path(settings.BASE_DIR)/'manual_assets'/s.get('image','')
-        if s.get('image') and path.is_file():
-            w,h=ImageReader(str(path)).getSize();width=174*mm;height=min(175*mm,width*h/w);story.append(Image(str(path),width=height*w/h,height=height));story.append(Paragraph('Ecrã real da cópia isolada; exemplos de ensaio, identificação pessoal ocultada quando aplicável.',styles['ManualText']))
-        story.append(Spacer(1,14))
-    def footer(canvas,doc):canvas.setFont('Manual',8);canvas.drawString(18*mm,12*mm,'PMFE · Manual de Utilização');canvas.drawRightString(192*mm,12*mm,str(doc.page))
-    doc.build(story,onFirstPage=footer,onLaterPages=footer);return out.getvalue()
+    from .user_manual_pdf import render as render_manual
+    return render_manual(manual_data())
 @login_required
 @require_GET
 def manual_pdf(request):

@@ -1,6 +1,6 @@
 {% load static reference_a %}
 <!doctype html>
-<html lang="pt" class="epal-reference">
+<html lang="pt-PT" class="epal-reference">
   <head>
     <meta charset="utf-8">
     <meta name="color-scheme" content="light">
@@ -28,7 +28,8 @@
 <link rel="stylesheet" href="{% static 'pmf/epal-module-surfaces.css' %}?v=20261117-1">
 <link rel="stylesheet" href="{% static 'pmf/card-effects.css' %}?v=20261117-1">
 <link rel="stylesheet" href="{% static 'pmf/sidebar-white-logo.css' %}?v=20261118-1">
-  </head>
+  <link rel="stylesheet" href="{% static 'pmf/ui-language-ptpt.css' %}?v=20261123-1">
+</head>
   <body class="water-bg{% if request.GET.pmfe_panel %} pmfe-embedded{% endif %}">
     {% reference_a_identity as reference_identity %}
 
@@ -42,7 +43,7 @@
         <h2 class="mt-1 text-[15px] leading-snug font-extrabold text-white">
           Plataforma de Monitoria da Formação da EPAL
         </h2>
-        <span class="epal-sidebar-status" title="Ligação à plataforma local"><span aria-hidden="true"></span>REDE PROÁGUA • ONLINE</span>
+        <span class="epal-sidebar-status" title="Ligação à plataforma local"><span aria-hidden="true"></span>Rede PROÁGUA • online</span>
       </div>
       <nav class="epal-primary-navigation" aria-label="Menu principal"><span class="epal-nav-label">Navegação Executiva</span>{% include 'professional_navigation.html' %}</nav>
       <div class="epal-sidebar-footer">
@@ -71,7 +72,7 @@
           </button>
         </form>
       </header>
-      <div class="epal-page-heading"><div class="epal-title-copy"><span class="epal-page-eyebrow">PROÁGUA EPAL</span><h1 id="topbarTitle">{% block heading %}GESTÃO DE FORMAÇÃO{% endblock %}</h1><p class="epal-page-subtitle">{% block page_subtitle %}{% endblock %}</p></div><div class="epal-title-actions">{% block page_actions %}{% endblock %}</div></div>
+      <div class="epal-page-heading"><div class="epal-title-copy"><span class="epal-page-eyebrow">PROÁGUA EPAL</span><h1 id="topbarTitle">{% block heading %}Gestão de formação{% endblock %}</h1><p class="epal-page-subtitle">{% block page_subtitle %}{% endblock %}</p></div><div class="epal-title-actions">{% block page_actions %}{% endblock %}</div></div>
       {% for message in messages %}
       <div class="mx-10 mt-4 glass-accent rounded-xl p-4 text-secondary" role="status">
         {{ message }}

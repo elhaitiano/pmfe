@@ -1,3 +1,102 @@
 {% extends 'base.html' %}
-{% block heading %}MANUAL DE UTILIZAÇÃO{% endblock %}
-{% block content %}<article class="pmfe-manual"><header class="pmfe-manual-header"><h2>{{ manual.title }}</h2><div><a class="gf-btn" href="{% url 'professional_manual_pdf' %}">Descarregar PDF</a> <a class="gf-btn alt" href="{% url 'assistant_admin' %}">Gerir Assistente</a></div></header><p>{{ manual.intro }}</p><label class="pmfe-sr-only" for="manual-filter">Pesquisar no manual</label><input class="gf-field mt-4" id="manual-filter" type="search" placeholder="Pesquisar no manual" autocomplete="off"><nav class="pmfe-manual-toc" aria-label="Índice do manual">{% for section in manual.sections %}<a href="#{{ section.id }}">{{ section.title }}</a>{% endfor %}</nav>{% for section in manual.sections %}<section id="{{ section.id }}"><h2>{{ section.title }}</h2><ol>{% for step in section.steps %}<li>{{ step }}</li>{% endfor %}</ol>{% if section.important %}<p class="pmfe-important">{{ section.important }}</p>{% endif %}{% if section.image %}<figure><img loading="lazy" src="{% url 'professional_manual_image' section.image %}" alt="{{ section.image_alt }}"><figcaption>Ecrã real da cópia isolada. Exemplos de ensaio; identificação pessoal ocultada quando aplicável.</figcaption></figure>{% endif %}</section>{% endfor %}</article>{% endblock %}
+{% load static %}
+{% block heading %}Manual de utilização{% endblock %}
+{% block extra_styles %}
+<style>
+.pmfe-manual .manual-kpi{margin:14px 0;border:1px solid #cce3f5;border-radius:14px;background:#f8fbff;overflow:hidden}
+.pmfe-manual .manual-kpi summary{cursor:pointer;padding:15px 18px;color:#002b5c;font-weight:700;line-height:1.5}
+.pmfe-manual .manual-kpi summary:focus-visible{outline:2px solid #005cbd;outline-offset:-3px}
+.pmfe-manual .manual-kpi summary:hover{background:#edf6ff}
+.pmfe-manual .manual-kpi[open] summary{border-bottom:1px solid #cce3f5;background:#edf8f8}
+.pmfe-manual .manual-kpi dl{padding:16px 18px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px 18px;line-height:1.7}
+.pmfe-manual .manual-kpi dt{font-weight:700;color:#005cbd}.pmfe-manual .manual-kpi dd{margin:0;overflow-wrap:anywhere}
+.pmfe-manual .manual-kpi[hidden]{display:none}
+.pmfe-manual .manual-example{margin:18px 0;border:1px solid #90c1da80;border-left:4px solid #41cdb4;border-radius:14px;background:#f4fbfa}
+.pmfe-manual .manual-example summary{cursor:pointer;padding:16px 18px;font-weight:700;color:#002b5c;line-height:1.6}
+.pmfe-manual .manual-example-body{padding:0 18px 18px;line-height:1.7}.pmfe-manual .manual-example-body p{margin:12px 0}
+.pmfe-manual .manual-example[hidden]{display:none}.pmfe-manual .manual-example summary:focus-visible{outline:2px solid #005cbd;outline-offset:-3px}
+.pmfe-manual .manual-cover{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(135deg,#001c3e,#005c91);padding:32px;color:white;display:flex;justify-content:space-between;gap:24px;align-items:center;margin-bottom:24px}
+.pmfe-manual .manual-cover h2,.pmfe-manual .manual-cover p{color:white!important}.pmfe-manual .manual-cover img{width:150px;max-width:30%;background:white;padding:8px;border-radius:14px;margin:0;flex-shrink:0}
+html.epal-reference .pmfe-manual .manual-cover p{color:#e4f6ff!important}html.epal-reference .pmfe-manual .manual-cover h2{color:#fff!important}
+.pmfe-manual .manual-cover h2{font-size:28px}.pmfe-manual .manual-cover:after{content:'';height:5px;position:absolute;bottom:0;left:0;right:0;background:linear-gradient(90deg,#41e4c0,#22b5cf,#005cbd)}
+.pmfe-manual .manual-front{padding:18px 0;line-height:1.8}.pmfe-manual .manual-front p{margin:12px 0}.pmfe-manual .manual-editorial{border:1px solid #cce3f5;border-radius:14px;padding:18px;margin:20px 0;background:#f3f9fc}
+.pmfe-manual .manual-table-scroll{overflow:auto;margin:20px 0}.pmfe-manual .manual-table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.6}.pmfe-manual .manual-table caption{text-align:left;font-weight:700;color:#005cbd;padding-bottom:10px}.pmfe-manual .manual-table th{background:#002b5c;color:white;text-align:left}.pmfe-manual .manual-table th,.pmfe-manual .manual-table td{padding:12px;border:1px solid #d9e6ef;vertical-align:top}.pmfe-manual .manual-table tbody tr:nth-child(odd){background:#f0f7fc}
+@media(max-width:640px){.pmfe-manual .manual-kpi dl{grid-template-columns:1fr;gap:5px}.pmfe-manual .manual-kpi dd{margin-bottom:12px}}
+</style>
+{% endblock %}
+{% block content %}
+<article class="pmfe-manual">
+  <div class="manual-cover"><div><p>EPAL · PROÁGUA</p><h2>Manual de Utilização</h2><p>PMFE · Guia operacional completo</p><p>{{ manual.edition }}</p></div><img src="{% static 'pmf/epal-oficial.png' %}" alt="Logótipo oficial EPAL"></div>
+  <header class="pmfe-manual-header">
+    <div><h2>{{ manual.title }}</h2><p>{{ manual.edition }}</p></div>
+    <div><a class="gf-btn" href="{% url 'professional_manual_pdf' %}">Descarregar PDF</a> <a class="gf-btn alt" href="{% url 'assistant_admin' %}">Gerir Assistente</a></div>
+  </header>
+  <p>{{ manual.intro }}</p>
+  <p>{{ manual.sections|length }} capítulos · {{ manual.indicator_count }} definições de indicadores e contadores.</p>
+  <details class="manual-editorial"><summary><strong>Contracapa · Ficha editorial</strong></summary><p>{{ manual.editorial.organisation }} · {{ manual.editorial.programme }}</p><p>{{ manual.editorial.status }}</p><p>{{ manual.editorial.audience }}</p><p>{{ manual.editorial.privacy }}</p><p>{{ manual.editorial.maintenance }}</p></details>
+  <label class="pmfe-sr-only" for="manual-filter">Pesquisar no manual</label>
+  <input class="gf-field mt-4" id="manual-filter" type="search" placeholder="Pesquisar uma tarefa, indicador ou fórmula" autocomplete="off">
+  <nav class="pmfe-manual-toc" aria-label="Índice do manual">
+    {% for front in manual.frontmatter %}<a href="#{{ front.id }}">{{ front.title }}</a>{% endfor %}
+    {% for section in manual.sections %}<a href="#{{ section.id }}">{{ section.title }}</a>{% endfor %}
+  </nav>
+  <details class="manual-editorial"><summary><strong>Índice de figuras</strong></summary><nav class="pmfe-manual-toc" aria-label="Índice de figuras">{% for fig in manual.figure_index %}<a href="#{{ fig.id }}">Figura {{ fig.number }} — {{ fig.title }}</a>{% endfor %}</nav></details>
+  <details class="manual-editorial"><summary><strong>Índice de tabelas</strong></summary><nav class="pmfe-manual-toc" aria-label="Índice de tabelas">{% for table in manual.table_index %}<a href="#table-{{ table.id }}">Tabela {{ table.number }} — {{ table.title }}</a>{% endfor %}</nav></details>
+  {% for front in manual.frontmatter %}<div class="manual-front" id="{{ front.id }}"><h2>{{ front.title }}</h2>{% for paragraph in front.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</div>{% endfor %}
+  {% for section in manual.sections %}
+  <section id="{{ section.id }}">
+    <h2>{{ section.title }}</h2>
+    <ol>{% for step in section.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+    {% if section.example_case %}
+    <details class="manual-example">
+      <summary>Exemplo guiado — {{ section.example_case.title }}</summary>
+      <div class="manual-example-body">
+        <p><strong>Situação:</strong> {{ section.example_case.scenario }}</p>
+        <ol>{% for step in section.example_case.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+        <p><strong>Resultado esperado:</strong> {{ section.example_case.result }}</p>
+        <p><strong>O que conferir:</strong> {{ section.example_case.check }}</p>
+        <p><strong>Erro a evitar:</strong> {{ section.example_case.avoid }}</p>
+      </div>
+    </details>
+    {% endif %}
+    {% for kpi in section.indicators %}
+    <details class="manual-kpi" id="{{ kpi.id }}">
+      <summary>{{ kpi.name }}</summary>
+      <dl>
+        <dt>Definição</dt><dd>{{ kpi.meaning }}</dd>
+        <dt>Cálculo</dt><dd>{{ kpi.formula }}</dd>
+        <dt>Fonte e critérios</dt><dd>{{ kpi.criteria }}</dd>
+        <dt>Exemplo</dt><dd>{{ kpi.example }}</dd>
+        <dt>Interpretação</dt><dd>{{ kpi.reading }}</dd>
+      </dl>
+    </details>
+    {% endfor %}
+    {% for table in section.tables %}
+    <div class="manual-table-scroll"><table class="manual-table" id="table-{{ table.id }}"><caption>Tabela {{ table.number }} — {{ table.title }}</caption><thead><tr>{% for label in table.headers %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead><tbody>{% for row in table.rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>{% if table.note %}<p>{{ table.note }}</p>{% endif %}</div>
+    {% endfor %}
+    {% if section.important %}<p class="pmfe-important">{{ section.important }}</p>{% endif %}
+    {% if section.image %}<figure id="fig-{{ section.id }}"><img loading="lazy" src="{% url 'professional_manual_image' section.image %}" alt="{{ section.image_alt }}"><figcaption>Figura {{ section.figure_number }} — {{ section.image_alt }}</figcaption></figure>{% endif %}
+    {% for figure in section.figures %}<figure id="{{ figure.id }}"><img loading="lazy" src="{% url 'professional_manual_image' figure.image %}" alt="{{ figure.title }}"><figcaption>Figura {{ figure.number }} — {{ figure.title }}</figcaption></figure>{% endfor %}
+  </section>
+  {% endfor %}
+</article>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const field=document.getElementById('manual-filter');
+  const normal=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  field.addEventListener('input',()=>{
+    const query=normal(field.value);
+    document.querySelectorAll('.manual-kpi,.manual-example').forEach(item=>{
+      if(query){
+        if(item.dataset.manualWasOpen===undefined)item.dataset.manualWasOpen=String(item.open);
+        const matches=normal(item.textContent).includes(query);
+        item.hidden=!matches;item.open=matches;
+      }else{
+        item.hidden=false;
+        if(item.dataset.manualWasOpen!==undefined){item.open=item.dataset.manualWasOpen==='true';delete item.dataset.manualWasOpen;}
+      }
+    });
+  });
+});
+</script>
+{% endblock %}

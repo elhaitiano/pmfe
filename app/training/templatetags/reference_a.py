@@ -12,7 +12,7 @@ def reference_a_identity(context):
     if not official and request is not None:
         from training.consolidation import enabled
         official=enabled()
-    caption=('Cadastro oficial EPAL · históricos reconciliados' if official else
+    caption=('Registo oficial EPAL · históricos reconciliados' if official else
              'Base provisória — aguardando validação dos RH da EPAL.')
     result={'caption':caption,'official':official}
     if request is not None:request._reference_a_identity=result

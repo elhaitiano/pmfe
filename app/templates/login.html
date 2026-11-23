@@ -1,36 +1,37 @@
-﻿{% load static l10n %}
+{% load static l10n %}
 <!doctype html>
-<html lang="pt-AO"><head>
+<html lang="pt-PT"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="theme-color" content="#06346b">
 <title>PMFE | Acesso ao sistema</title>{% include 'favicon_links.html' %}
 <link rel="stylesheet" href="{% static 'pmf/fonts.css' %}"><link rel="stylesheet" href="{% static 'pmf/epal-jakarta.css' %}"><link rel="stylesheet" href="{% static 'pmf/aquatic-login.css' %}?v=20261117-2">
+<link rel="stylesheet" href="{% static 'pmf/ui-language-ptpt.css' %}?v=20261123-1">
 </head><body class="aquatic-login">
 <svg class="logo-filter" aria-hidden="true" width="0" height="0"><defs><filter id="epal-white-ink" color-interpolation-filters="sRGB"><feColorMatrix type="luminanceToAlpha"/><feGaussianBlur stdDeviation="0.2"/><feComponentTransfer result="ink"><feFuncA type="linear" slope="5" intercept="-2"/></feComponentTransfer><feFlood flood-color="white"/><feComposite operator="in" in2="ink"/></filter></defs></svg>
 {% include 'entry_loader.html' with entry_page='login' %}
 <main class="login-screen">
 <section class="brand-panel" aria-label="Identidade PROÁGUA">
 <div class="epal-white"><img src="{% static 'pmf/aquatic/epal-branco-original.jpg' %}" alt="EPAL — Empresa Pública de Águas, EPAL – E.P." class="white-logo"><span class="company-name">Empresa Pública de Água de Luanda, EPAL – EP</span></div>
-<div class="glow-label"><span class="light-dot" aria-hidden="true"></span>PLATAFORMA DE GESTÃO DE FORMAÇÃO</div>
+<div class="glow-label"><span class="light-dot" aria-hidden="true"></span>Plataforma de gestão de formação</div>
 <h1>PROÁGUA</h1>
 <p class="tagline">Conhecimento hoje.<br>Um amanhã mais sustentável e operacionalmente<br class="wide-only"> qualificado.</p>
 <div class="values">
-<div><svg class="value-people" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="people-glow" x2="0" y2="1"><stop stop-color="#e0fbff"/><stop offset="1" stop-color="#42c7f5"/></linearGradient></defs><g fill="url(#people-glow)" stroke="none"><circle cx="32" cy="14" r="10"/><circle cx="12" cy="21" r="7"/><circle cx="52" cy="21" r="7"/><path d="M18 59V43a14 14 0 0 1 28 0v16Z M1 57V42a11 11 0 0 1 17-9c-3 4-4 7-4 12v12Z M63 57V42a11 11 0 0 0-17-9c3 4 4 7 4 12v12Z"/></g></svg><span>PESSOAS<br>QUE APRENDEM</span></div>
-<div><svg class="value-growth" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="growth-glow" x2="0" y2="1"><stop stop-color="#38e8ff"/><stop offset="1" stop-color="#008ad3"/></linearGradient></defs><path fill="url(#growth-glow)" stroke="none" d="M5 61V49h10v12ZM22 61V40h10v21ZM39 61V24h10v37Z"/><path d="M5 42Q31 36 51 9" stroke="#d9f8ff" stroke-width="4" fill="none"/><path d="m43 9 15-7-1 16Z" fill="#effcff" stroke="none"/></svg><span>COMPETÊNCIAS<br>QUE TRANSFORMAM</span></div>
-<div><svg class="value-water" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="water-glow" x2="0" y2="1"><stop stop-color="#c9f8ff"/><stop offset=".5" stop-color="#00d5f8"/><stop offset="1" stop-color="#007bcc"/></linearGradient></defs><path d="M32 3C21 20 9 32 9 44a23 23 0 0 0 46 0C55 32 43 20 32 3Z" fill="url(#water-glow)" stroke="#98eeff" stroke-width="2"/><path d="M32 13C23 27 16 36 16 44a16 16 0 0 0 32 0C48 36 41 27 32 13Z" fill="none" stroke="#005f9e" stroke-width="3"/><path d="M20 43a12 12 0 0 0 12 12" fill="none" stroke="#a7f4ff" stroke-width="2" stroke-linecap="round"/></svg><span>ÁGUA<br>QUE UNE</span></div>
+<div><svg class="value-people" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="people-glow" x2="0" y2="1"><stop stop-color="#e0fbff"/><stop offset="1" stop-color="#42c7f5"/></linearGradient></defs><g fill="url(#people-glow)" stroke="none"><circle cx="32" cy="14" r="10"/><circle cx="12" cy="21" r="7"/><circle cx="52" cy="21" r="7"/><path d="M18 59V43a14 14 0 0 1 28 0v16Z M1 57V42a11 11 0 0 1 17-9c-3 4-4 7-4 12v12Z M63 57V42a11 11 0 0 0-17-9c3 4 4 7 4 12v12Z"/></g></svg><span>Pessoas<br>Que aprendem</span></div>
+<div><svg class="value-growth" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="growth-glow" x2="0" y2="1"><stop stop-color="#38e8ff"/><stop offset="1" stop-color="#008ad3"/></linearGradient></defs><path fill="url(#growth-glow)" stroke="none" d="M5 61V49h10v12ZM22 61V40h10v21ZM39 61V24h10v37Z"/><path d="M5 42Q31 36 51 9" stroke="#d9f8ff" stroke-width="4" fill="none"/><path d="m43 9 15-7-1 16Z" fill="#effcff" stroke="none"/></svg><span>Competências<br>Que transformam</span></div>
+<div><svg class="value-water" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="water-glow" x2="0" y2="1"><stop stop-color="#c9f8ff"/><stop offset=".5" stop-color="#00d5f8"/><stop offset="1" stop-color="#007bcc"/></linearGradient></defs><path d="M32 3C21 20 9 32 9 44a23 23 0 0 0 46 0C55 32 43 20 32 3Z" fill="url(#water-glow)" stroke="#98eeff" stroke-width="2"/><path d="M32 13C23 27 16 36 16 44a16 16 0 0 0 32 0C48 36 41 27 32 13Z" fill="none" stroke="#005f9e" stroke-width="3"/><path d="M20 43a12 12 0 0 0 12 12" fill="none" stroke="#a7f4ff" stroke-width="2" stroke-linecap="round"/></svg><span>Água<br>Que une</span></div>
 </div></section>
 <section class="login-card" aria-labelledby="login-title">
 <img class="color-logo" src="{% static 'pmf/epal-oficial.png' %}" alt="Logótipo oficial EPAL">
 <div class="lock-badge" aria-hidden="true"><span class="material-symbols-outlined">lock</span></div>
-<h2 id="login-title">ACESSO AO SISTEMA</h2><p class="welcome">Bem-vindo à plataforma PROÁGUA</p>
+<h2 id="login-title">Acesso ao sistema</h2><p class="welcome">Bem-vindo à plataforma PROÁGUA</p>
 <form method="post" id="loginForm">{% csrf_token %}<input type="hidden" name="next" value="{{ next|default_if_none:''|unlocalize }}">
 <label for="txtUtilizador"><span class="material-symbols-outlined" aria-hidden="true">person</span>UTILIZADOR / N.º MECANOGRÁFICO</label>
 <input id="txtUtilizador" name="username" type="text" autocomplete="username" autofocus required placeholder="Introduza o seu utilizador ou N.º Mecan." value="{{ form.username.value|default_if_none:''|unlocalize }}" {% if form.username.errors %}aria-invalid="true" aria-describedby="username-errors"{% endif %}>
 {% if form.username.errors %}<div class="field-errors" id="username-errors">{{ form.username.errors }}</div>{% endif %}
-<label for="txtSenha"><span class="material-symbols-outlined" aria-hidden="true">key</span>PALAVRA-PASSE</label>
+<label for="txtSenha"><span class="material-symbols-outlined" aria-hidden="true">key</span>Palavra-passe</label>
 <div class="password-wrap"><input id="txtSenha" name="password" type="password" autocomplete="current-password" required placeholder="Introduza a sua palavra-passe" {% if form.password.errors %}aria-invalid="true" aria-describedby="password-errors"{% endif %}><button type="button" class="reveal" id="toggle-password" aria-label="Mostrar palavra-passe" aria-pressed="false" aria-controls="txtSenha"><span class="material-symbols-outlined" id="eyeIcon" aria-hidden="true">visibility</span></button></div>
 {% if form.password.errors %}<div class="field-errors" id="password-errors">{{ form.password.errors }}</div>{% endif %}
 <div class="form-options"><label class="remember" for="chkLembrar"><input id="chkLembrar" name="remember" type="checkbox" {% if request.POST.remember %}checked{% endif %}>Manter sessão iniciada</label><button type="button" class="recovery" id="forgot-password">Esqueceu-se da palavra-passe?</button></div>
-<button class="submit" type="submit" id="btnEntrar"><span class="material-symbols-outlined" aria-hidden="true">login</span><span id="btnText">ENTRAR</span><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+<button class="submit" type="submit" id="btnEntrar"><span class="material-symbols-outlined" aria-hidden="true">login</span><span id="btnText">Entrar</span><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
 <div class="message-slot" id="msgStatus" role="status" aria-live="polite">{% for error in form.non_field_errors %}<p class="login-error">{{ error }}</p>{% endfor %}{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>
 </form>
 <footer><p><span class="material-symbols-outlined" aria-hidden="true">verified_user</span>Acesso local com validação de permissões</p><small>Os seus dados profissionais estão protegidos pela política interna.</small></footer>

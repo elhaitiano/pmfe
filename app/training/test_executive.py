@@ -98,7 +98,7 @@ class ExecutiveCentreTests(TestCase):
         self.assertIn(f'Pág. 1/{len(reader.pages)}', text)
         self.assertTrue(any(('/XObject' in p['/Resources'] for p in reader.pages)))
         for page in reader.pages:
-            self.assertIn('RELATÓRIO EXECUTIVO DE FORMAÇÃO', page.extract_text())
+            self.assertIn('Relatório executivo de formação', page.extract_text())
 
     def test_archive_creation_requires_staff_and_post_and_csrf(self):
         self.assertEqual(self.client.get(reverse('executive_create')).status_code, 405)

@@ -12,7 +12,7 @@ class ReferenceAPresentationTests(SimpleTestCase):
 
     def test_explicit_official_context_never_recovers_provisional_claim(self):
         identity=reference_a_identity(Context({'consolidated_mode':True}))
-        self.assertTrue(identity['official']);self.assertIn('Cadastro oficial EPAL',identity['caption'])
+        self.assertTrue(identity['official']);self.assertIn('Registo oficial EPAL',identity['caption'])
         self.assertNotIn('provisória',identity['caption'])
 
     def test_historical_group_not_mislabelled_as_cancelled(self):

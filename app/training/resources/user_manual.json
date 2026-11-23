@@ -1,10 +1,1482 @@
 {
   "title": "Manual de Utilização da PMFE",
-  "intro": "Guia da versão isolada em 8088. Os módulos e acções disponíveis dependem das permissões da sua conta. Os exemplos são de ensaio e não constituem registos de formação reais.",
+  "intro": "Manual editorial da versão principal da PMFE, com capa, ficha editorial, índices navegáveis, introdução, objectivos e orientação passo a passo. Abrange os módulos, os indicadores, os modelos de recolha e os documentos efectivamente disponíveis.",
   "sections": [
     {
+      "id": "login",
+      "title": "1. Login: entrar, proteger e terminar a sessão",
+      "steps": [
+        "Abra o endereço da PMFE indicado pelo responsável. No computador servidor, utilize http://127.0.0.1:8088/. Aguarde o carregamento do ecrã aquático com os logótipos EPAL e PROÁGUA.",
+        "No campo Utilizador / N.º mecanográfico introduza a identificação da sua conta. Utilize o número mecanográfico apenas se estiver associado a uma conta autorizada. Estar no registo de funcionários não cria automaticamente uma conta de acesso.",
+        "Introduza a palavra-passe respeitando maiúsculas e minúsculas. O ícone do olho permite mostrar e voltar a ocultar o texto. Não deixe a palavra-passe visível num ecrã partilhado.",
+        "Manter sessão iniciada é facultativo. Utilize apenas num computador de confiança; não marque em equipamentos partilhados.",
+        "Clique Entrar uma vez. Aguarde a animação da torre a encher com água e a abertura da aplicação. A animação não substitui a autenticação nem concede permissões adicionais.",
+        "Se aparecer uma mensagem de credenciais incorrectas, confira o utilizador e a palavra-passe e tente novamente. Não crie outro funcionário para resolver um problema de acesso.",
+        "Em Esqueceu-se da palavra-passe?, a aplicação orienta para contactar o administrador local. Não existe envio automático de uma nova palavra-passe por esse botão.",
+        "Depois de entrar, confirme a conta apresentada na barra superior. Os menus e botões disponíveis dependem das permissões; uma opção ausente pode estar reservada a outro perfil.",
+        "No final do trabalho, utilize Sair na barra superior. Fechar apenas o separador pode não terminar a sessão. Se a sessão expirar, volte a autenticar-se e confira se a última operação foi guardada antes de a repetir."
+      ],
+      "important": "Não partilhe credenciais. O manual descreve a versão principal da PMFE e não atribui acesso administrativo a quem o consulta.",
+      "image": "login.png",
+      "image_alt": "Ecrã de login actual da PMFE, sem credenciais preenchidas.",
+      "example_case": {
+        "title": "Primeiro acesso à PMFE",
+        "scenario": "Um colaborador recebeu uma conta autorizada e vai entrar num computador de confiança.",
+        "steps": [
+          "Abra o endereço fornecido e confirme o ecrã EPAL/PROÁGUA antes de escrever credenciais.",
+          "Introduza o utilizador e a palavra-passe; utilize o olho apenas se precisar de conferir a digitação.",
+          "Decida se pretende manter sessão iniciada e clique Entrar uma vez. Aguarde a transição.",
+          "Confira a conta no topo. Abra apenas os acessos disponíveis ao seu perfil; ao terminar, clique Sair."
+        ],
+        "result": "A aplicação abre com as permissões da conta, sem criar ou alterar funcionários.",
+        "check": "Se a autenticação falhar, confira a digitação. Esqueceu-se da palavra-passe? orienta para o administrador local.",
+        "avoid": "Não usar uma conta de outra pessoa nem presumir que qualquer mecanográfico do registo tem login."
+      },
+      "figure_number": 1
+    },
+    {
+      "id": "inicio",
+      "title": "2. Conhecer o ecrã, os menus e o percurso de trabalho",
+      "steps": [
+        "Utilize o menu: Dashboard Executivo → Gestão de Formações → Fichas Individuais → Histórico de Formações → Gerir Assistente → Administração e Definições. Os acessos reservados dependem do perfil.",
+        "Planeamento, Avaliação e Certificados ficam dentro de Gestão de Formações. Os relatórios e a participação por Direcção estão no Dashboard Executivo; não é necessário procurar menus principais separados.",
+        "Em ecrãs pequenos, utilize o botão de navegação para abrir o menu. O Manual do Utilizador está também disponível no rodapé da barra lateral. Termine a sessão através de Sair.",
+        "A barra lateral mantém os módulos principais; a barra superior contém pesquisa, notificações e sessão. Os botões Voltar e Início ajudam a recuperar o contexto.",
+        "Percurso recomendado: escolher a formação no catálogo → criar ou abrir o grupo → inscrever participantes → preencher/importar assiduidade → registar testes → registar e conferir a avaliação da formação → confirmar certificados → consultar indicadores e exportar.",
+        "Uma formação do catálogo é o assunto/curso; um grupo é uma realização em datas próprias; uma inscrição é a inclusão no grupo; uma participação contém o histórico e os resultados. Não trate estas entidades como sinónimos."
+      ],
+      "important": "O número mecanográfico identifica o funcionário. A existência no registo não depende de ter participado numa formação. Não crie duplicações para corrigir um nome.",
+      "image": "menu.png",
+      "image_alt": "Menu principal da PMFE com o logótipo branco EPAL e o design aprovado.",
+      "example_case": {
+        "title": "Executar uma tarefa sem se perder nos menus",
+        "scenario": "Precisa de consultar um grupo e voltar aos indicadores.",
+        "steps": [
+          "Abra Gestão de Formações no menu lateral e depois Planeamento e Grupos.",
+          "Pesquise a formação, abra Ver grupos e seleccione a realização correcta.",
+          "Consulte os participantes. Use Voltar ao grupo ou o mecanismo de regresso disponível para manter o contexto.",
+          "Abra Dashboard Executivo no menu lateral e aplique os filtros da consulta pretendida."
+        ],
+        "result": "A formação, o grupo e os indicadores são consultados nos respectivos módulos, sem criar registos.",
+        "check": "Confira os títulos das páginas e o código do grupo em cada mudança.",
+        "avoid": "Não procurar Planeamento ou Participação por Direcção como menus principais separados."
+      },
+      "figure_number": 2
+    },
+    {
+      "id": "paineis",
+      "title": "3. Painéis e acções rápidas",
+      "steps": [
+        "No Dashboard Executivo, clique em Consulta de formações e participação por Direcção. A consulta abre num painel sobre a página actual.",
+        "Utilize os filtros e as exportações da consulta. A página de origem mantém o seu estado em segundo plano.",
+        "Feche com o botão Fechar ou Escape. A página anterior recupera o foco e a posição. Quando existirem painéis encadeados, utilize Voltar.",
+        "Fichas Individuais e Histórico de Formações abrem em páginas completas, incluindo quando são seleccionados a partir da consulta ou da pesquisa.",
+        "Acções rápidas de grupo continuam disponíveis em painéis; depois de guardar, utilize Actualizar página de origem quando quiser actualizar os resultados de fundo."
+      ],
+      "important": "Os painéis não dispensam confirmações, permissões ou validações dos formulários.",
+      "image": "painel.png",
+      "image_alt": "Consulta de participação por Direcção num painel sobre o Dashboard Executivo.",
+      "example_case": {
+        "title": "Consultar uma Direcção sem abandonar o Dashboard",
+        "scenario": "Pretende abrir a lista nominal e regressar aos filtros já escolhidos.",
+        "steps": [
+          "Aplique os filtros no Dashboard e abra a consulta de participação por Direcção.",
+          "No painel, escolha a formação e abra uma Direcção para consultar os nomes.",
+          "Feche a lista/painel com o botão de fecho ou Escape, regressando ao nível anterior.",
+          "Confira se o Dashboard manteve os filtros. Utilize Abrir página completa se o conteúdo exigir mais espaço."
+        ],
+        "result": "A consulta de origem é recuperada no mesmo contexto.",
+        "check": "Distinga o fecho de um painel do fecho do separador do navegador.",
+        "avoid": "Não utilizar o botão de voltar do navegador repetidamente se apenas pretende fechar um painel."
+      },
+      "figure_number": 3
+    },
+    {
+      "id": "pesquisa",
+      "title": "4. Pesquisar funcionários e formandos",
+      "steps": [
+        "Comece a escrever pelo menos uma letra do nome/apelido ou um número mecanográfico. As sugestões são apresentadas sem distinguir maiúsculas, minúsculas ou acentos.",
+        "Confira o nome, o número mecanográfico e a Direcção antes de seleccionar. A selecção usa o ID exacto da pessoa, não uma aproximação de texto.",
+        "Use seta para baixo/cima para percorrer a lista e Enter para seleccionar. Escape fecha as sugestões e Tab permite continuar a navegação.",
+        "Na pesquisa geral, a sugestão abre a ficha individual exacta em página completa. Nos campos de selecção, preenche a pessoa exacta do formulário. As restrições do próprio campo continuam a aplicar-se.",
+        "Se a lista não tiver a pessoa pretendida, acrescente letras ou o número. Em selecções restritas, só aparecem pessoas admitidas pelo próprio campo."
+      ],
+      "important": "Não crie um funcionário novo para resolver um nome escrito de outra forma. O mecanográfico é a identificação principal.",
+      "image": "pesquisa.png",
+      "image_alt": "Sugestões de funcionários com número mecanográfico e navegação por teclado",
+      "example_case": {
+        "title": "Encontrar uma pessoa com nome semelhante",
+        "scenario": "Existem dois funcionários com o mesmo primeiro nome.",
+        "steps": [
+          "Digite o apelido ou o mecanográfico no campo de pesquisa.",
+          "Percorra as sugestões pelas setas ou pelo rato e leia o nome completo e o número.",
+          "Seleccione apenas a correspondência exacta. Se não aparecer, acrescente caracteres ou confira o âmbito do campo.",
+          "Na ficha aberta, confirme a identificação antes de corrigir ou exportar."
+        ],
+        "result": "A plataforma abre/selecciona o ID exacto da pessoa escolhida.",
+        "check": "Uma pesquisa sem acentos deve continuar a localizar o nome; o mecanográfico é a principal conferência.",
+        "avoid": "Não associar automaticamente a primeira sugestão só porque o primeiro nome coincide."
+      },
+      "figure_number": 4
+    },
+    {
+      "id": "dashboard",
+      "title": "5. Dashboard Executivo",
+      "steps": [
+        "Seleccione a periodicidade, o ano, a Direcção e a área de formação. Em Mais filtros encontra as opções adicionais, incluindo categoria e género. Clique Aplicar; use Limpar para retirar os filtros.",
+        "Os quatro cartões principais mostram técnicos com presença comprovada, assiduidade, média de desempenho e horas realizadas. Consulte o âmbito e a disponibilidade de dados antes de comparar números.",
+        "Abra os detalhes disponibilizados pelos gráficos para consultar os registos que sustentam os indicadores.",
+        "Compare as horas por área, a cobertura por Direcção, os estados das participações e os resultados disponíveis.",
+        "No Quadro de Excelência consulte a classificação e a assiduidade dos formandos e abra Ver ficha para conferir a pessoa. A Certificação Técnica distingue certificados obtidos de certificados entregues; estes totais podem ser diferentes.",
+        "Use Relatório Executivo PDF ou o Dashboard Executivo → Relatórios para exportar e, quando autorizado, arquivar o documento.",
+        "No cartão Horas Realizadas encontra Homens-Dia de Formação (H/D), sem criar outro cartão. O indicador divide a soma das horas de presença verificadas importadas por 7. As horas são agregadas antes de arredondar o resultado para duas casas decimais.",
+        "Uma presença de 6 horas equivale a 0,86 H/D; uma presença de 7 horas equivale a 1,00 H/D. Duas presenças de 6 horas equivalem a 12/7 = 1,71 H/D. Os certificados, as horas previstas e as presenças por confirmar não geram H/D.",
+        "Dias de presença efectivos é um indicador diferente: conta pares distintos funcionário/data com P na importação. Dois dias de 6 horas contam como dois dias efectivos, embora correspondam a 1,71 H/D. Se a mesma pessoa tiver duas participações no mesmo dia, esse dia é contado uma vez neste indicador, preservando as horas legítimas de cada participação.",
+        "Os dias efectivos só aparecem quando as datas e as marcações diárias são suficientes para todas as participações importadas incluídas. Não se deduzem datas a partir de percentagens, horas ou certificados. Sem dados verificáveis aparece —; ausência integral confirmada pode produzir zero.",
+        "Utilize os filtros de periodicidade, Direcção, área, categoria profissional e género e aplique-os. O período conserva o critério existente de data de início da formação: inclui as presenças da participação seleccionada, sem repartir as horas pelos meses civis.",
+        "H/D utiliza exclusivamente evidência de assiduidade da importação, com confirmação de presenças e horas coerentes com essa evidência. Registos manuais sem importação e evidência discordante não são inferidos. Repetições comprovadas da mesma participação não se somam; edições distintas permanecem separadas.",
+        "No Centro de Relatórios pode exportar Excel, CSV e PDF com H/D e dias efectivos nos mesmos filtros. Os PDFs novos arquivados conservam estes valores e filtros; relatórios antigos não são reescritos. As exportações da consulta de Participação por Direcção também incluem os indicadores no resumo do universo nominal filtrado. Não some dias efectivos por participação sem retirar repetições do mesmo funcionário/data."
+      ],
+      "important": "Sem dados ou denominador válido, o painel apresenta “—”. Conclusão, aprovação, certificado obtido e certificado entregue são estados diferentes.",
+      "image": "dashboard.png",
+      "image_alt": "Dashboard Executivo com filtros, cartões e gráficos preservados",
+      "example_case": {
+        "title": "Analisar uma formação num período",
+        "scenario": "A Direcção pede uma leitura do ano, numa determinada unidade.",
+        "steps": [
+          "Seleccione periodicidade, ano, Direcção e área conforme o pedido; use Mais filtros se necessário.",
+          "Clique Aplicar e leia primeiro técnicos, assiduidade, desempenho e horas.",
+          "Consulte certificação, horas por área e participação por Direcção para detalhar os mesmos dados.",
+          "Abra os registos de suporte e exporte o relatório do mesmo âmbito."
+        ],
+        "result": "Os resultados apresentados correspondem aos filtros aplicados.",
+        "check": "Confira o critério por data de início antes de comparar com eventos de entrega por data.",
+        "avoid": "Não comparar uma vista global com uma vista de uma única Direcção como se fossem equivalentes."
+      },
+      "figure_number": 5
+    },
+    {
+      "id": "regras-indicadores",
+      "title": "6. Como ler todos os indicadores e evitar interpretações erradas",
+      "steps": [
+        "KPI significa indicador de acompanhamento. A plataforma também mostra totais administrativos, distribuições e estados de conferência; o catálogo deste manual inclui esses números para que nenhum cartão fique sem explicação.",
+        "Antes de ler um número, confirme quatro elementos: âmbito seleccionado, unidade, fonte e denominador. Pessoas, participações, respostas, certificados e horas não são a mesma unidade.",
+        "Uma pessoa em duas formações representa uma pessoa e duas participações. Uma ficha de avaliação com catorze perguntas respondidas representa uma ficha e catorze respostas de escala.",
+        "Zero significa uma contagem ou resultado conhecido igual a zero. — e Sem dados significam ausência de dados elegíveis ou de denominador; não equivalem a zero. Um estado desconhecido não se transforma automaticamente em Não.",
+        "Os filtros do Dashboard seleccionam as participações principalmente pela data de início da formação. Horas de uma formação que atravessa meses não são automaticamente repartidas pelos dias civis. Eventos de emissão/entrega por data são consultas diferentes.",
+        "Na cobertura por Direcção, o denominador vem do registo actual. A Direcção actual não comprova qual era a unidade do funcionário na data histórica da formação.",
+        "Não some percentagens ou médias. Para consolidar grupos, utilize Geral na PMFE. A plataforma reutiliza os dados e denominadores próprios de cada indicador.",
+        "Os cálculos mantêm a precisão interna e são formatados para apresentação. Somar valores já arredondados pode produzir pequenas diferenças relativamente ao total calculado antes de arredondar.",
+        "Estados de conclusão, aprovação, obtenção, emissão e entrega são distintos. A assiduidade não atribui automaticamente certificado; uma resposta de satisfação não altera a nota de aprendizagem.",
+        "As exclusões de duplicações seguem a política implementada. A mesma pessoa em edições legítimas diferentes continua a ter participações distintas; casos duvidosos devem ser conferidos, não fundidos por semelhança de nomes.",
+        "Os títulos e nomes alternativos são indicados abaixo. O mesmo indicador apresentado numa ficha, gráfico ou exportação não constitui necessariamente um novo KPI. Indicadores com fontes diferentes estão identificados separadamente."
+      ],
+      "important": "Os exemplos numéricos explicam as fórmulas; não são valores a introduzir na base. Resultados por validar não devem ser apresentados como confirmados.",
+      "example_case": {
+        "title": "Distinguir três unidades no mesmo grupo",
+        "scenario": "Uma pessoa tem duas participações e dois certificados entregues.",
+        "steps": [
+          "Leia o rótulo de cada indicador antes de transcrever os números.",
+          "Conte pessoas distintas separadamente das participações.",
+          "Conte certificados separadamente dos seus titulares e das horas.",
+          "Na nota explicativa, identifique âmbito, unidade e denominador da percentagem utilizada."
+        ],
+        "result": "O exemplo pode produzir 1 pessoa, 2 participações e 2 certificados sem qualquer contradição.",
+        "check": "As médias e percentagens não devem ser somadas para obter um total.",
+        "avoid": "Não chamar pessoas a todos os números nem transformar — em zero."
+      }
+    },
+    {
+      "id": "kpis-dashboard",
+      "title": "7. KPIs do Dashboard Executivo e relatórios",
+      "steps": [
+        "Onde consultar: Dashboard Executivo, detalhes e Centro de Relatórios, nos filtros seleccionados.",
+        "Abra cada indicador para consultar definição, cálculo, critérios e exemplo. No PDF, as definições ficam desenvolvidas."
+      ],
+      "important": "",
+      "indicators": [
+        {
+          "id": "kpi-005",
+          "name": "Técnicos na base",
+          "meaning": "Funcionários do universo organizacional seleccionado, incluindo os sem formação.",
+          "formula": "Contagem do registo seleccionado independentemente das participações.",
+          "criteria": "Direcção/categoria/género condicionam o registo conforme os filtros; período e formação não criam funcionários.",
+          "example": "Uma Direcção com 100 funcionários continua a ter base 100 se só 20 participaram.",
+          "reading": "É o denominador de cobertura correspondente; não é o número de participantes."
+        },
+        {
+          "id": "kpi-006",
+          "name": "Técnicos com presença comprovada",
+          "meaning": "Pessoas distintas com pelo menos uma presença positiva confirmada.",
+          "formula": "Contagem distinta de funcionários com presença > 0, confirmada, em participação não planeada.",
+          "criteria": "O Dashboard aplica as validações e os filtros existentes. Uma inscrição sem presença não conta.",
+          "example": "Uma pessoa com 3 participações presenciais conta como 1 técnico.",
+          "reading": "Mede pessoas alcançadas, não quantidade de cursos."
+        },
+        {
+          "id": "kpi-007",
+          "name": "Grupos / edições",
+          "meaning": "Realizações distintas das formações seleccionadas.",
+          "formula": "Contagem das identidades de edição no conjunto filtrado.",
+          "criteria": "Nas origens consolidadas usa a edição identificada; nos restantes registos usa os atributos de edição existentes. Não é a quantidade de títulos do catálogo.",
+          "example": "Um curso realizado em G1 e G2 corresponde a 2 grupos.",
+          "reading": "Permite acompanhar realizações; a mesma formação pode ter vários grupos."
+        },
+        {
+          "id": "kpi-008",
+          "name": "Participações",
+          "meaning": "Registos de formação no âmbito seleccionado.",
+          "formula": "Contagem dos registos elegíveis depois da consolidação/exclusões aplicadas pela consulta.",
+          "criteria": "Uma pessoa em dois grupos legítimos representa duas participações. Participações planeadas não comprovam presença.",
+          "example": "12 pessoas em dois grupos distintos podem gerar 24 participações.",
+          "reading": "Use para volume de participações; não apresente como pessoas únicas."
+        },
+        {
+          "id": "kpi-009",
+          "name": "Horas realizadas / horas frequentadas",
+          "meaning": "Volume de horas de presença verificadas de participantes. Unidade: pessoa-hora.",
+          "formula": "Soma de presenças × horas diárias das participações com evidência válida.",
+          "criteria": "Duração e presenças devem ser conhecidas/coerentes; exclui dados por confirmar e os casos inconsistentes do serviço de assiduidade.",
+          "example": "10 pessoas com 3 dias de 7 h representam 210 pessoa-hora; a duração da acção é 21 h.",
+          "reading": "Não confundir com horas de calendário, horas previstas ou carga certificada."
+        },
+        {
+          "id": "kpi-010",
+          "name": "Assiduidade",
+          "meaning": "Proporção das horas previstas efectivamente frequentadas nos registos mensuráveis.",
+          "formula": "Soma de horas de presença verificadas ÷ Soma de horas previstas correspondentes × 100.",
+          "criteria": "Participações não planeadas com presença confirmada e duração válida. O mesmo conjunto compõe numerador e denominador; não é média simples das percentagens.",
+          "example": "6 h presentes de 6 h previstas e 0 de 14 h: 6 ÷ 20 = 30%.",
+          "reading": "A ponderação é por horas previstas. Falta de confirmação não é ausência confirmada."
+        },
+        {
+          "id": "kpi-011",
+          "name": "Média de desempenho",
+          "meaning": "Média das notas finais disponíveis em participações concluídas. Unidade: /20.",
+          "formula": "Soma das notas finais de apresentação elegíveis ÷ número dessas notas.",
+          "criteria": "Somente notas finais disponíveis no âmbito concluído; a disponibilidade segue a política de origem. Não é a média inicial/final emparelhada nem o indicador de avaliação validada.",
+          "example": "Notas 12 e 16 → média 14/20.",
+          "reading": "Consulte quantas notas sustentam a média. Satisfação e presenças não entram."
+        },
+        {
+          "id": "kpi-012",
+          "name": "Aproveitamento / taxa de aprovação",
+          "meaning": "Percentagem dos resultados Aprovado entre resultados finais definidos.",
+          "formula": "Aprovados ÷ (Aprovados + Reprovados) × 100.",
+          "criteria": "Dashboard: participações concluídas e resultado de apresentação. Pendentes e não avaliados não entram no denominador; a página de Indicadores confirmados tem validação adicional própria.",
+          "example": "8 aprovados e 2 reprovados → 80%, mesmo havendo 3 pendentes.",
+          "reading": "Não deduz aprovação de uma nota sem decisão final registada."
+        },
+        {
+          "id": "kpi-013",
+          "name": "Certificados entregues",
+          "meaning": "Quantidade de certificados com entrega registada no âmbito.",
+          "formula": "Soma das contagens de entrega reconhecidas por participação e da evidência consolidada, respeitando a decisão explícita actual.",
+          "criteria": "Pode incluir entregas administrativas declaradas válidas. A correcção explícita Não retira a entrega dessa participação; duplicações comprovadas do mesmo certificado são tratadas pela política.",
+          "example": "Uma pessoa com 2 certificados entregues contribui com 2.",
+          "reading": "Mede certificados, não pessoas; obtenção não significa entrega."
+        },
+        {
+          "id": "kpi-014",
+          "name": "Formandos com certificado entregue",
+          "meaning": "Pessoas distintas com pelo menos um certificado entregue.",
+          "formula": "Contagem distinta de funcionários cuja contagem de entrega é positiva.",
+          "criteria": "Nos mesmos filtros dos certificados entregues; não depende do número de documentos PDF anexados.",
+          "example": "2 certificados entregues à mesma pessoa: 2 certificados e 1 formando.",
+          "reading": "É complementar a Certificados entregues; explica a diferença entre volume e beneficiários."
+        },
+        {
+          "id": "kpi-015",
+          "name": "Carga horária certificada",
+          "meaning": "Horas que constam nas evidências de certificação reconhecidas.",
+          "formula": "Soma das horas registadas no resumo de certificados de cada participação.",
+          "criteria": "Só usa horas de certificado disponíveis; sem registos de carga certificada mostra Sem dados/—. Não recalcula por assiduidade.",
+          "example": "Certificado de 21 h e presença real de 14 h podem coexistir.",
+          "reading": "Não substituir Horas realizadas por este indicador nem somar ambos."
+        },
+        {
+          "id": "kpi-016",
+          "name": "Cobertura de presença / taxa de cobertura",
+          "meaning": "Proporção do registo seleccionado com presença positiva confirmada.",
+          "formula": "Técnicos com presença comprovada ÷ Técnicos na base × 100.",
+          "criteria": "Universo do registo e critérios de presença da consulta; não é a cobertura do histórico.",
+          "example": "20 técnicos presentes entre 100 registados → 20%.",
+          "reading": "Mostra alcance da formação no universo; não corresponde à assiduidade de cada pessoa."
+        },
+        {
+          "id": "kpi-017",
+          "name": "Taxa de conclusão (registo histórico)",
+          "meaning": "Proporção de participações com conclusão reconhecida no âmbito.",
+          "formula": "Participações concluídas reconhecidas ÷ participações seleccionadas × 100.",
+          "criteria": "Pode ficar indisponível se faltarem factos de conclusão exigidos pela política; não força desconhecidos a concluídos.",
+          "example": "8 conclusões em 10 participações com estados conhecidos → 80%.",
+          "reading": "Conclusão e aprovação são decisões diferentes."
+        },
+        {
+          "id": "kpi-018",
+          "name": "Horas por área / domínio de competências",
+          "meaning": "Distribuição das horas de participantes por classificação da formação.",
+          "formula": "Soma das horas realizadas da área; percentagem = horas da área ÷ total de horas do âmbito × 100.",
+          "criteria": "Utiliza as áreas e as horas disponíveis da selecção. Não inventa uma classificação para horas sem área.",
+          "example": "70 h técnicas em 100 h → 70%.",
+          "reading": "É a decomposição das horas, não mais horas a adicionar ao total."
+        },
+        {
+          "id": "kpi-019",
+          "name": "Evolução temporal das horas",
+          "meaning": "Horas agrupadas pela data de início da participação.",
+          "formula": "Soma das horas por ano, mês ou dia de início, conforme a periodicidade.",
+          "criteria": "Não distribui automaticamente as presenças pelos meses civis; um curso iniciado em Janeiro mantém o enquadramento seleccionado.",
+          "example": "Formação iniciada em 30/01 e terminada em Fevereiro integra o agrupamento por início em Janeiro.",
+          "reading": "Utilize apenas séries com o mesmo critério temporal."
+        },
+        {
+          "id": "kpi-020",
+          "name": "Quadro de Excelência / média por formando",
+          "meaning": "Classificação de formandos com notas finais de participações concluídas.",
+          "formula": "Média das notas finais por funcionário; ordenação por média decrescente, depois número de notas, depois nome.",
+          "criteria": "Mostra até 10 formandos elegíveis; a assiduidade apresentada ao lado é calculada separadamente pelas horas.",
+          "example": "Duas notas 14 e 18 → média 16/20.",
+          "reading": "Não é uma média que misture nota e assiduidade; não equivale a avaliação de desempenho profissional."
+        },
+        {
+          "id": "kpi-021",
+          "name": "Desempenho por Direcção",
+          "meaning": "Média de notas e assiduidade do conjunto da unidade.",
+          "formula": "Média das notas finais disponíveis em concluídos; assiduidade = horas presentes ÷ previstas correspondentes × 100.",
+          "criteria": "Usa a Direcção actual do registo no âmbito seleccionado. As duas medidas mantêm denominadores próprios.",
+          "example": "Média 16/20 pode coexistir com assiduidade 80%.",
+          "reading": "Compare unidades com dados suficientes; não interprete falta de dados como baixo desempenho."
+        },
+        {
+          "id": "kpi-022",
+          "name": "Direcções activas, locais e formadores",
+          "meaning": "Totais de unidades, locais e formadores com registos na selecção.",
+          "formula": "Contagem distinta de designações não vazias em cada dimensão.",
+          "criteria": "São contadores administrativos do âmbito, não o total de unidades do registo nem avaliação de qualidade.",
+          "example": "Dois grupos no mesmo local → 1 local.",
+          "reading": "Uma grafia duplicada deve ser corrigida no registo; não significa um novo recurso real."
+        }
+      ],
+      "indicator_source": "dashboard.executive_data;executive.analyse;analytics;certificate_register",
+      "example_case": {
+        "title": "Explicar o volume de horas à Direcção",
+        "scenario": "Um grupo tem 10 participantes com 3 presenças de 7 horas cada.",
+        "steps": [
+          "Confirme que as presenças e a duração estão verificadas.",
+          "Calcule a duração por participante: 3 × 7 = 21 horas.",
+          "O volume total de presença é 10 × 21 = 210 pessoa-hora.",
+          "Compare com o cartão Horas realizadas e explique que a duração da acção continua a ser 21 horas."
+        ],
+        "result": "As 210 horas medem volume de formação dos participantes, não 210 horas de calendário.",
+        "check": "Se faltarem presenças verificadas, consulte exclusões antes de esperar o total ilustrado.",
+        "avoid": "Não somar horas certificadas às horas de presença para aumentar o volume."
+      }
+    },
+    {
+      "id": "kpis-horas",
+      "title": "8. Homens-Dia e dias de presença",
+      "steps": [
+        "Onde consultar: Cartão Horas Realizadas e exportações aplicáveis.",
+        "Abra cada indicador para consultar definição, cálculo, critérios e exemplo. No PDF, as definições ficam desenvolvidas."
+      ],
+      "important": "",
+      "indicators": [
+        {
+          "id": "kpi-023",
+          "name": "Homens-Dia de Formação (H/D)",
+          "meaning": "Dias equivalentes de 7 horas de presença verificada importada.",
+          "formula": "Soma de horas elegíveis de assiduidade importada ÷ 7.",
+          "criteria": "Exige evidência de importação e coerência entre marcações, presenças e horas. Não usa certificados nem registos manuais sem a evidência exigida; repetições idênticas não se somam.",
+          "example": "2 presenças de 6 h → 12/7 = 1,71 H/D; 2 de 7 h → 2 H/D.",
+          "reading": "O divisor é sempre 7; não obriga as formações a ter 7 horas diárias."
+        },
+        {
+          "id": "kpi-024",
+          "name": "Dias de presença efectivos",
+          "meaning": "Dias distintos em que cada funcionário teve presença diária confirmada.",
+          "formula": "Contagem de pares distintos funcionário/data com marca P.",
+          "criteria": "Só fica disponível quando as datas e marcações diárias são suficientes para todo o conjunto elegível. Não se deduz de horas ou percentagens.",
+          "example": "A mesma pessoa em dois grupos no mesmo dia representa 1 dia efectivo; as horas legítimas mantêm-se.",
+          "reading": "Pode diferir de H/D, sobretudo em formações de 6 h ou com várias participações no mesmo dia."
+        }
+      ],
+      "indicator_source": "man_days.metrics",
+      "example_case": {
+        "title": "Comparar uma formação de 6 h e outra de 7 h",
+        "scenario": "Uma pessoa teve presença em dois dias de 6 horas.",
+        "steps": [
+          "Confira as marcações diárias e as horas reais importadas: 12 horas.",
+          "Divida 12 por 7 para obter 1,71 H/D após apresentação.",
+          "Conte os dois pares funcionário/data para obter 2 dias efectivos, se as datas estiverem completas.",
+          "Compare com duas presenças de 7 h: 14 horas, 2 H/D e 2 dias efectivos."
+        ],
+        "result": "H/D e dias efectivos podem diferir sem erro no cálculo.",
+        "check": "Não deduza as datas a partir do total de horas se não houver registos diários suficientes.",
+        "avoid": "Não mudar o divisor H/D para 6 só porque a formação teve 6 horas por dia."
+      }
+    },
+    {
+      "id": "cadastro",
+      "title": "9. Registo e unidades orgânicas",
+      "steps": [
+        "Em Gestão de Formações, os cartões Funcionários EPAL, Com histórico registado, Sem histórico registado e Cobertura do histórico distinguem o registo do histórico de formação.",
+        "Funcionários EPAL conta o registo oficial, independentemente de haver formações. Com histórico e Sem histórico dividem esse universo; a cobertura é a proporção de funcionários com histórico registado.",
+        "Pesquise pelo número mecanográfico antes de corrigir dados. Nomes semelhantes não autorizam unir pessoas diferentes.",
+        "Direcção, Gabinete e Outros órgãos organizam as unidades. Designações ou atribuições pendentes devem permanecer em conferência até existir confirmação; não atribua automaticamente Norte ou Sul.",
+        "Depois de uma alteração administrativa confirmada, confira a ficha e os filtros. O registo administrativo não substitui nem altera presenças, avaliações, grupos ou certificados."
+      ],
+      "important": "Uma actualização em lote deve ser conferida na pré-visualização e confirmada apenas no âmbito autorizado. Não elimine casos pendentes para obter um número pretendido de unidades.",
+      "example_case": {
+        "title": "Consultar alguém que ainda não tem formação",
+        "scenario": "Um funcionário oficial não possui participações na PMFE.",
+        "steps": [
+          "Pesquise o mecanográfico no registo.",
+          "Abra a ficha e confira a unidade orgânica e os dados administrativos.",
+          "Reconheça que a ausência de histórico não elimina o funcionário do universo oficial.",
+          "Se for participar numa formação, inscreva a pessoa existente no grupo correcto."
+        ],
+        "result": "O funcionário continua no registo, sem precisar de uma participação fictícia.",
+        "check": "Confira a identidade antes de acrescentar dados ou corrigir a unidade.",
+        "avoid": "Não criar outro funcionário para que apareça no grupo."
+      }
+    },
+    {
+      "id": "kpis-cadastro",
+      "title": "10. KPIs do registo e cobertura do histórico",
+      "steps": [
+        "Onde consultar: Gestão de Formações → Colaboradores & Formação.",
+        "Abra cada indicador para consultar definição, cálculo, critérios e exemplo. No PDF, as definições ficam desenvolvidas."
+      ],
+      "important": "",
+      "indicators": [
+        {
+          "id": "kpi-001",
+          "name": "Funcionários EPAL",
+          "meaning": "Total de funcionários do registo, tenham ou não formações. Unidade: pessoas.",
+          "formula": "Contagem dos funcionários existentes no registo.",
+          "criteria": "Os quatro cartões são globais: a pesquisa ou paginação da lista não reduz o registo contado.",
+          "example": "Com o registo oficial actual, o cartão apresenta 1.510.",
+          "reading": "É o universo administrativo; não mede presença, inscrição ou formação concluída."
+        },
+        {
+          "id": "kpi-002",
+          "name": "Com histórico registado",
+          "meaning": "Pessoas distintas com pelo menos um registo operacional ou consolidado de formação.",
+          "formula": "Contagem distinta de funcionários com histórico operacional/consolidado.",
+          "criteria": "Não exige documento anexo nem certificado; não conta apenas os resultados visíveis na página da lista.",
+          "example": "10 participações de 4 funcionários representam 4 pessoas com histórico.",
+          "reading": "Ter histórico não significa presença comprovada ou conclusão."
+        },
+        {
+          "id": "kpi-003",
+          "name": "Sem histórico registado",
+          "meaning": "Funcionários do registo sem esse histórico de formação.",
+          "formula": "Funcionários EPAL − Com histórico registado.",
+          "criteria": "É complementar ao cartão anterior no mesmo universo global.",
+          "example": "1.510 − 4 = 1.506.",
+          "reading": "Não significa que nunca tenham tido formação fora dos registos da PMFE."
+        },
+        {
+          "id": "kpi-004",
+          "name": "Cobertura do histórico",
+          "meaning": "Percentagem do registo com histórico registado. Unidade: %.",
+          "formula": "Com histórico registado ÷ Funcionários EPAL × 100.",
+          "criteria": "Sem funcionários, o cartão actual apresenta 0%. Não confundir com cobertura de presença no Dashboard.",
+          "example": "4 ÷ 1.510 × 100 = 0,26%.",
+          "reading": "Mede preenchimento/abrangência do histórico, não assiduidade."
+        }
+      ],
+      "indicator_source": "views.home",
+      "example_case": {
+        "title": "Explicar a cobertura do histórico",
+        "scenario": "Considere um universo ilustrativo de 1.510 funcionários e 4 com histórico.",
+        "steps": [
+          "Identifique o total global do registo: 1.510.",
+          "Conte as pessoas com histórico: 4, mesmo que tenham 10 participações.",
+          "Sem histórico corresponde a 1.510 − 4 = 1.506.",
+          "Cobertura corresponde a 4/1.510 ×100, aproximadamente 0,26%."
+        ],
+        "result": "Os dois totais de pessoas completam o universo registado.",
+        "check": "A pesquisa e a paginação da lista não devem ser confundidas com estes cartões globais.",
+        "avoid": "Não usar 10 participações como se fossem 10 funcionários com histórico."
+      }
+    },
+    {
+      "id": "catalogo",
+      "title": "11. Catálogo de formações",
+      "steps": [
+        "Abra Gestão de Formações → Planeamento e Grupos. Pesquise pelo nome, código ou área; utilize os filtros de disponibilidade e área.",
+        "Abra uma formação existente antes de criar outra. Para acrescentar uma formação, utilize Nova acção formativa dentro da Gestão de Formações/Planeamento, preencha os campos e guarde.",
+        "Para realizar uma formação disponível, escolha Criar grupo. A ausência de um documento anexo não é uma condição geral para criar o grupo. Formações arquivadas ou assinaladas por rever e restrições de permissão continuam protegidas.",
+        "Use Ver grupos para consultar as edições existentes, datas, participantes e acções. Cada grupo corresponde a uma realização da formação.",
+        "Para corrigir identificação, área ou disponibilidade, utilize Editar acção. Alterações à duração já registada podem exigir justificação e referência nos campos próprios.",
+        "Eliminar só está disponível quando a formação não tem dependências e as regras de protecção o permitem. Formações importadas protegidas ou com grupos/histórico devem ser arquivadas, em vez de eliminar os dados associados."
+      ],
+      "important": "O código identifica a formação; cada realização em datas/grupos diferentes mantém a sua identidade.",
+      "image": "planeamento.png",
+      "image_alt": "Catálogo e grupos no Planeamento",
+      "example_case": {
+        "title": "Reutilizar o catálogo sem duplicar a formação",
+        "scenario": "Vai preparar uma nova realização de uma formação já catalogada.",
+        "steps": [
+          "Pesquise parte do nome no Planeamento e confira código e área.",
+          "Abra Ver grupos para saber se a realização pretendida já existe.",
+          "Se for outra realização legítima, utilize Criar grupo na mesma formação disponível.",
+          "Se a criação estiver protegida, leia a razão e reveja a disponibilidade/identificação pelo acesso autorizado."
+        ],
+        "result": "É criado um grupo da formação existente, sem duplicar o título do catálogo.",
+        "check": "A falta de um anexo não é uma condição geral para criar o grupo.",
+        "avoid": "Não criar um segundo curso só para contornar uma protecção da formação existente."
+      },
+      "figure_number": 6
+    },
+    {
+      "id": "recursos",
+      "title": "12. Formadores: pesquisar, associar e corrigir",
+      "steps": [
+        "Em Gestão de Formações → Planeamento, abra Formadores. Pesquise o nome antes de criar um novo registo.",
+        "Confira nome, contactos e disponibilidade. Se o formador já existir com uma grafia abreviada, corrija o registo autorizado em vez de criar uma segunda pessoa.",
+        "Para acrescentar um formador, utilize a acção de criação, preencha os campos e guarde. Não preencha contactos por suposição.",
+        "No grupo, seleccione o formador pelo registo existente. Confira a entidade formadora separadamente: uma pessoa e a organização que representa não são o mesmo dado.",
+        "Ao corrigir um grupo, confira os conflitos de disponibilidade e a mensagem de sucesso. O histórico das participações já registadas mantém as suas regras próprias de protecção."
+      ],
+      "important": "A gestão operacional utiliza formadores e locais. Não é necessário configurar uma subdivisão física adicional para preencher um grupo.",
+      "example_case": {
+        "title": "Associar o formador correcto",
+        "scenario": "O mesmo formador aparece num documento com um nome abreviado.",
+        "steps": [
+          "Abra Formadores e pesquise o nome conhecido.",
+          "Confira o registo e os contactos antes de concluir que é outra pessoa.",
+          "No grupo, seleccione o formador existente e confira a entidade formadora.",
+          "Guarde e confirme o nome apresentado no resumo do grupo."
+        ],
+        "result": "O grupo utiliza o formador correcto sem duplicação de registo.",
+        "check": "Quando não conseguir identificar a pessoa com segurança, peça confirmação ao responsável.",
+        "avoid": "Não substituir contactos nem nomes apenas por semelhança."
+      }
+    },
+    {
+      "id": "locais",
+      "title": "13. Locais: escolher, acrescentar e reutilizar",
+      "steps": [
+        "Abra Gestão de Formações → Planeamento → Locais para consultar os locais registados e os locais do projecto.",
+        "Ao criar ou editar um grupo, abra Local da formação e procure a designação correcta. Confirme o local e a localização antes de seleccionar.",
+        "Se o local ainda não existe, clique + Novo local. No campo próprio, escreva o nome e a localização de forma clara e sem abreviaturas ambíguas.",
+        "Confirme o restante formulário e guarde o grupo. O novo local fica disponível para utilização nos próximos grupos, de acordo com o fluxo existente.",
+        "Num grupo seguinte, seleccione o local já existente. Não crie outra designação para o mesmo local apenas por diferença de espaços, pontuação ou abreviatura.",
+        "Se um local precisar de correcção administrativa, utilize o formulário autorizado de local ou solicite ao responsável. Confira os grupos associados antes de tornar um local indisponível; não substitua o local histórico por outro sem confirmação."
+      ],
+      "important": "Seleccione o nome e a localização correctos. Reutilize a designação existente para evitar duplicações de locais.",
+      "image": "locais.png",
+      "image_alt": "Lista actual de locais de formação na PMFE.",
+      "example_case": {
+        "title": "Usar Kikuxi e acrescentar outro local quando necessário",
+        "scenario": "Uma realização decorre num local já registado; outra utilizará um novo local confirmado.",
+        "steps": [
+          "No primeiro grupo, seleccione Centro de Formação da EPAL — Kikuxi, ou a designação oficial existente.",
+          "Não escreva outra variante desse nome se a opção correcta já está na lista.",
+          "Para o novo local confirmado, utilize + Novo local e preencha nome e localização no campo próprio.",
+          "Guarde o grupo; num grupo seguinte, procure e seleccione esse local já existente."
+        ],
+        "result": "Cada grupo utiliza apenas Local da formação e os nomes podem ser reutilizados.",
+        "check": "Confira o local no resumo do grupo depois de guardar.",
+        "avoid": "Não criar nomes ligeiramente diferentes para o mesmo local nem alterar um local histórico sem confirmação."
+      },
+      "figure_number": 7
+    },
+    {
+      "id": "grupos",
+      "title": "14. Criar grupos e utilizar o calendário",
+      "steps": [
+        "Abra a formação no catálogo e escolha a acção de criação de grupo.",
+        "Seleccione os dias efectivos no calendário, o formador, o local, a capacidade e o horário.",
+        "Confira as horas diárias e as pausas. O valor por defeito é 7 horas quando não existe configuração; pode usar 6 ou outra duração válida.",
+        "Guarde o grupo provisório ou confirme a reserva quando todos os elementos necessários estiverem disponíveis.",
+        "Se a plataforma detectar um grupo idêntico, abra o existente. Não crie outro grupo para reimportar a mesma lista.",
+        "Se criou um grupo por engano, abra a acção Eliminar e confira a confirmação. A eliminação só é permitida para grupos sem resultados ou dependências protegidas. A plataforma bloqueia a eliminação quando existem dados que devem ser conservados.",
+        "Ao seleccionar o local ou formador, pesquise o recurso existente. Não recrie um local já disponível com uma grafia diferente.",
+        "No calendário, confira os dias efectivamente seleccionados antes de guardar; início e fim podem abranger pausas entre sessões. Não conte dias sem formação como dias efectivos.",
+        "Após guardar, confira o código do grupo, datas, local, formador, horas e estado da reserva. O aviso de conflito deve ser resolvido pelo responsável; não altere horários só para esconder o conflito."
+      ],
+      "important": "Os dias efectivos, as horas e o horário devem ser coerentes. O calendário fica condicionado pelo estado do grupo e pelas inscrições existentes.",
+      "example_case": {
+        "title": "Configurar três dias efectivos de 7 horas",
+        "scenario": "Vai preparar uma realização de três dias com almoço.",
+        "steps": [
+          "Seleccione os três dias reais no calendário e confira início e fim.",
+          "Defina 08h30–16h30, 7 horas efectivas e 1 hora de pausa, se esse for o horário confirmado.",
+          "Escolha formador, local e capacidade. Reveja conflitos e o estado provisório/confirmado.",
+          "Guarde e confira dias, horário, horas por dia, local e código do grupo."
+        ],
+        "result": "A duração por participante é 3 ×7 = 21 horas, sem contar o almoço como formação.",
+        "check": "Uma pausa entre dias não deve ser contada como sessão efectiva.",
+        "avoid": "Não seleccionar todos os dias do intervalo se não houve formação em todos eles."
+      }
+    },
+    {
+      "id": "inscricoes",
+      "title": "15. Inscrever e gerir formandos",
+      "steps": [
+        "Abra um grupo planeado e utilize Seleccionar formandos para a lista.",
+        "Pesquise por nome ou mecanográfico, consulte as sugestões e confira a ficha quando necessário.",
+        "Seleccione os funcionários pretendidos e reveja os avisos sobre histórico, capacidade, inscrição existente e eventual repetição.",
+        "Confirme a selecção apenas depois de conferir o grupo e as pessoas.",
+        "Para repetições ou reciclagens, utilize a acção específica quando estiver disponível e autorizada, com justificação e referência.",
+        "Na lista do grupo, confira cada nome e mecanográfico antes de confirmar. Pesquisar um apelido não autoriza associar a primeira pessoa da lista.",
+        "Se houver erro, utilize as acções disponíveis do registo e regresse ao mesmo grupo após guardar. A remoção/alteração de inscrição com resultados pode ser protegida; não elimine presenças ou avaliações para a contornar."
+      ],
+      "important": "Uma inscrição não comprova presença. Não transfira funcionários entre grupos sem rever as evidências e a confirmação exigida.",
+      "example_case": {
+        "title": "Inscrever sem duplicar participantes",
+        "scenario": "Precisa de incluir uma lista de funcionários num grupo.",
+        "steps": [
+          "Abra o grupo e a selecção de formandos.",
+          "Pesquise cada mecanográfico e confira o nome completo.",
+          "Reveja os avisos de inscrição já existente, capacidade e repetição.",
+          "Confirme a lista e confira os nomes no grupo antes de importar presenças."
+        ],
+        "result": "Cada funcionário pretendido fica associado uma vez à realização correcta.",
+        "check": "Se alguém já estiver inscrito, utilize o registo existente.",
+        "avoid": "Não tratar a inscrição como confirmação de presença."
+      }
+    },
+    {
+      "id": "listas-presenca",
+      "title": "16. Listas de presença: preparar, imprimir e exportar em Excel/PDF",
+      "steps": [
+        "Abra Gestão de Formações → Planeamento → formação → Ver grupos → grupo. Localize Lista de presença dos formandos.",
+        "Confira a realização, o local, o formador, o horário e os participantes. A lista utiliza o grupo aberto; não escolha uma edição apenas porque tem o mesmo título.",
+        "Na lista operacional, seleccione um dia efectivo do calendário. Cada documento diário corresponde à data escolhida. Se faltarem dias, reveja o calendário antes de exportar.",
+        "Clique Abrir PDF para imprimir. Confira cabeçalho, data, grupo, nomes/mecanográficos e colunas de assinatura; guarde ou imprima pelo navegador.",
+        "Para Excel, use Exportar lista dos formandos em Excel na mesma selecção de dia. Abra o ficheiro e confira se corresponde ao mesmo grupo/data do PDF.",
+        "Hora de chegada e rubrica ficam em branco para preenchimento presencial. Exportar ou imprimir a lista não transforma uma inscrição em presença confirmada.",
+        "Para grupos anteriores/históricos, utilize os acessos próprios de lista histórica em PDF ou Excel. São consultas/segundas vias: assinaturas permanecem em branco e não são reconstituídas por suposição.",
+        "Se os botões estiverem indisponíveis, confira participantes, dias efectivos, estado do grupo e acesso. Um grupo cancelado não disponibiliza a lista operacional.",
+        "Depois da formação, recolha a lista real e confira as marcações. Utilize o modelo e o fluxo de assiduidade para registar os dados; a lista Excel para assinatura não é o modelo de importação.",
+        "Guarde e partilhe as listas apenas em locais autorizados. Ao disponibilizar um exemplo para demonstração, oculte os dados pessoais."
+      ],
+      "example_case": {
+        "title": "Exportar a lista do primeiro dia de um grupo com três sessões",
+        "scenario": "Exportar a lista do primeiro dia de um grupo com três sessões",
+        "steps": [
+          "Abra o grupo correcto e seleccione a primeira data efectiva.",
+          "Gere o PDF, confira participantes e data e imprima para recolha presencial.",
+          "Gere também o Excel da mesma data se precisar de consultar ou organizar a lista administrativamente.",
+          "Depois da sessão, confira a lista real e prepare P/A no modelo de assiduidade, sem usar a impressão como confirmação."
+        ],
+        "result": "Excel e PDF identificam a mesma realização e dia; os campos presenciais continuam em branco.",
+        "check": "Nomes e mecanográficos devem corresponder ao grupo, sem repetições indevidas.",
+        "avoid": "Não utilizar uma segunda via como prova de assinatura nem importar a lista de assinatura como modelo de assiduidade."
+      },
+      "image": "lista-presenca-ecra.png",
+      "image_alt": "Selecção do dia e acções de exportação da lista de presença.",
+      "figures": [
+        {
+          "image": "lista-presenca-pdf.png",
+          "title": "Lista diária de presença em PDF — exemplo com identificação ocultada.",
+          "number": 9,
+          "id": "fig-listas-presenca-9"
+        }
+      ],
+      "tables": [
+        {
+          "id": "lista-dia",
+          "title": "Exemplo de conferência da lista diária",
+          "headers": [
+            "Campo",
+            "O que conferir",
+            "Finalidade"
+          ],
+          "rows": [
+            [
+              "Formação/grupo",
+              "Realização exacta e código",
+              "Evitar imprimir outra edição"
+            ],
+            [
+              "Dia efectivo",
+              "Data seleccionada no calendário",
+              "Lista da sessão correcta"
+            ],
+            [
+              "Funcionário",
+              "Nome e mecanográfico",
+              "Identificação exacta"
+            ],
+            [
+              "Chegada/rubrica",
+              "Campos em branco para recolha real",
+              "Não inventar assinaturas"
+            ],
+            [
+              "Segunda via",
+              "Indicação histórica quando aplicável",
+              "Consulta não prova assinatura"
+            ]
+          ],
+          "note": "",
+          "widths": [
+            0.22,
+            0.39,
+            0.39
+          ],
+          "number": 1
+        }
+      ],
+      "figure_number": 8
+    },
+    {
+      "id": "excel",
+      "title": "17. Modelo Excel e importação de assiduidade",
+      "steps": [
+        "No grupo correcto, escolha Modelo Excel de assiduidade. O ficheiro fica preenchido com a identificação e os dias do grupo.",
+        "Na folha Formação, confira título, código, grupo, horas diárias e referência da lista.",
+        "Na folha Assiduidade, indique o mecanográfico e preencha P para presença ou A para ausência em todos os dias. O nome é opcional; quando preenchido, deve corresponder ao número.",
+        "Indique Certificado obtido como Sim, Não ou em branco se desconhecido. Para Sim, forneça uma referência administrativa válida e resolva situações de ausência integral.",
+        "Em Importar assiduidade, envie o Excel, escolha Verificar Excel, confira os resultados, assinale a confirmação e escolha Confirmar importação.",
+        "Se enviar novamente o mesmo conteúdo, a plataforma informa que já foi importado e não cria participações repetidas.",
+        "Conserve o modelo e os identificadores do grupo. Não copie o ficheiro de outro grupo sem voltar a descarregar o modelo correcto.",
+        "Uma célula vazia de assiduidade não representa A; preencha todas as marcações exigidas. Certificado em branco significa desconhecido.",
+        "Reveja os erros da pré-visualização antes de confirmar. Registos divergentes devem ser corrigidos na origem ou pelo fluxo autorizado, sem criar outra pessoa ou participação."
+      ],
+      "important": "Só são aceites ficheiros .xlsx até 5 MB. Células de presença em falta não são tratadas como ausências. Ficheiros divergentes não substituem silenciosamente participações já gravadas.",
+      "image": "importacao.png",
+      "image_alt": "Pré-visualização real do Excel antes da confirmação de importação",
+      "example_case": {
+        "title": "Importar uma lista e verificar a repetição",
+        "scenario": "O grupo tem três dias e uma lista administrativa conferida.",
+        "steps": [
+          "Descarregue o modelo do próprio grupo e confira os metadados.",
+          "Preencha mecanográficos, P/A em cada dia e Certificado obtido Sim/Não ou desconhecido conforme o facto real.",
+          "Envie em Importar assiduidade, escolha Verificar Excel e reveja a pré-visualização e os erros.",
+          "Confirme apenas o que está correcto. Se repetir o mesmo ficheiro, confira que a plataforma reconhece a repetição sem criar participações novas."
+        ],
+        "result": "Os dados entram no grupo correcto; a repetição idêntica não multiplica o histórico.",
+        "check": "Uma divergência deve ser resolvida antes de nova confirmação.",
+        "avoid": "Não descarregar um modelo de outro grupo nem substituir datas só para o ficheiro ser aceite."
+      },
+      "tables": [
+        {
+          "id": "assiduidade",
+          "title": "Exemplo ilustrativo de preenchimento diário",
+          "headers": [
+            "Formando",
+            "Dia 1",
+            "Dia 2",
+            "Dia 3",
+            "Presenças"
+          ],
+          "rows": [
+            [
+              "Exemplo A",
+              "P",
+              "P",
+              "P",
+              "3"
+            ],
+            [
+              "Exemplo B",
+              "P",
+              "A",
+              "P",
+              "2"
+            ],
+            [
+              "Exemplo C",
+              "A",
+              "A",
+              "A",
+              "0"
+            ]
+          ],
+          "note": "Preencha os mecanográficos reais apenas no modelo oficial do grupo. Com 7 h/dia: 21 h, 14 h e 0 h, respectivamente; o exemplo não decide certificados.",
+          "widths": [
+            0.36,
+            0.14,
+            0.14,
+            0.14,
+            0.22
+          ],
+          "number": 2
+        }
+      ],
+      "figure_number": 10
+    },
+    {
+      "id": "assiduidade",
+      "title": "18. Interpretar presenças, assiduidade e horas",
+      "steps": [
+        "Confira o número de presenças e faltas apurado a partir de P/A nos dias efectivos do grupo.",
+        "A assiduidade é calculada como presenças divididas pelos dias previstos, multiplicado por 100.",
+        "As horas frequentadas correspondem às presenças multiplicadas pelas horas diárias configuradas.",
+        "Exemplo: em dois dias de 7 horas, P/P corresponde a 14 horas e 100%; P/A a 7 horas e 50%; A/A a zero horas e 0%. Num grupo de 6 horas diárias, duas presenças correspondem a 12 horas.",
+        "A plataforma recalcula os resultados no servidor. Não usa alterações manuais às colunas de fórmulas como prova de presença."
+      ],
+      "important": "Horas de participantes não são a duração da acção de formação. Dados desconhecidos não são preenchidos com valores inventados.",
+      "example_case": {
+        "title": "Conferir P/P/A num grupo de três dias",
+        "scenario": "A pessoa esteve presente em dois dos três dias de 7 horas.",
+        "steps": [
+          "Confira no papel ou registo administrativo as marcações P, P e A.",
+          "Conte 2 presenças em 3 dias previstos.",
+          "Assiduidade = 2/3 ×100 = 66,67%; horas frequentadas = 2 ×7 = 14.",
+          "Confira os valores na participação depois da importação, sem deduzir daí a decisão de certificado."
+        ],
+        "result": "A presença real produz 14 horas e 66,67% de assiduidade.",
+        "check": "O dia A é ausência confirmada; um campo vazio precisa de conferência.",
+        "avoid": "Não alterar A para P para fazer a assiduidade coincidir com o certificado."
+      }
+    },
+    {
+      "id": "certificados",
+      "title": "19. Certificados obtidos, documentos e entrega",
+      "steps": [
+        "Registe Certificado obtido no Excel de assiduidade pela indicação explícita Sim/Não. Sim não significa entrega ao formando.",
+        "Consulte Notas e certificados e o Arquivo de certificados pelos acessos existentes no Planeamento.",
+        "Para anexar um PDF, abra a ficha e a gestão de documentos, escolha a participação correcta e forneça os dados solicitados.",
+        "Para entregar um certificado, abra o grupo, escolha Registar entrega na participação correcta e confira funcionário, formação, grupo e período.",
+        "Preencha a data, o responsável, a referência e a fundamentação e confirme explicitamente. Uma evidência administrativa válida pode ser usada sem PDF.",
+        "Consulte as entregas existentes antes de gravar. O fluxo específico protege entregas já confirmadas contra repetição.",
+        "Certificado obtido e certificado entregue são informações distintas. Um certificado pode estar obtido e ainda não entregue. A falta de entrega não retira automaticamente a obtenção.",
+        "Ao corrigir uma participação, confira Certificado entregue e a data de entrega. Depois de guardar, volte a consultar o grupo, a ficha e o Dashboard com os mesmos filtros. A referência a um certificado ou a presença de um PDF, por si só, não deve ser confundida com uma entrega confirmada.",
+        "Não deduza a obtenção do certificado apenas da assiduidade. Registe a decisão real; a pessoa pode ter certificado obtido mesmo sem 100% de presença. Entrega ao formando e entrega aos RH devem ser identificadas conforme o registo disponível."
+      ],
+      "important": "Não confirme uma entrega fictícia para testar. Obtido/emitido, entregue e elegível não devem ser somados nem confundidos.",
+      "example_case": {
+        "title": "Obter o certificado sem o ter recebido",
+        "scenario": "A obtenção está confirmada, mas a entrega ao formando ainda não ocorreu.",
+        "steps": [
+          "Confira Certificado obtido = Sim na origem autorizada da participação.",
+          "Mantenha Certificado entregue = Não enquanto não houver entrega real.",
+          "Guarde a correcção e volte ao grupo/ficha para conferir os estados.",
+          "Quando a entrega ocorrer, utilize o fluxo próprio com data, responsável e referência administrativa."
+        ],
+        "result": "A pessoa contribui para obtidos sem contribuir para entregues até à confirmação da entrega.",
+        "check": "Confira também se o destinatário foi o formando ou os RH.",
+        "avoid": "Não marcar entrega apenas porque existe um PDF ou porque o curso terminou."
+      },
+      "tables": [
+        {
+          "id": "estados-certificado",
+          "title": "Estados que devem permanecer separados",
+          "headers": [
+            "Estado",
+            "O que significa",
+            "O que não confirma"
+          ],
+          "rows": [
+            [
+              "Obtido",
+              "Obtenção explicitamente registada",
+              "Entrega ao participante"
+            ],
+            [
+              "Emitido",
+              "Produção/emissão registada",
+              "Recepção pelo participante"
+            ],
+            [
+              "Entregue",
+              "Entrega reconhecida no destino",
+              "Nota ou assiduidade de 100%"
+            ],
+            [
+              "PDF anexo",
+              "Documento associado",
+              "Emissão/entrega por si só"
+            ]
+          ],
+          "note": "",
+          "widths": [
+            0.2,
+            0.4,
+            0.4
+          ],
+          "number": 3
+        }
+      ]
+    },
+    {
+      "id": "documentos-anexos",
+      "title": "20. Documentos: anexar, associar, consultar, arquivar e reactivar",
+      "steps": [
+        "Abra a ficha individual exacta e localize Documentos. Para o formulário completo, utilize Gerir documentos. O acesso exige as permissões existentes de documentos privados.",
+        "Escolha o Tipo de documento. CV e Bilhete de Identidade pertencem ao funcionário e não devem estar associados a uma formação. Certificados e comprovativos exigem a participação correspondente.",
+        "Para certificado/comprovativo, seleccione a formação e confira o período e a referência da participação. A lista inclui apenas participações do funcionário; não associe o documento a outra edição apenas por título semelhante.",
+        "Seleccione um ficheiro PDF válido, até 10 MB. Fotografias, Excel e ficheiros renomeados para .pdf não substituem um PDF válido. Se necessário, prepare/converta o documento fora da plataforma antes de enviar.",
+        "No formulário completo, preencha Observações quando for útil para identificar a finalidade e a origem. Não acrescente dados pessoais desnecessários.",
+        "Clique Guardar no formulário da ficha ou Guardar documento no ecrã completo. Aguarde a mensagem de sucesso; se houver erro de tipo, tamanho ou associação, corrija-o antes de voltar a enviar.",
+        "Confira na lista o tipo, o nome do ficheiro, a formação associada, a data e o estado. Use Descarregar PDF/Descarregar e abra o documento para confirmar que é o ficheiro correcto e legível.",
+        "O envio conserva o ficheiro e a sua identificação de integridade. Não altera sozinho a obtenção, emissão ou entrega do certificado; confirme esses estados pelo fluxo próprio.",
+        "Se anexou o documento errado, não substitua silenciosamente o conteúdo antigo. Em Gerir documentos, indique o motivo e utilize Arquivar. Depois envie o documento correcto com a associação adequada.",
+        "Para recuperar um documento arquivado, o utilizador autorizado indica o motivo e utiliza Reactivar. O registo anterior fica preservado; arquivar não equivale a eliminar definitivamente.",
+        "Os comprovativos dirigidos aos RH e os estados de entrega têm fluxos administrativos próprios. Use as opções efectivamente disponibilizadas ao seu perfil, sem escolher um tipo diferente apenas para contornar uma restrição.",
+        "Se um descarregamento indicar problema de integridade ou ficheiro indisponível, não envie outro PDF por cima. Registe o problema e encaminhe para o responsável pela recuperação."
+      ],
+      "example_case": {
+        "title": "Anexar um certificado à participação certa e corrigir um envio errado",
+        "scenario": "Anexar um certificado à participação certa e corrigir um envio errado",
+        "steps": [
+          "Pesquise o mecanográfico, abra Gerir documentos e seleccione Certificado.",
+          "Escolha a participação com grupo/período correctos, seleccione o PDF e guarde.",
+          "Descarregue o documento guardado e confira a primeira e a última página.",
+          "Se for o ficheiro errado, arquive com motivo e anexe a versão correcta, conservando a rastreabilidade.",
+          "Só confirme a entrega no registo de entrega se ela tiver efectivamente ocorrido."
+        ],
+        "result": "O PDF está associado ao funcionário e à participação correctos; a entrega mantém o seu estado próprio.",
+        "check": "CV/BI sem formação; certificado/comprovativo com participação; tamanho máximo e conteúdo legível.",
+        "avoid": "Não anexar à pessoa errada nem marcar certificado entregue apenas porque anexou um PDF."
+      },
+      "image": "anexar-documentos.png",
+      "image_alt": "Formulário real de documentos privados: tipo, participação, observações e ficheiro PDF.",
+      "tables": [
+        {
+          "id": "anexos",
+          "title": "Associação dos documentos privados",
+          "headers": [
+            "Tipo",
+            "Formação/participação",
+            "Conferência"
+          ],
+          "rows": [
+            [
+              "CV",
+              "Deixar vazia",
+              "Documento do funcionário"
+            ],
+            [
+              "Bilhete de Identidade",
+              "Deixar vazia",
+              "Acesso restrito e dados legíveis"
+            ],
+            [
+              "Certificado",
+              "Obrigatória",
+              "Edição e pessoa correctas"
+            ],
+            [
+              "Comprovativo ao participante",
+              "Obrigatória",
+              "Não confirma entrega por anexação"
+            ],
+            [
+              "Entrega aos RH",
+              "Fluxo administrativo próprio",
+              "Não substituir pelo tipo de participante"
+            ]
+          ],
+          "note": "Utilize apenas os tipos disponibilizados no seu formulário e perfil. Não altere o tipo para contornar restrições.",
+          "widths": [
+            0.3,
+            0.31,
+            0.39
+          ],
+          "number": 4
+        }
+      ],
+      "figure_number": 11
+    },
+    {
+      "id": "kpis-certificacao",
+      "title": "21. KPIs de certificação e estados de entrega",
+      "steps": [
+        "Onde consultar: Certificação Técnica, ficha individual, registo de certificados e relatórios aplicáveis.",
+        "Abra cada indicador para consultar definição, cálculo, critérios e exemplo. No PDF, as definições ficam desenvolvidas."
+      ],
+      "important": "",
+      "indicators": [
+        {
+          "id": "kpi-031",
+          "name": "Certificados obtidos",
+          "meaning": "Obtenções explicitamente confirmadas.",
+          "formula": "Contagem das participações com Certificado obtido = Sim.",
+          "criteria": "A origem corrente é a indicação confirmada na importação de assiduidade; desconhecido não é Não.",
+          "example": "10 Sim e 2 desconhecidos → 10 obtidos, 2 por confirmar.",
+          "reading": "Não requer entrega; não é calculado automaticamente por assiduidade."
+        },
+        {
+          "id": "kpi-032",
+          "name": "Certificados emitidos",
+          "meaning": "Emissões registadas explicitamente ou reconhecidas no resumo consolidado.",
+          "formula": "Soma das emissões reconhecidas no âmbito.",
+          "criteria": "Os resumos de evidência podem conter contagens próprias; anexar PDF não confirma sozinho a emissão.",
+          "example": "10 obtidos e 8 emissões podem coexistir.",
+          "reading": "Obtenção é direito/resultado; emissão é produção do certificado."
+        },
+        {
+          "id": "kpi-033",
+          "name": "Taxa de emissão",
+          "meaning": "Percentagem dos obtidos com emissão explicitamente registada no serviço de certificação.",
+          "formula": "Obtidos com emissão Sim ÷ obtidos Sim × 100.",
+          "criteria": "Emitidos sem obtenção conhecida ficam identificados fora dessa base; denominador zero → —.",
+          "example": "8 emitidos entre 10 obtidos → 80%.",
+          "reading": "Não usa entregues no numerador; não é a taxa de entrega."
+        },
+        {
+          "id": "kpi-034",
+          "name": "Taxa de entrega sobre emitidos",
+          "meaning": "Percentagem das emissões explicitamente marcadas como entregues.",
+          "formula": "Emitidos com entrega Sim ÷ emitidos Sim × 100.",
+          "criteria": "Indicador do serviço/exportações aplicáveis; entregas sem emissão confirmada são assinaladas fora desta base.",
+          "example": "6 entregues entre 8 emitidos → 75%.",
+          "reading": "Diferente da proporção de participações com entrega e do total de obtidos."
+        },
+        {
+          "id": "kpi-035",
+          "name": "Certificados por entregar / pendentes de entrega",
+          "meaning": "Emissões ainda sem entrega registada.",
+          "formula": "Na contagem geral: emitidos Sim sem entrega reconhecida; no estado explícito: emitidos Sim com entrega Não.",
+          "criteria": "Desconhecido e Não são discriminados nas consultas que dispõem dessa distinção.",
+          "example": "8 emitidos: 6 entregues, 1 Não, 1 desconhecido → 2 sem entrega reconhecida.",
+          "reading": "Confira o detalhe antes de tratar todos como recusas ou atrasos."
+        },
+        {
+          "id": "kpi-036",
+          "name": "Certificados entregues aos RH",
+          "meaning": "Entregas aos Recursos Humanos explicitamente registadas.",
+          "formula": "Contagem dos estados de entrega aos RH = Sim.",
+          "criteria": "Entregar aos RH não deve ser assumido como entrega pessoal ao formando.",
+          "example": "1 entrega aos RH e 0 ao formando podem estar correctas.",
+          "reading": "Conserve o destinatário e a evidência administrativa correcta."
+        },
+        {
+          "id": "kpi-037",
+          "name": "Declarações de certificado",
+          "meaning": "Registos com declaração de certificado existente.",
+          "formula": "Contagem das participações com declaração preenchida.",
+          "criteria": "Contada separadamente da emissão e entrega.",
+          "example": "Um registo com declaração e sem entrega não acrescenta entrega confirmada.",
+          "reading": "Não é sinónimo de certificado obtido ou entregue."
+        },
+        {
+          "id": "kpi-038",
+          "name": "Emissões e entregas datadas no período",
+          "meaning": "Eventos com data explícita dentro do intervalo seleccionado para o evento.",
+          "formula": "Contagem de emissões/entregas cuja data pertence ao intervalo.",
+          "criteria": "Eventos sem data não são atribuídos a um mês; distinguem-se das formações seleccionadas pela data de início.",
+          "example": "Uma formação de Janeiro com entrega em Março integra entregas de Março.",
+          "reading": "Não compare com um universo por data de início como se fosse o mesmo."
+        },
+        {
+          "id": "kpi-039",
+          "name": "Certificados elegíveis e previstos por emitir",
+          "meaning": "Elegibilidade operacional reconhecida e pendência anterior à emissão.",
+          "formula": "Elegíveis: soma de participações que cumprem os critérios reconhecidos; previstos: elegíveis sem emissão nem entrega.",
+          "criteria": "Conclusão confirmada e regras aprovadas/decisão explícita; exclusão de duplicação comprovada do mesmo certificado. Não é a mesma origem de Obtidos Sim no Excel.",
+          "example": "Uma participação elegível ainda sem emissão gera um previsto.",
+          "reading": "Não forçar elegibilidade por nota ou presença sem regra confirmada."
+        },
+        {
+          "id": "kpi-040",
+          "name": "Certificados por verificar",
+          "meaning": "Participações sem emissão/entrega e sem previsão elegível reconhecida.",
+          "formula": "Contagem da condição Por verificar no resumo operacional.",
+          "criteria": "Não prova reprovação nem inexistência de direito; pode faltar decisão ou evidência.",
+          "example": "Uma conclusão com critérios ainda por homologar pode exigir conferência.",
+          "reading": "Trate como tarefa de revisão, não como certificado perdido."
+        }
+      ],
+      "indicator_source": "operational_kpis.certification_summary;git_certification.certificate_indicators;operational_status",
+      "example_case": {
+        "title": "Explicar três totais diferentes",
+        "scenario": "Num exemplo existem 10 obtidos, 8 emitidos e 6 entregues entre os emitidos.",
+        "steps": [
+          "Separe cada estado e confirme a sua origem.",
+          "Taxa de emissão = 8/10 ×100 = 80%, se esses 8 pertencem aos 10 obtidos.",
+          "Taxa de entrega sobre emitidos = 6/8 ×100 = 75%.",
+          "Consulte o detalhe dos restantes estados, distinguindo Não de desconhecido."
+        ],
+        "result": "Os três totais podem ser diferentes sem uma inconsistência.",
+        "check": "O total de pessoas com certificado entregue pode ser inferior ao de certificados.",
+        "avoid": "Não somar obtidos, emitidos e entregues como se fossem certificados diferentes."
+      }
+    },
+    {
+      "id": "notas",
+      "title": "22. Notas, resultados e validação de grupos",
+      "steps": [
+        "Aceda a Notas e certificados no Planeamento para consultar e actualizar os registos autorizados.",
+        "Preencha apenas os valores e estados sustentados pelas evidências e reveja os dados antes de confirmar.",
+        "Utilize Validação de grupos quando tiver as permissões necessárias e confira o grupo/edição seleccionado.",
+        "Reveja conclusão, avaliação académica, assiduidade e certificação separadamente. Quando faltarem critérios ou notas, mantenha a situação por validar.",
+        "Se as evidências mudarem depois de uma decisão, consulte as situações a rever em vez de reutilizar uma validação desactualizada."
+      ],
+      "important": "A presença ou entrega de certificado não produz automaticamente uma aprovação académica. Não converta menções qualitativas em notas sem regra aprovada.",
+      "example_case": {
+        "title": "Rever uma decisão académica depois de corrigir a nota",
+        "scenario": "Uma participação teve a nota corrigida após uma validação.",
+        "steps": [
+          "Abra a participação correcta e confira a nota e o resultado actuais.",
+          "Consulte Validação de grupos com o perfil autorizado.",
+          "Reveja a situação A rever e os elementos que mudaram.",
+          "Registe a decisão actual apenas depois da conferência e com a justificação exigida."
+        ],
+        "result": "Os indicadores confirmados utilizam decisões actuais, não uma validação desactualizada.",
+        "check": "Uma nota alta não transforma automaticamente o estado em Aprovado.",
+        "avoid": "Não copiar uma decisão antiga sem conferir os valores actuais."
+      }
+    },
+    {
+      "id": "voltar-apos-guardar",
+      "title": "23. Corrigir e regressar ao grupo ou lista",
+      "steps": [
+        "Abra a correcção a partir do grupo ou da lista de participantes para conservar a origem da navegação.",
+        "Corrija apenas os campos necessários e guarde. A plataforma apresenta a confirmação de que as alterações foram guardadas.",
+        "Escolha Voltar ao grupo ou Continuar na lista para prosseguir com outro formando. A alternativa Continuar a corrigir este registo permite permanecer no mesmo registo; Ver ficha ou histórico abre a consulta pessoal.",
+        "Quando existir a opção de guardar e regressar directamente, seleccione-a para continuar no grupo/lista sem repetir todo o percurso.",
+        "Ao terminar, confira o resultado na página de origem. Numa consulta sobreposta, feche o painel para recuperar a página anterior; utilize Actualizar página de origem se necessário."
+      ],
+      "important": "O destino conservado depende de ter iniciado a correcção a partir de uma página reconhecida. Não utilize uma janela antiga para sobrescrever alterações feitas entretanto.",
+      "example_case": {
+        "title": "Corrigir dois formandos seguidos no mesmo grupo",
+        "scenario": "Precisa de rever duas participações sem repetir todo o percurso.",
+        "steps": [
+          "Entre no primeiro registo a partir da lista do grupo.",
+          "Corrija os campos necessários e guarde.",
+          "Na confirmação, escolha Voltar ao grupo ou Continuar na lista.",
+          "Abra o segundo formando a partir da mesma lista e repita a conferência."
+        ],
+        "result": "O grupo/lista de origem é recuperado entre correcções.",
+        "check": "Se pretender continuar no mesmo registo, escolha a opção própria em vez de regressar.",
+        "avoid": "Não iniciar cada correcção por um endereço solto se precisa de conservar a origem."
+      }
+    },
+    {
+      "id": "fichas",
+      "title": "24. Fichas Individuais e histórico pessoal",
+      "steps": [
+        "Abra Fichas Individuais e pesquise o funcionário. Confira o mecanográfico antes de abrir a ficha.",
+        "Consulte os quatro cartões: formações, horas, assiduidade e certificados.",
+        "A tabela recente mantém oito colunas. Abra a formação para chegar ao registo correspondente no histórico completo.",
+        "Consulte gráficos, avaliações e documentos disponíveis na ficha. Os registos sem dados ficam identificados, sem valores inventados.",
+        "Utilize as acções autorizadas de edição, documentos ou impressão quando necessário.",
+        "Na ficha para impressão/PDF, confira os dados administrativos e o histórico. As datas são abreviadas; a coluna Formação reserva espaço para o título. As horas frequentadas não devem ser confundidas com horas certificadas.",
+        "No rodapé do PDF encontra a data e a hora da impressão, separadas por |, e a paginação. Utilize Imprimir / PDF ou Ficha PDF, conforme a acção disponível.",
+        "Os oito campos do histórico recente são Ano, Formação, Formador(a), Categoria, Período, Horas, Notas e Situação. Consulte o histórico completo para mais registos; não use apenas as últimas cinco participações para deduzir o total da pessoa."
+      ],
+      "important": "O cartão Certificados utiliza a obtenção confirmada, separadamente da entrega. A ficha mantém os quatro cartões e o histórico recente com oito colunas.",
+      "image": "ficha.png",
+      "image_alt": "Ficha individual com quatro cartões e oito colunas do histórico",
+      "example_case": {
+        "title": "Consultar o histórico antes de imprimir",
+        "scenario": "Um responsável pede a ficha de um funcionário.",
+        "steps": [
+          "Pesquise o mecanográfico e abra a ficha exacta.",
+          "Confira os dados pessoais e os quatro cartões.",
+          "Leia as últimas participações e abra o histórico completo quando necessário.",
+          "Confirme se existe algum dado a corrigir antes de preparar a impressão."
+        ],
+        "result": "A pessoa e o histórico são conferidos antes da geração do documento.",
+        "check": "As cinco participações recentes não limitam o total do histórico.",
+        "avoid": "Não deduzir o total de formações apenas pelo número de linhas visíveis."
+      },
+      "figure_number": 12
+    },
+    {
+      "id": "ficha-individual-pdf",
+      "title": "25. Ficha individual PDF: preparar, imprimir, guardar e conferir",
+      "steps": [
+        "Abra Fichas Individuais. Pesquise o funcionário pelo nome ou número mecanográfico e seleccione a pessoa exacta. Confira nome e mecanográfico antes de preparar um documento.",
+        "Na ficha, reveja os dados administrativos, as participações e os quatro cartões. Se identificar um erro, utilize a correcção autorizada na plataforma e volte a abrir a ficha. Não altere o PDF para disfarçar um erro na origem.",
+        "Clique Exportar para PDF na ficha individual. Abre-se a apresentação para impressão com o cabeçalho EPAL/PROÁGUA, identificação do formando, indicadores, gráfico, histórico e rodapé.",
+        "Na barra superior da apresentação, Imprimir / PDF abre a janela de impressão do navegador. Ficha PDF abre novamente a apresentação da mesma pessoa; não é outro mecanismo de cálculo nem prova de um ficheiro guardado.",
+        "Na janela do Edge, seleccione Guardar como PDF para criar um ficheiro ou uma impressora para papel. Confira o destino antes de continuar para não enviar o documento para uma impressora indevida.",
+        "Utilize o formato A4 e confira a pré-visualização. Mantenha a escala e as margens compatíveis com a apresentação; se houver cortes, ajuste pela pré-visualização. Active os gráficos de fundo se a impressão estiver sem as cores aprovadas.",
+        "Se o navegador acrescentar data, endereço ou paginação próprios por fora da ficha, desactive a opção Cabeçalhos e rodapés do navegador. A paginação da PMFE deve permanecer: não a elimine nem a confunda com o rodapé automático do Edge.",
+        "Reveja todas as páginas. A plataforma pagina o histórico de acordo com o conteúdo. Um funcionário com mais participações pode ter mais páginas; não existe obrigação de todos terem uma única página.",
+        "Confira os quatro indicadores: Horas frequentadas, Certificados obtidos, Total de formações e Assiduidade. Certificados obtidos e certificados entregues são estados diferentes; as horas frequentadas não são a carga horária certificada.",
+        "Confira os títulos das formações, formadores, categorias, períodos abreviados e horas do histórico. A apresentação para impressão pode organizar as colunas de forma diferente do histórico recente de oito colunas do ecrã; utilize os títulos do próprio documento.",
+        "No rodapé, confirme Data: dd/mm/aaaa | HH:mm e Pág. actual/total. A data/hora é actualizada ao imprimir, na referência Africa/Luanda. O número de páginas deve acompanhar a extensão real do histórico.",
+        "Clique Guardar na janela de impressão, escolha uma pasta autorizada e atribua um nome identificável, por exemplo Ficha_9711_2026-11-22.pdf. Esta nomenclatura é uma recomendação; o navegador permite escolher o nome.",
+        "Abra o ficheiro efectivamente guardado e confira identificação, legibilidade, páginas, última linha do histórico e rodapé. Ver a apresentação no navegador não significa que o ficheiro já tenha sido gravado.",
+        "Para regressar, use Voltar à plataforma na barra da apresentação. Se precisar de uma versão com dados corrigidos ou impressão mais recente, volte à ficha e gere/guarde um novo PDF; um ficheiro já descarregado não se actualiza sozinho.",
+        "A ficha contém dados pessoais. Guarde e partilhe apenas nos locais e com os destinatários autorizados. Não confunda esta ficha individual com a ficha anónima em branco de avaliação da formação ou com o relatório V2 de satisfação."
+      ],
+      "important": "A impressão e a exportação não registam presença, não confirmam entrega de certificado e não alteram notas. Conserve sempre a paginação própria da PMFE.",
+      "image": "ficha-pdf.png",
+      "image_alt": "Apresentação real da ficha individual para impressão/PDF, com identificação pessoal ocultada.",
+      "example_case": {
+        "title": "Guardar e conferir a ficha em PDF no Edge",
+        "scenario": "Pretende entregar uma ficha legível com data, hora e todas as páginas.",
+        "steps": [
+          "Na ficha conferida, clique Exportar para PDF. Na apresentação, confirme o cabeçalho e a identificação.",
+          "Clique Imprimir / PDF. No Edge seleccione Guardar como PDF, formato A4, e percorra a pré-visualização.",
+          "Se aparecer rodapé extra do navegador com URL/data, desactive esse cabeçalho/rodapé do Edge, mantendo a paginação própria da PMFE.",
+          "Confira Data: dd/mm/aaaa | HH:mm e Pág. 1/N. Guarde numa pasta autorizada com nome identificável.",
+          "Abra o ficheiro guardado e confira todas as páginas, incluindo a última linha do histórico. Regresse por Voltar à plataforma."
+        ],
+        "result": "Existe um PDF efectivamente gravado, com a mesma pessoa, dados e paginação da apresentação.",
+        "check": "Se o histórico ocupar duas páginas, confira Pág. 1/2 e Pág. 2/2; o número real depende do conteúdo.",
+        "avoid": "Não eliminar a paginação, não confundir com o questionário em branco e não partilhar o PDF fora do âmbito autorizado."
+      },
+      "tables": [
+        {
+          "id": "ficha-pdf",
+          "title": "Conferência da ficha individual PDF",
+          "headers": [
+            "Momento",
+            "Acção",
+            "Resultado esperado"
+          ],
+          "rows": [
+            [
+              "Antes",
+              "Confirmar pessoa e histórico",
+              "Documento da pessoa exacta"
+            ],
+            [
+              "Impressão",
+              "Escolher A4 e destino",
+              "Sem cortes na pré-visualização"
+            ],
+            [
+              "Rodapé",
+              "Data | hora e Pág. actual/total",
+              "Paginação PMFE preservada"
+            ],
+            [
+              "Depois",
+              "Abrir o ficheiro guardado",
+              "Todas as páginas legíveis"
+            ]
+          ],
+          "note": "",
+          "widths": [
+            0.2,
+            0.4,
+            0.4
+          ],
+          "number": 5
+        }
+      ],
+      "figure_number": 13
+    },
+    {
+      "id": "historico",
+      "title": "26. Histórico e consultas executivas",
+      "steps": [
+        "Abra Histórico para consultar as participações existentes e os seus grupos/edições.",
+        "No Dashboard, abra a consulta de formações e participação por Direcção. Escolha a formação e utilize Filtros para Direcções, período, ano, grupo, estado e pesquisa nominal; confirme em Aplicar filtros.",
+        "Pesquise uma Direcção na tabela. Clique em Direcção, Participaram ou Taxa no cabeçalho para ordenar; volte a clicar para inverter. A barra na Taxa representa a percentagem visível na mesma célula. Escolha 10, 20 ou 50 Direcções por página.",
+        "Clique numa Direcção ou num dos seus números para abrir a lista nominal correspondente sobre a tabela. As ligações Lista nominal, Participantes e Sem participação permitem consultar o universo filtrado. Clique em edição(ões) para abrir o detalhe de grupos, períodos, horas, assiduidade e notas numa segunda janela.",
+        "Feche os detalhes e as listas com × ou Escape para recuperar a tabela no mesmo estado. O botão i apresenta os critérios dos indicadores e as ressalvas do registo.",
+        "Abra a pessoa ou participação para consultar o registo exacto. Edicões legítimas diferentes permanecem separadas.",
+        "Exporte PDF ou Excel a partir da própria consulta, mantendo os filtros pretendidos."
+      ],
+      "important": "O denominador de cobertura é o registo das Direcções seleccionadas, não uma obrigação de frequência. Sem participação registada não significa ausência de formação fora da PMFE.",
+      "example_case": {
+        "title": "Encontrar a edição correcta",
+        "scenario": "A pessoa frequentou a mesma formação em datas diferentes.",
+        "steps": [
+          "Abra Histórico de Formações e pesquise a pessoa ou formação.",
+          "Compare grupo, início/fim e os restantes dados da participação.",
+          "Abra o registo exacto antes de consultar ou corrigir resultados.",
+          "Mantenha separadas as duas edições legítimas."
+        ],
+        "result": "A consulta identifica a realização pretendida sem fundir históricos.",
+        "check": "A semelhança do título não é suficiente para provar duplicação.",
+        "avoid": "Não eliminar uma edição legítima para reduzir o número de linhas."
+      }
+    },
+    {
+      "id": "kpis-direccao",
+      "title": "27. KPIs de Participação por Direcção",
+      "steps": [
+        "Onde consultar: Dashboard Executivo → Participação por Direcção → tabela e listas nominais.",
+        "Abra cada indicador para consultar definição, cálculo, critérios e exemplo. No PDF, as definições ficam desenvolvidas."
+      ],
+      "important": "",
+      "indicators": [
+        {
+          "id": "kpi-025",
+          "name": "Total de técnicos / Técnicos no universo",
+          "meaning": "Pessoas do registo nas unidades seleccionadas.",
+          "formula": "Contagem dos funcionários do universo organizacional.",
+          "criteria": "O denominador não é reduzido apenas porque o curso tem poucos participantes.",
+          "example": "100 registados, 20 presentes: universo 100.",
+          "reading": "Não é uma lista obrigatória de elegibilidade à formação."
+        },
+        {
+          "id": "kpi-026",
+          "name": "Participaram / Já participaram",
+          "meaning": "Pessoas distintas com participação efectiva nas formações filtradas.",
+          "formula": "Contagem distinta de funcionários com presença efectiva na consulta.",
+          "criteria": "Usa os registos operacionais e consolidados reconhecidos; inscrição sem confirmação de presença não conta.",
+          "example": "Uma pessoa em G1 e G2 conta uma vez nesta coluna.",
+          "reading": "É uma medida de pessoas, não de participações."
+        },
+        {
+          "id": "kpi-027",
+          "name": "Sem participação",
+          "meaning": "Funcionários do universo sem participação efectiva no âmbito.",
+          "formula": "Universo − pessoas que participaram.",
+          "criteria": "Refere-se ao curso/período/filtros escolhidos.",
+          "example": "100 − 20 = 80.",
+          "reading": "Não significa ausência a uma sessão nem inexistência de qualquer formação fora desse âmbito."
+        },
+        {
+          "id": "kpi-028",
+          "name": "Concluíram / Conclusão confirmada",
+          "meaning": "Pessoas com pelo menos uma participação classificada como concluída pela consulta.",
+          "formula": "Contagem distinta de funcionários com conclusão reconhecida.",
+          "criteria": "Conclusão segue os critérios da consulta e das origens; não é inferida apenas da emissão ou entrega.",
+          "example": "Uma pessoa com duas conclusões conta uma vez na coluna.",
+          "reading": "Não comparar directamente com quantidade de conclusões por participação."
+        },
+        {
+          "id": "kpi-029",
+          "name": "Taxa de participação",
+          "meaning": "Cobertura do registo por participantes efectivos.",
+          "formula": "Participaram ÷ Total de técnicos × 100.",
+          "criteria": "Calculada por Direcção ou no universo geral; sem denominador mostra —. A barra desenha a mesma percentagem.",
+          "example": "20/100 → 20%.",
+          "reading": "Ordenar ou paginar a tabela não cria um novo universo de cobertura."
+        },
+        {
+          "id": "kpi-030",
+          "name": "Inscritos, sem participação confirmada",
+          "meaning": "Pessoas com registo de inscrição/participação no âmbito, ainda sem presença efectiva.",
+          "formula": "Pessoas com registos no âmbito menos pessoas com participação efectiva.",
+          "criteria": "Filtro nominal específico; não é o mesmo que ausência confirmada.",
+          "example": "Uma inscrição futura sem presenças permanece nesta condição.",
+          "reading": "Confira o grupo e a assiduidade antes de alterar o estado."
+        }
+      ],
+      "indicator_source": "participation_executive.analyse",
+      "example_case": {
+        "title": "Conferir uma taxa na tabela",
+        "scenario": "Uma unidade tem 100 técnicos e 20 com participação efectiva na formação filtrada.",
+        "steps": [
+          "Escolha a formação e os filtros na consulta do Dashboard.",
+          "Confira Total de técnicos =100 e Participaram =20.",
+          "Sem participação =80; Taxa =20/100 ×100 =20%.",
+          "Clique no número para conferir a lista nominal e feche-a para regressar à tabela."
+        ],
+        "result": "A barra de taxa representa os mesmos 20% apresentados em texto.",
+        "check": "A ordenação/paginação não altera o denominador da unidade.",
+        "avoid": "Não confundir sem participação com faltas de pessoas já inscritas."
+      }
+    },
+    {
+      "id": "relatorios",
+      "title": "28. Relatórios, PDF e Excel",
+      "steps": [
+        "Dentro do Dashboard Executivo, abra Relatórios e Indicadores pelo acesso disponível e seleccione o período e os filtros.",
+        "Utilize a pré-visualização PDF para conferir o conteúdo antes de arquivar.",
+        "Quando autorizado, escolha a acção de exportar/arquivar o relatório para conservar a versão com os filtros usados.",
+        "Consulte os relatórios arquivados e descarregue o documento necessário.",
+        "Nas consultas, utilize as exportações Excel/PDF disponíveis. Confirme se o indicador se refere a pessoas, participações, certificados ou horas de participantes.",
+        "Seleccione o tipo de relatório e o âmbito antes de exportar. Pesquisar ou paginar uma grelha não significa, por si só, exportar apenas a página visível; confira os filtros apresentados no ficheiro.",
+        "Diferencie relatórios executivos de formação, relatório de testes e relatório da avaliação preenchida. Cada um tem perguntas, unidades e critérios próprios; a ficha em branco é um documento de recolha, não de resultados."
+      ],
+      "important": "As actividades datadas pela entrega/fim podem incluir formações iniciadas antes do período. Não compare universos temporais diferentes como se fossem iguais.",
+      "image": "relatorios.png",
+      "image_alt": "Página real de relatórios executivos e arquivo",
+      "example_case": {
+        "title": "Produzir um relatório com âmbito identificável",
+        "scenario": "Vai enviar um relatório de uma formação e período específicos.",
+        "steps": [
+          "Escolha o relatório adequado: executivo, testes ou avaliação preenchida.",
+          "Aplique formação/grupo/período e confira a identificação do âmbito.",
+          "Abra a pré-visualização ou exporte e confira os totais contra a mesma vista da plataforma.",
+          "Guarde a versão com nome e destino adequados; arquive apenas pelo acesso autorizado quando aplicável."
+        ],
+        "result": "O destinatário consegue identificar a formação, o grupo e o critério temporal do documento.",
+        "check": "Excel e PDF comparáveis devem ter o mesmo âmbito.",
+        "avoid": "Não comparar relatórios de módulos diferentes como se utilizassem as mesmas perguntas e denominadores."
+      },
+      "figure_number": 14
+    },
+    {
+      "id": "formatos-ficheiros",
+      "title": "29. Mapa dos ficheiros: modelos, listas, avaliações e resultados",
+      "steps": [
+        "Escolha primeiro a finalidade: recolher assinaturas, importar presenças, recolher opiniões, analisar resultados ou apresentar a ficha individual. Os ficheiros têm funções diferentes.",
+        "Lista de presença: PDF para imprimir e Excel para consulta/preparação da lista do dia. Campos de assinatura não são preenchidos automaticamente como prova de presença.",
+        "Modelo Excel de assiduidade: descarregado do grupo para preencher P/A e as decisões previstas no modelo. Entra por Verificar Excel → pré-visualização → confirmação.",
+        "Ficha de avaliação em branco: PDF oficial de duas páginas, em branco ou pré-preenchido conforme o acesso. Não existe um botão de ficha em branco Excel equivalente neste fluxo.",
+        "Avaliação preenchida: Excel e PDF V2 com resultados do âmbito. O Excel apresenta Dashboard e selector de grupos incluídos; o PDF corresponde à vista pedida na plataforma.",
+        "Testes e satisfação: Excel/PDF com os resultados do registo directo inicial/final e a pergunta de satisfação. Não é o mesmo questionário anónimo detalhado.",
+        "Ficha individual: apresentação para imprimir/guardar em PDF no navegador. Não confundir com a ficha de avaliação entregue ao formando.",
+        "Documentos privados: o formulário de anexos recebe PDF até 10 MB; o Excel de assiduidade entra no importador próprio, não nesse formulário.",
+        "Os exemplos fornecidos com o manual destinam-se a consulta. Identificadores podem estar ocultados ou substituídos; não importe as cópias de demonstração como dados reais."
+      ],
+      "example_case": {
+        "title": "Escolher o ficheiro certo para duas tarefas diferentes",
+        "scenario": "Escolher o ficheiro certo para duas tarefas diferentes",
+        "steps": [
+          "Para recolher opiniões dos formandos, abra Imprimir ficha na Avaliação da Formação e gere o PDF oficial.",
+          "Depois da recolha, transcreva as respostas por clique e confira cada ficha.",
+          "Para apresentar os resultados, utilize Exportar resultados - Excel ou Exportar relatório final - PDF.",
+          "Para presenças, use o modelo Excel do grupo; não preencha o ficheiro de resultados como se fosse uma importação."
+        ],
+        "result": "Cada ficheiro é usado para a tarefa para a qual foi criado.",
+        "check": "Leia o título, grupo, período e finalidade antes de preencher ou distribuir.",
+        "avoid": "Não procurar um Excel de ficha em branco de avaliação que não está implementado."
+      },
+      "image": "questionario-em-branco.png",
+      "image_alt": "Primeira página da ficha oficial em branco de avaliação da formação; o documento conserva duas páginas.",
+      "tables": [
+        {
+          "id": "formatos",
+          "title": "Formatos disponíveis e finalidade",
+          "headers": [
+            "Documento",
+            "Excel",
+            "PDF / finalidade"
+          ],
+          "rows": [
+            [
+              "Lista de presença",
+              "Sim — lista do dia",
+              "Sim — impressão para recolha presencial"
+            ],
+            [
+              "Modelo de assiduidade",
+              "Sim — importação P/A",
+              "Não é o formato de importação"
+            ],
+            [
+              "Ficha de avaliação em branco",
+              "Não disponível neste fluxo",
+              "Sim — questionário oficial de duas páginas"
+            ],
+            [
+              "Resultados da avaliação",
+              "Sim — Dashboard V2",
+              "Sim — resultados do âmbito"
+            ],
+            [
+              "Testes e satisfação directa",
+              "Sim — resultados",
+              "Sim — resultados"
+            ],
+            [
+              "Ficha individual",
+              "Não é a exportação deste fluxo",
+              "Sim — guardar pela impressão do navegador"
+            ],
+            [
+              "Anexo privado",
+              "Não é aceite neste formulário",
+              "PDF válido até 10 MB"
+            ]
+          ],
+          "note": "Os formatos descritos são os efectivamente existentes; exemplos não acrescentam novos botões à aplicação.",
+          "widths": [
+            0.31,
+            0.28,
+            0.41
+          ],
+          "number": 6
+        }
+      ],
+      "figure_number": 15
+    },
+    {
       "id": "testes-satisfacao",
-      "title": "Testes e satisfação — registo directo",
+      "title": "30. Testes e satisfação — registo directo",
       "steps": [
         "Em Gestão de Formações → Avaliação, abra Testes e satisfação. Também pode abrir a partir do resumo de um grupo no Planeamento.",
         "Seleccione a formação e consulte todos os grupos, ou escolha um grupo para preencher. Apenas utilizadores com as permissões existentes de consulta e alteração da formação podem editar.",
@@ -18,218 +1490,497 @@
       ],
       "important": "Este registo não altera as notas históricas, os testes existentes, a assiduidade, as horas nem os certificados. As correcções são auditadas; um grupo com avaliações fica protegido contra eliminação. Novas tentativas formais continuam no mecanismo existente de provas; esta grelha regista o resultado inicial/final corrente.",
       "image": "testes-satisfacao.png",
-      "image_alt": "Registo directo de testes e satisfacao com pessoas ficticias"
+      "image_alt": "Grelha de testes inicial/final e satisfação, com dados pessoais ocultados.",
+      "example_case": {
+        "title": "Registar pontos em escalas diferentes",
+        "scenario": "O teste inicial tem máximo 60 e o final máximo 100.",
+        "steps": [
+          "Defina os máximos antes do primeiro registo.",
+          "Introduza 30 pontos no inicial e 75 no final da mesma pessoa.",
+          "Grave a página; a normalização produz 10/20 e 15/20.",
+          "Confira o par completo e evolução de +5 pontos; se houver correcção posterior, justifique-a."
+        ],
+        "result": "A comparação usa a mesma escala /20 sem alterar os pontos originais introduzidos.",
+        "check": "Vazio significa teste não realizado; zero é uma pontuação válida.",
+        "avoid": "Não escrever 15 como pontos finais se o teste de 100 pontos foi efectivamente 75."
+      },
+      "tables": [
+        {
+          "id": "testes",
+          "title": "Exemplo ilustrativo de normalização dos testes",
+          "headers": [
+            "Teste",
+            "Pontos / máximo",
+            "Nota /20"
+          ],
+          "rows": [
+            [
+              "Inicial",
+              "30 / 60",
+              "10"
+            ],
+            [
+              "Final",
+              "75 / 100",
+              "15"
+            ],
+            [
+              "Evolução",
+              "15 − 10",
+              "+5 pontos"
+            ]
+          ],
+          "note": "A evolução usa os mesmos pares completos. Zero é nota válida; vazio significa teste não realizado.",
+          "number": 7
+        }
+      ],
+      "figure_number": 16
     },
     {
-      "id": "inicio",
-      "title": "1. Entrar e orientar-se",
+      "id": "kpis-testes",
+      "title": "31. KPIs dos testes inicial/final e satisfação directa",
       "steps": [
-        "Abra o endereço da versão que pretende utilizar e introduza as suas credenciais. A cópia isolada utiliza a porta 8088; a operacional continua em 8080.",
-        "Utilize o menu pela ordem: Dashboard Executivo, Gestão de Formações, Fichas Individuais, Histórico de Formações, Gerir Assistente e Administração e Definições. Entradas reservadas apenas aparecem a utilizadores autorizados.",
-        "Clique em Gestão de Formações para encontrar, dentro da página, Planeamento e Grupos, Avaliação, Certificados e Registo de actividade, conforme o seu perfil.",
-        "Num telemóvel, abra o menu através do botão de navegação. Para terminar a sessão, utilize Sair.",
-        "No Dashboard Executivo encontra Relatórios e Indicadores (KPIs). Em Gestão de Formações encontra Planeamento, Avaliação e Certificados; as ferramentas aparecem dentro da página, sem submenus na barra lateral. Administração e Definições reúne as ferramentas administrativas e o acesso a contas/manutenção conforme as permissões."
+        "Onde consultar: Gestão de Formações → Avaliação → Testes e satisfação.",
+        "Abra cada indicador para consultar definição, cálculo, critérios e exemplo. No PDF, as definições ficam desenvolvidas."
       ],
-      "important": "A base limpa mantém os 1.510 funcionários e o catálogo de 73 formações. Não importe exemplos de ensaio como se fossem dados reais.",
-      "image": "menu.png",
-      "image_alt": "Menu principal reorganizado na cópia isolada"
+      "important": "",
+      "indicators": [
+        {
+          "id": "kpi-041",
+          "name": "Nota normalizada do teste inicial/final",
+          "meaning": "Pontuação convertida para a escala comum de 0 a 20.",
+          "formula": "Pontos obtidos ÷ máximo do respectivo teste × 20.",
+          "criteria": "Cada teste usa o seu próprio máximo; zero é válido e vazio é teste não realizado.",
+          "example": "45/60 × 20 = 15/20.",
+          "reading": "As notas não são produzidas a partir da assiduidade."
+        },
+        {
+          "id": "kpi-042",
+          "name": "Testes emparelhados",
+          "meaning": "Participações com teste inicial e final disponíveis.",
+          "formula": "Contagem de pares completos inicial/final na mesma participação.",
+          "criteria": "Só pares completos entram na comparação e no progresso.",
+          "example": "10 iniciais, 8 finais e 7 pares coincidentes → 7 pares.",
+          "reading": "Não compare médias calculadas com pessoas diferentes."
+        },
+        {
+          "id": "kpi-043",
+          "name": "Média inicial comparável",
+          "meaning": "Média inicial dos mesmos pares completos.",
+          "formula": "Soma das notas iniciais normalizadas dos pares ÷ número de pares.",
+          "criteria": "Exclui teste inicial sem final.",
+          "example": "Iniciais 8 e 12 dos dois pares → 10/20.",
+          "reading": "É a linha de base da evolução do grupo."
+        },
+        {
+          "id": "kpi-044",
+          "name": "Média final comparável",
+          "meaning": "Média final dos mesmos pares completos.",
+          "formula": "Soma das notas finais normalizadas dos pares ÷ número de pares.",
+          "criteria": "Exclui finais sem inicial quando a finalidade é comparação.",
+          "example": "Finais 14 e 16 → 15/20.",
+          "reading": "Pode diferir da Média final geral, que usa todos os finais disponíveis."
+        },
+        {
+          "id": "kpi-045",
+          "name": "Evolução da aprendizagem / progresso",
+          "meaning": "Variação média entre final e inicial dos pares completos. Unidade: pontos na escala /20.",
+          "formula": "Média de (nota final normalizada − inicial normalizada).",
+          "criteria": "Admite resultados negativos; não é percentagem de crescimento nem taxa de aprovação.",
+          "example": "Pares 8→14 e 12→16: ganhos 6 e 4 → evolução +5 pontos.",
+          "reading": "Uma melhoria média não prova, por si, aplicação do conhecimento no trabalho."
+        },
+        {
+          "id": "kpi-046",
+          "name": "Média final /20 — registo directo",
+          "meaning": "Média de todos os testes finais disponíveis do âmbito.",
+          "formula": "Soma das notas finais normalizadas disponíveis ÷ número de testes finais.",
+          "criteria": "Pode incluir teste final sem inicial; mostra o número de finais incluídos.",
+          "example": "Finais 10, 14 e 18 → 14/20.",
+          "reading": "Distinguir da média final comparável e da média histórica do Dashboard."
+        },
+        {
+          "id": "kpi-047",
+          "name": "Satisfação dos formandos — pergunta directa",
+          "meaning": "Média da resposta global de satisfação no registo directo. Unidade: /5.",
+          "formula": "Soma das respostas directas 1–5 ÷ número de respostas directas válidas.",
+          "criteria": "Não mistura automaticamente o questionário anónimo de avaliação da formação; campos vazios excluídos.",
+          "example": "Respostas 4 e 5 → 4,5/5.",
+          "reading": "É uma pergunta única; a satisfação do questionário detalhado é outra fonte."
+        },
+        {
+          "id": "kpi-048",
+          "name": "Menção da classificação",
+          "meaning": "Categoria descritiva da nota final normalizada individual.",
+          "formula": "<10 Insuficiente; 10 a <14 Suficiente; 14 a <16 Bom; 16 a <18 Muito Bom; 18 a 20 Excelente.",
+          "criteria": "Usa o resultado sem arredondamento prévio; sem final: Sem avaliação.",
+          "example": "15,99 → Bom; 16 → Muito Bom.",
+          "reading": "A menção não atribui, emite nem entrega um certificado."
+        }
+      ],
+      "indicator_source": "direct_assessment_metrics.metrics",
+      "example_case": {
+        "title": "Comparar apenas pares completos",
+        "scenario": "Há três pessoas: duas com inicial/final e outra apenas com final.",
+        "steps": [
+          "Identifique as duas participações com ambos os testes.",
+          "Calcule médias comparáveis apenas desses mesmos dois pares.",
+          "A média final geral pode usar os três finais, enquanto a evolução usa os dois pares.",
+          "Confira o contador de pares antes de comunicar a evolução."
+        ],
+        "result": "Média final geral e média final comparável podem diferir legitimamente.",
+        "check": "Uma evolução de +5 refere-se a pontos /20, não a 5% de melhoria.",
+        "avoid": "Não comparar a média de todos os iniciais com a média de um conjunto diferente de finais."
+      }
     },
     {
-      "id": "paineis",
-      "title": "2. Painéis e acções rápidas",
+      "id": "avaliacao-formacao",
+      "title": "32. Avaliação da Formação — Da ficha impressa ao relatório final",
+      "image": "avaliacao-formacao.png",
+      "image_alt": "Registo por clique de uma ficha individual de avaliação da formação.",
       "steps": [
-        "No Dashboard Executivo, clique em Consulta de formações e participação por Direcção. A consulta abre num painel sobre a página actual.",
-        "Utilize os filtros e as exportações da consulta. A página de origem mantém o seu estado em segundo plano.",
-        "Feche com o botão Fechar ou Escape. A página anterior recupera o foco e a posição. Quando existirem painéis encadeados, utilize Voltar.",
-        "Fichas Individuais e Histórico de Formações abrem em páginas completas, incluindo quando são seleccionados a partir da consulta ou da pesquisa.",
-        "Acções rápidas de grupo continuam disponíveis em painéis; depois de guardar, utilize Actualizar página de origem quando quiser actualizar os resultados de fundo."
+        "Abra Gestão de Formações → Avaliação → Avaliação da Formação. Seleccione a formação e o grupo correctos; os dados administrativos vêm do Planeamento.",
+        "Ao criar a avaliação, escolha Fichas individuais para introduzir uma ficha de papel de cada vez, por clique. Contagens agregadas destina-se a quantidades de respostas por nota; não é o mesmo método.",
+        "Escolha Imprimir ficha: em branco ou pré-preenchida do grupo. A ficha oficial mantém as duas páginas. Imprima, distribua e recolha os questionários. Numa avaliação anónima não inclua o nome ou mecanográfico nas respostas.",
+        "Conte as fichas recolhidas. Em Confirmar fichas recebidas, indique o total físico realmente recebido; não copie automaticamente o número de participantes. Uma alteração posterior exige motivo.",
+        "Clique Registar ficha. Para cada pergunta, clique numa nota de 1 a 5 ou em Sim/Não. Não tem de escrever quantidades. Deixe Sem resposta se o campo ficou vazio no papel; não use zero como substituto de uma resposta em falta.",
+        "Transcreva as sugestões, se existirem. A referência da ficha é facultativa: é atribuído um código interno. Não introduza identificadores pessoais numa avaliação anónima.",
+        "Compare com o papel e marque Conferi as respostas com a ficha em papel. Clique Registar próxima ficha: guarda a ficha confirmada e abre outra limpa do mesmo grupo.",
+        "Na última ficha, clique Confirmar e voltar ao grupo. Para interromper sem confirmar, utilize Guardar rascunho; o rascunho fica excluído dos resultados até ser confirmado.",
+        "Na lista Fichas registadas, abra Corrigir para rever uma ficha. Confira as respostas e indique o motivo solicitado. A anulação exige permissão, confirmação e motivo e conserva a rastreabilidade.",
+        "Consulte recebidas, introduzidas, confirmadas, rascunhos, por introduzir e por confirmar. Por confirmar inclui rascunhos; por introduzir exclui as fichas já em rascunho. As fichas recebidas fisicamente não se tornam respostas confirmadas sem transcrição e conferência.",
+        "Quando todas as fichas recebidas foram introduzidas e confirmadas, Por introduzir e Por confirmar devem estar a zero. O total de participantes pode ser diferente do de fichas recebidas; confira e justifique as diferenças.",
+        "Consulte os resultados provisórios e Resultados por pergunta. Utilize Excel provisório e PDF provisório para conferir antes de encerrar.",
+        "Seleccione Concluir avaliação do grupo apenas depois da conferência. Reveja a janela, confirme e justifique divergências quando solicitado. Não é obrigatório que todos os participantes tenham respondido.",
+        "Após concluir, utilize Exportar resultados - Excel ou Exportar relatório final - PDF. A conclusão conserva uma fotografia protegida dos resultados, com data/hora e rastreabilidade.",
+        "Para corrigir após a conclusão, um responsável autorizado deve Reabrir avaliação, justificar, corrigir, conferir e concluir novamente. Não altere nem elimine a conclusão anterior."
       ],
-      "important": "Os painéis não dispensam confirmações, permissões ou validações dos formulários.",
-      "image": "painel.png",
-      "image_alt": "Ficha individual aberta num painel sobre a página de origem"
+      "important": "O método simples é Fichas individuais. Só é possível mudar o método na Configuração da avaliação enquanto não houver respostas nem contagens guardadas. Não converta resultados agregados em fichas individuais por suposição. A avaliação não altera notas de aprendizagem, presenças ou certificados.",
+      "example_case": {
+        "title": "Transcrever uma ficha com um clique por resposta",
+        "scenario": "Recebeu questionários anónimos em papel e pretende o método simples.",
+        "steps": [
+          "Abra a avaliação do grupo com método Fichas individuais e confirme o total físico recebido.",
+          "Clique Registar ficha; seleccione notas 1–5 e Sim/Não como constam no papel.",
+          "Deixe Sem resposta nos campos realmente vazios. Transcreva as sugestões sem identificação pessoal.",
+          "Confira com o papel, marque a confirmação e clique Registar próxima ficha.",
+          "Na última, escolha Confirmar e voltar ao grupo."
+        ],
+        "result": "Cada ficha confirmada entra uma vez nos resultados; a próxima abre limpa.",
+        "check": "Se vir caixas para quantidades, confira o método antes de introduzir dados.",
+        "avoid": "Não utilizar contagens agregadas quando pretende transcrever cada ficha individualmente."
+      },
+      "tables": [
+        {
+          "id": "escala-questionario",
+          "title": "Escala do questionário oficial",
+          "headers": [
+            "Resposta",
+            "Significado",
+            "Tratamento"
+          ],
+          "rows": [
+            [
+              "1",
+              "Insuficiente",
+              "Resposta válida de escala"
+            ],
+            [
+              "2",
+              "Suficiente",
+              "Resposta válida de escala"
+            ],
+            [
+              "3",
+              "Bom",
+              "Resposta válida de escala"
+            ],
+            [
+              "4",
+              "Muito Bom",
+              "Resposta válida e positiva"
+            ],
+            [
+              "5",
+              "Excelente",
+              "Resposta válida e positiva"
+            ],
+            [
+              "Sem resposta",
+              "Campo em branco",
+              "Excluído do denominador da pergunta"
+            ],
+            [
+              "Sim/Não",
+              "Pergunta de recomendação",
+              "Percentagem de Sim; fora das médias de escala"
+            ]
+          ],
+          "note": "",
+          "widths": [
+            0.2,
+            0.3,
+            0.5
+          ],
+          "number": 8
+        }
+      ],
+      "figure_number": 17
     },
     {
-      "id": "pesquisa",
-      "title": "3. Pesquisar funcionários e formandos",
+      "id": "conferencia-avaliacao",
+      "title": "33. Conferir a avaliação antes de concluir",
       "steps": [
-        "Comece a escrever pelo menos uma letra do nome/apelido ou um número mecanográfico. As sugestões são apresentadas sem distinguir maiúsculas, minúsculas ou acentos.",
-        "Confira o nome, o número mecanográfico e a Direcção antes de seleccionar. A selecção usa o ID exacto da pessoa, não uma aproximação de texto.",
-        "Use seta para baixo/cima para percorrer a lista e Enter para seleccionar. Escape fecha as sugestões e Tab permite continuar a navegação.",
-        "Nos campos de pesquisa livre, seleccionar uma sugestão abre a ficha exacta em painel. Nos campos de selecção de funcionário, a sugestão preenche a opção exacta do formulário.",
-        "Se a lista não tiver a pessoa pretendida, acrescente letras ou o número. Em selecções restritas, só aparecem pessoas admitidas pelo próprio campo."
+        "Abra a avaliação do grupo e compare cada ficha registada com a correspondente ficha em papel. Use os códigos internos para manter a ordem sem identificar o formando.",
+        "Confira o total físico recebido e o número de fichas introduzidas. Verifique rascunhos, anulações e fichas por confirmar; não confirme fichas que ainda não conferiu.",
+        "Abra Resultados por pergunta. Uma pergunta sem resposta tem menos respostas válidas do que as restantes; isso pode ser correcto. Uma nota zero não é válida na escala 1–5.",
+        "Compare as médias das dimensões, a recomendação e o relatório provisório. A percentagem da escala não é igual à percentagem de notas 4 ou 5.",
+        "Depois de conferir, conclua a avaliação do grupo. Para a formação completa, seleccione a formação na listagem de avaliações e consulte o âmbito Geral. Grupos ainda em curso tornam o resultado geral provisório."
       ],
-      "important": "Não crie um funcionário novo para resolver um nome escrito de outra forma. O mecanográfico é a identificação principal.",
-      "image": "pesquisa.png",
-      "image_alt": "Sugestões de funcionários com número mecanográfico e navegação por teclado"
+      "important": "Não é necessário criar outra avaliação para exportar novamente. Se apenas pretende descarregar o relatório actualizado, conserve as fichas existentes.",
+      "image": "conferencia-avaliacao.png",
+      "image_alt": "Totais e estado da avaliação do grupo antes da conferência.",
+      "example_case": {
+        "title": "Encerrar depois de conferir onze fichas",
+        "scenario": "O grupo tem 11 fichas físicas efectivamente recolhidas.",
+        "steps": [
+          "Confira se recebidas corresponde a 11 e compare os códigos das fichas registadas com o papel.",
+          "Reveja rascunhos e corrija apenas os erros identificados.",
+          "Se todas as 11 foram introduzidas e confirmadas, confira Por introduzir =0 e Por confirmar =0.",
+          "Consulte os resultados por pergunta e exporte uma versão provisória para conferência.",
+          "Conclua a avaliação do grupo depois de validar os totais e justificar diferenças reais."
+        ],
+        "result": "A conclusão conserva resultados conferidos e a rastreabilidade.",
+        "check": "O número de participantes pode ser diferente de 11 sem obrigar a inventar fichas.",
+        "avoid": "Não concluir apenas porque o total físico foi preenchido; é necessário transcrever e confirmar."
+      },
+      "figure_number": 18
     },
     {
-      "id": "dashboard",
-      "title": "4. Dashboard Executivo",
+      "id": "resultados-avaliacao",
+      "title": "34. Resultados da avaliação: significado e cálculos",
       "steps": [
-        "Seleccione a periodicidade, o período, a Direcção, a área e a situação e aplique os filtros.",
-        "Consulte os KPI de pessoas, participações, horas, assiduidade, desempenho e certificados. Uma pessoa pode ter várias participações.",
-        "Abra os detalhes disponibilizados pelos gráficos para consultar os registos que sustentam os indicadores.",
-        "Compare as horas por área, a cobertura por Direcção, os estados das participações e os resultados disponíveis.",
-        "Use Relatório Executivo PDF ou o Dashboard Executivo → Relatórios para exportar e, quando autorizado, arquivar o documento.",
-        "No cartão Horas Realizadas encontra Homens-Dia de Formação (H/D), sem criar outro cartão. O indicador divide a soma das horas de presença verificadas importadas por 7. As horas são agregadas antes de arredondar o resultado para duas casas decimais.",
-        "Uma presença de 6 horas equivale a 0,86 H/D; uma presença de 7 horas equivale a 1,00 H/D. Duas presenças de 6 horas equivalem a 12/7 = 1,71 H/D. Os certificados, as horas previstas e as presenças por confirmar não geram H/D.",
-        "Dias de presença efectivos é um indicador diferente: conta pares distintos funcionário/data com P na importação. Dois dias de 6 horas contam como dois dias efectivos, embora correspondam a 1,71 H/D. Se a mesma pessoa tiver duas participações no mesmo dia, esse dia é contado uma vez neste indicador, preservando as horas legítimas de cada participação.",
-        "Os dias efectivos só aparecem quando as datas e as marcações diárias são suficientes para todas as participações importadas incluídas. Não se deduzem datas a partir de percentagens, horas ou certificados. Sem dados verificáveis aparece —; ausência integral confirmada pode produzir zero.",
-        "Utilize os filtros de periodicidade, Direcção, área, categoria profissional e género e aplique-os. O período conserva o critério existente de data de início da formação: inclui as presenças da participação seleccionada, sem repartir as horas pelos meses civis.",
-        "H/D utiliza exclusivamente evidência de assiduidade da importação, com confirmação de presenças e horas coerentes com essa evidência. Registos manuais sem importação e evidência discordante não são inferidos. Repetições comprovadas da mesma participação não se somam; edições distintas permanecem separadas.",
-        "No Centro de Relatórios pode exportar Excel, CSV e PDF com H/D e dias efectivos nos mesmos filtros. Os PDFs novos arquivados conservam estes valores e filtros; relatórios antigos não são reescritos. As exportações da consulta de Participação por Direcção também incluem os indicadores no resumo do universo nominal filtrado. Não some dias efectivos por participação sem retirar repetições do mesmo funcionário/data."
+        "Média por pergunta: soma das notas válidas dividida pelo número de respostas dessa pergunta. Uma pergunta em branco é excluída; não vale zero.",
+        "Média por dimensão: soma dos pontos das perguntas dessa dimensão dividida pelo total das respectivas respostas válidas. A recomendação Sim/Não não entra nas médias da escala.",
+        "Nota média /5: soma dos pontos de todas as respostas válidas de escala dividida pelo total dessas respostas. Cada resposta tem o mesmo peso. Não é a média simples das dimensões nem das médias dos grupos.",
+        "Notas de 4 ou 5: número de respostas 4 ou 5 dividido pelo total de respostas válidas da escala, multiplicado por 100. Conta respostas, não necessariamente pessoas distintas.",
+        "Distribuição das notas: quantidade de respostas 1, 2, 3, 4 e 5, somadas apenas nas perguntas de escala. Respostas Sim/Não ficam excluídas, embora internamente utilizem códigos numéricos.",
+        "Recomendação: respostas Sim divididas pelo total de Sim e Não, multiplicado por 100. Campos binários em branco não entram no denominador.",
+        "Em falta por pergunta: fichas confirmadas menos respostas válidas da pergunta. Não usa o total de funcionários ou de participantes do grupo.",
+        "Taxa de resposta: fichas válidas confirmadas com alguma resposta divididas pelas participações do âmbito, multiplicado por 100. Respostas abertas podem tornar uma ficha válida; uma ficha inteiramente em branco não é válida.",
+        "Geral: a PMFE combina as distribuições dos grupos incluídos e apura os resultados com todos os dados válidos. Não faz uma média simples dos grupos. A comparação de grupos usa a nota média /5 de cada grupo.",
+        "Exemplo conferido do G1 OMSC: 154 respostas de escala, 672 pontos, média 4,36/5; 136 respostas 4 ou 5, equivalentes a 88,31%; recomendação 100%. Estes valores descrevem esse grupo e não são dados a copiar para outras formações."
       ],
-      "important": "Sem dados ou denominador válido, o painel apresenta “—”. Conclusão, aprovação, certificado obtido e certificado entregue são estados diferentes.",
-      "image": "dashboard.png",
-      "image_alt": "Dashboard Executivo com filtros, cartões e gráficos preservados"
+      "important": "Sem respostas ou denominador válido, aparece — ou Sem dados. Zero é apresentado quando existe uma contagem conhecida igual a zero. Não preencha campos vazios com respostas inventadas.",
+      "example_case": {
+        "title": "Perceber por que as percentagens diferem",
+        "scenario": "Pretende explicar média /5, notas altas e recomendação no G1 OMSC.",
+        "steps": [
+          "Confira 672 pontos em 154 respostas de escala: média 4,36/5.",
+          "Confira 136 notas 4 ou 5 em 154 respostas: 88,31%.",
+          "Confira 11 respostas Sim em 11 binárias: recomendação 100%.",
+          "Apresente cada número com o seu nome e denominador; não os trate como o mesmo indicador."
+        ],
+        "result": "Os três resultados podem coexistir e responder a perguntas diferentes.",
+        "check": "As respostas Sim/Não não entram nas 154 respostas de escala.",
+        "avoid": "Não converter média /5 em percentagem de pessoas satisfeitas."
+      }
     },
     {
-      "id": "catalogo",
-      "title": "5. Catálogo de formações",
+      "id": "kpis-questionario",
+      "title": "35. KPIs do questionário de avaliação da formação",
       "steps": [
-        "Entre em Gestão de Formações e abra Planeamento.",
-        "Pesquise e abra uma formação existente antes de tentar criar outra com o mesmo assunto.",
-        "Para uma formação nova, utilize Nova acção e preencha código, título, área, conteúdos e duração aplicáveis.",
-        "Confirme o estado de validação e a referência documental exigida antes de criar grupos.",
-        "Utilize Editar para correcções autorizadas. Formações importadas protegidas podem ter de ser arquivadas em vez de eliminadas."
+        "Onde consultar: Avaliação da Formação → resultados por grupo/Geral e Dashboard das exportações V2.",
+        "Abra cada indicador para consultar definição, cálculo, critérios e exemplo. No PDF, as definições ficam desenvolvidas."
       ],
-      "important": "O código identifica a formação; cada realização em datas/grupos diferentes mantém a sua identidade.",
-      "image": "planeamento.png",
-      "image_alt": "Catálogo e grupos no Planeamento"
+      "important": "",
+      "indicators": [
+        {
+          "id": "kpi-049",
+          "name": "Fichas físicas recebidas",
+          "meaning": "Quantidade de questionários em papel realmente recolhidos.",
+          "formula": "Total declarado pelo responsável na confirmação de recebidas.",
+          "criteria": "Não é preenchido automaticamente pelo número de participantes e não confirma respostas.",
+          "example": "12 participantes e 11 fichas recebidas → registar 11.",
+          "reading": "É o controlo de recolha, não o total de respostas a perguntas."
+        },
+        {
+          "id": "kpi-050",
+          "name": "Fichas introduzidas, confirmadas e rascunhos",
+          "meaning": "Estado de transcrição/conferência das fichas individuais.",
+          "formula": "Introduzidas: confirmadas + rascunhos activos; confirmadas: fichas com estado confirmado; rascunhos: guardadas sem confirmação.",
+          "criteria": "Anuladas não entram nos resultados activos; rascunhos ficam excluídos dos indicadores.",
+          "example": "11 recebidas, 8 confirmadas e 2 rascunhos → 10 introduzidas.",
+          "reading": "Introduzir não equivale a conferir."
+        },
+        {
+          "id": "kpi-051",
+          "name": "Por introduzir / Por confirmar",
+          "meaning": "Trabalho ainda necessário para completar as fichas recebidas.",
+          "formula": "Por introduzir: recebidas menos introduzidas; Por confirmar: recebidas menos confirmadas, sem apresentar pendência negativa.",
+          "criteria": "Recebidas desconhecidas → pendência indisponível; por confirmar inclui rascunhos.",
+          "example": "11 recebidas, 8 confirmadas, 2 rascunhos → 1 por introduzir e 3 por confirmar.",
+          "reading": "Zero nestas pendências só fecha a conferência se os totais e o papel estiverem correctos."
+        },
+        {
+          "id": "kpi-052",
+          "name": "Fichas válidas / taxa de resposta",
+          "meaning": "Questionários confirmados com alguma resposta e a sua proporção nas participações.",
+          "formula": "Taxa = fichas válidas confirmadas ÷ participações dos grupos seleccionados × 100.",
+          "criteria": "Uma resposta aberta pode tornar a ficha válida; totalmente em branco não conta. Em agregados, fichas válidas únicas precisam de ser declaradas ou determinadas sem ambiguidade.",
+          "example": "11 fichas válidas em 12 participações → 91,67%.",
+          "reading": "Não use todas as respostas a perguntas como numerador; uma taxa acima de 100% exige conferência."
+        },
+        {
+          "id": "kpi-053",
+          "name": "Respostas válidas por pergunta",
+          "meaning": "Quantidade de respostas de escala ou binárias efectivamente preenchidas na pergunta.",
+          "formula": "Soma das contagens de respostas válidas da pergunta.",
+          "criteria": "Ignora campos em branco; na escala só notas 1–5, em binárias só Sim/Não.",
+          "example": "11 fichas, 1 em branco numa pergunta → 10 respostas válidas.",
+          "reading": "Cada pergunta pode ter um denominador diferente."
+        },
+        {
+          "id": "kpi-054",
+          "name": "Respostas em falta por pergunta",
+          "meaning": "Fichas confirmadas sem resposta válida nessa pergunta.",
+          "formula": "Fichas confirmadas − respostas válidas da pergunta.",
+          "criteria": "Não usa participantes, funcionários nem rascunhos; não inventa zero como nota.",
+          "example": "11 confirmadas − 10 respostas = 1 em falta.",
+          "reading": "É normal existirem faltas quando o papel ficou em branco; não preencher por suposição."
+        },
+        {
+          "id": "kpi-055",
+          "name": "Média por pergunta /5",
+          "meaning": "Resultado médio da pergunta de escala.",
+          "formula": "Soma de (nota × quantidade dessa nota) ÷ total de respostas válidas da pergunta.",
+          "criteria": "Respostas Sim/Não são apresentadas como percentagem de Sim, não como nota de escala.",
+          "example": "Duas notas 4 e uma 5 → 13/3 = 4,33/5.",
+          "reading": "A média não é a quantidade de pessoas satisfeitas."
+        },
+        {
+          "id": "kpi-056",
+          "name": "Satisfação com a formação — dimensão global",
+          "meaning": "Média das perguntas de escala da apreciação global.",
+          "formula": "Total dos pontos das perguntas globais de escala ÷ total das respectivas respostas válidas.",
+          "criteria": "No questionário oficial, inclui objectivos, conteúdo e adequação à função; exclui a recomendação binária.",
+          "example": "30 pontos em 7 respostas globais → 4,29/5.",
+          "reading": "Não confundir com a pergunta única de satisfação no registo directo."
+        },
+        {
+          "id": "kpi-057",
+          "name": "Metodologia / Logística / Desempenho do(s) Formador(es)",
+          "meaning": "Médias separadas das perguntas de cada dimensão.",
+          "formula": "Pontos das perguntas da dimensão ÷ respostas válidas dessa dimensão.",
+          "criteria": "Usa as perguntas da versão do questionário; não atribui zeros a perguntas sem resposta.",
+          "example": "20 pontos em 5 respostas da dimensão → 4/5.",
+          "reading": "A média do formador reflecte a percepção recolhida, não uma classificação administrativa automática."
+        },
+        {
+          "id": "kpi-058",
+          "name": "Percentagem da escala",
+          "meaning": "Conversão da média /5 para percentagem da escala máxima.",
+          "formula": "Média ÷ 5 × 100.",
+          "criteria": "Aplica-se a médias de escala. Não equivale à percentagem de respostas 4 ou 5.",
+          "example": "4/5 = 80% da escala; isso não significa 80% de pessoas satisfeitas.",
+          "reading": "Use o rótulo % da escala para evitar confusão."
+        },
+        {
+          "id": "kpi-059",
+          "name": "Nota média /5 — avaliação preenchida",
+          "meaning": "Média de todas as respostas válidas de escala da avaliação seleccionada.",
+          "formula": "Soma dos pontos das respostas 1–5 ÷ total de respostas válidas de escala.",
+          "criteria": "Exclui Sim/Não; cada resposta tem o mesmo peso; não faz média simples das dimensões ou grupos.",
+          "example": "G1 OMSC: 672 pontos /154 respostas = 4,36/5.",
+          "reading": "É o cartão Nota média /5 do Excel/PDF V2, não uma nota de aprendizagem."
+        },
+        {
+          "id": "kpi-060",
+          "name": "Notas de 4 ou 5 / Positivas",
+          "meaning": "Proporção de respostas nas duas notas mais altas.",
+          "formula": "(Quantidade de notas 4 + quantidade de notas 5) ÷ respostas válidas da escala × 100.",
+          "criteria": "No cartão global soma perguntas de escala; na tabela utiliza só a pergunta. Exclui Sim/Não.",
+          "example": "136/154 × 100 = 88,31%.",
+          "reading": "Conta respostas, não pessoas distintas. O nome Positivas não muda o denominador."
+        },
+        {
+          "id": "kpi-061",
+          "name": "Distribuição das notas / total de respostas na escala",
+          "meaning": "Frequência das notas 1, 2, 3, 4 e 5.",
+          "formula": "Contagem de cada nota; total = soma das cinco frequências.",
+          "criteria": "Apenas perguntas de escala confirmadas; os códigos internos de Sim/Não não entram.",
+          "example": "G1 OMSC: 0, 5, 13, 57 e 79 → total 154.",
+          "reading": "As frequências sustentam a média; não são quantidades de fichas."
+        },
+        {
+          "id": "kpi-062",
+          "name": "Recomendação / percentagem de Sim",
+          "meaning": "Proporção de respostas Sim à recomendação da formação.",
+          "formula": "Sim ÷ (Sim + Não) × 100.",
+          "criteria": "Campos binários em branco excluídos; a coluna Positivas da pergunta Sim/Não apresenta este resultado.",
+          "example": "11 Sim e 0 Não → 100%.",
+          "reading": "Não é taxa de aprovação nem média de escala."
+        },
+        {
+          "id": "kpi-063",
+          "name": "Comparação de grupos / Geral",
+          "meaning": "Resultados por realização e consolidação da formação seleccionada.",
+          "formula": "Por grupo: resultados próprios; Geral: soma das distribuições e recálculo pela PMFE.",
+          "criteria": "Não usa médias simples dos grupos; respeita grupos e perguntas incluídos no âmbito exportado.",
+          "example": "Grupo com 10 respostas e outro com 2: Geral usa as 12 respostas, não peso 50/50.",
+          "reading": "Se algum grupo incluído ainda estiver em curso, o relatório geral mantém carácter provisório."
+        }
+      ],
+      "indicator_source": "formation_questionnaire.question_metrics;supplementary_metrics;formation_survey_workflow",
+      "example_case": {
+        "title": "Conferir uma pergunta com uma resposta em branco",
+        "scenario": "Há 11 fichas confirmadas, mas só 10 respostas numa pergunta de escala.",
+        "steps": [
+          "Some as frequências 1–5 da pergunta: 10 respostas válidas.",
+          "Em falta =11 −10 =1.",
+          "Calcule a média usando os pontos dessas 10 respostas, sem acrescentar zero pela ficha vazia.",
+          "No resultado geral, cada pergunta contribui apenas com as suas respostas válidas."
+        ],
+        "result": "A falta fica visível sem diminuir artificialmente a média.",
+        "check": "Uma pergunta diferente pode ter 11 respostas e outro denominador.",
+        "avoid": "Não usar o total de participantes nem os rascunhos para preencher as faltas por pergunta."
+      }
     },
     {
-      "id": "recursos",
-      "title": "6. Formadores, locais e salas",
+      "id": "exportacoes-avaliacao",
+      "title": "36. Exportar a avaliação preenchida: Excel e PDF V2",
       "steps": [
-        "Aceda aos recursos a partir do Planeamento e aos formadores através das acções existentes.",
-        "Pesquise um formador já registado e confira a disponibilidade antes de o associar a um grupo.",
-        "Utilize os formulários autorizados para criar ou corrigir formadores, centros e salas.",
-        "Ao configurar uma sala, confira o centro associado, a capacidade e o estado de disponibilidade.",
-        "No grupo, escolha os recursos e horários reais. Conflitos confirmados devem ser resolvidos antes de confirmar a reserva."
+        "Abra a avaliação do grupo ou filtre a formação e os grupos na listagem. Escolha Excel/PDF provisório ou os botões de relatório final quando a avaliação estiver concluída.",
+        "No Excel, a primeira folha Dashboard apresenta os cartões, as médias por dimensão, a distribuição, a comparação de grupos e os resultados por pergunta. Os dados e perguntas são os da avaliação exportada.",
+        "No selector Grupo da folha Dashboard, escolha Geral ou um dos grupos incluídos no ficheiro. Geral utiliza o resultado consolidado apurado pela PMFE. O selector não dá acesso a grupos fora do âmbito exportado.",
+        "Os resultados são calculados pela plataforma. As fórmulas do Excel servem para escolher a vista e desenhar barras; não substituem os critérios de cálculo da PMFE.",
+        "O PDF apresenta a folha Dashboard preenchida com a vista pedida na plataforma. Para exportar apenas um grupo, abra esse grupo ou seleccione-o nos filtros; para o conjunto, exporte o âmbito Geral.",
+        "O número de perguntas e de grupos pode variar entre formações. As perguntas Sim/Não mostram percentagem de Sim; as perguntas de escala mostram média e percentagem positiva quando existem respostas válidas.",
+        "Compare Excel e PDF do mesmo âmbito. Se abrir um ficheiro descarregado antes da actualização, exporte novamente para obter os novos campos; não é necessário voltar a preencher as fichas.",
+        "Imprimir ficha continua a disponibilizar o questionário oficial de duas páginas para distribuir aos formandos. O modelo V2 aplica-se aos resultados preenchidos, não à ficha em branco."
       ],
-      "important": "Uma reserva provisória não equivale a uma reserva confirmada. Não altere dados de recursos apenas para contornar um conflito."
-    },
-    {
-      "id": "grupos",
-      "title": "7. Criar grupos e utilizar o calendário",
-      "steps": [
-        "Abra a formação no catálogo e escolha a acção de criação de grupo.",
-        "Seleccione os dias efectivos no calendário, o formador, o local, a capacidade e o horário.",
-        "Confira as horas diárias e as pausas. O valor por defeito é 7 horas quando não existe configuração; pode usar 6 ou outra duração válida.",
-        "Guarde o grupo provisório ou confirme a reserva quando todos os elementos necessários estiverem disponíveis.",
-        "Se a plataforma detectar um grupo idêntico, abra o existente. Não crie outro grupo para reimportar a mesma lista."
-      ],
-      "important": "Os dias efectivos, as horas e o horário devem ser coerentes. O calendário fica condicionado pelo estado do grupo e pelas inscrições existentes."
-    },
-    {
-      "id": "inscricoes",
-      "title": "8. Inscrever e gerir formandos",
-      "steps": [
-        "Abra um grupo planeado e utilize Seleccionar formandos para a lista.",
-        "Pesquise por nome ou mecanográfico, consulte as sugestões e confira a ficha quando necessário.",
-        "Seleccione os funcionários pretendidos e reveja os avisos sobre histórico, capacidade, inscrição existente e eventual repetição.",
-        "Confirme a selecção apenas depois de conferir o grupo e as pessoas.",
-        "Para repetições ou reciclagens, utilize a acção específica quando estiver disponível e autorizada, com justificação e referência."
-      ],
-      "important": "Uma inscrição não comprova presença. Não transfira funcionários entre grupos sem rever as evidências e a confirmação exigida."
-    },
-    {
-      "id": "excel",
-      "title": "9. Modelo Excel e importação de assiduidade",
-      "steps": [
-        "No grupo correcto, escolha Modelo Excel de assiduidade. O ficheiro fica preenchido com a identificação e os dias do grupo.",
-        "Na folha Formação, confira título, código, grupo, horas diárias e referência da lista.",
-        "Na folha Assiduidade, indique o mecanográfico e preencha P para presença ou A para ausência em todos os dias. O nome é opcional; quando preenchido, deve corresponder ao número.",
-        "Indique Certificado obtido como Sim, Não ou em branco se desconhecido. Para Sim, forneça uma referência administrativa válida e resolva situações de ausência integral.",
-        "Em Importar assiduidade, envie o Excel, escolha Verificar Excel, confira os resultados, assinale a confirmação e escolha Confirmar importação.",
-        "Se enviar novamente o mesmo conteúdo, a plataforma informa que já foi importado e não cria participações repetidas."
-      ],
-      "important": "Só são aceites ficheiros .xlsx até 5 MB. Células de presença em falta não são tratadas como ausências. Ficheiros divergentes não substituem silenciosamente participações já gravadas.",
-      "image": "importacao.png",
-      "image_alt": "Pré-visualização real do Excel antes da confirmação de importação"
-    },
-    {
-      "id": "assiduidade",
-      "title": "10. Interpretar presenças, assiduidade e horas",
-      "steps": [
-        "Confira o número de presenças e faltas apurado a partir de P/A nos dias efectivos do grupo.",
-        "A assiduidade é calculada como presenças divididas pelos dias previstos, multiplicado por 100.",
-        "As horas frequentadas correspondem às presenças multiplicadas pelas horas diárias configuradas.",
-        "Exemplo de ensaio: em dois dias de 7 horas, P/P corresponde a 14 horas e 100%; P/A a 7 horas e 50%; A/A a zero horas e 0%.",
-        "A plataforma recalcula os resultados no servidor. Não usa alterações manuais às colunas de fórmulas como prova de presença."
-      ],
-      "important": "Horas de participantes não são a duração de sala do curso. Dados desconhecidos não são preenchidos com valores inventados."
-    },
-    {
-      "id": "certificados",
-      "title": "11. Certificados obtidos, documentos e entrega",
-      "steps": [
-        "Registe Certificado obtido no Excel de assiduidade pela indicação explícita Sim/Não. Sim não significa entrega ao formando.",
-        "Consulte Notas e certificados e o Arquivo de certificados pelos acessos existentes no Planeamento.",
-        "Para anexar um PDF, abra a ficha e a gestão de documentos, escolha a participação correcta e forneça os dados solicitados.",
-        "Para entregar um certificado, abra o grupo, escolha Registar entrega na participação correcta e confira funcionário, formação, grupo e período.",
-        "Preencha a data, o responsável, a referência e a fundamentação e confirme explicitamente. Uma evidência administrativa válida pode ser usada sem PDF.",
-        "Consulte as entregas existentes antes de gravar. O fluxo específico protege entregas já confirmadas contra repetição."
-      ],
-      "important": "Não confirme uma entrega fictícia para testar. Obtido/emitido, entregue e elegível não devem ser somados nem confundidos."
-    },
-    {
-      "id": "notas",
-      "title": "12. Notas, resultados e validação de grupos",
-      "steps": [
-        "Aceda a Notas e certificados no Planeamento para consultar e actualizar os registos autorizados.",
-        "Preencha apenas os valores e estados sustentados pelas evidências e reveja os dados antes de confirmar.",
-        "Utilize Validação de grupos quando tiver as permissões necessárias e confira o grupo/edição seleccionado.",
-        "Reveja conclusão, avaliação académica, assiduidade e certificação separadamente. Quando faltarem critérios ou notas, mantenha a situação por validar.",
-        "Se as evidências mudarem depois de uma decisão, consulte as situações a rever em vez de reutilizar uma validação desactualizada."
-      ],
-      "important": "A presença ou entrega de certificado não produz automaticamente uma aprovação académica. Não converta menções qualitativas em notas sem regra aprovada."
-    },
-    {
-      "id": "fichas",
-      "title": "13. Fichas Individuais e histórico pessoal",
-      "steps": [
-        "Abra Fichas Individuais e pesquise o funcionário. Confira o mecanográfico antes de abrir a ficha.",
-        "Consulte os quatro cartões: formações, horas, assiduidade e certificados.",
-        "A tabela recente mantém oito colunas. Abra a formação para chegar ao registo correspondente no histórico completo.",
-        "Consulte gráficos, avaliações e documentos disponíveis na ficha. Os registos sem dados ficam identificados, sem valores inventados.",
-        "Utilize as acções autorizadas de edição, documentos ou impressão quando necessário."
-      ],
-      "important": "Na nova base, o cartão Certificados conta obtidos/emitidos confirmados; a entrega é registada separadamente.",
-      "image": "ficha.png",
-      "image_alt": "Ficha individual com quatro cartões e oito colunas do histórico"
-    },
-    {
-      "id": "historico",
-      "title": "14. Histórico e consultas executivas",
-      "steps": [
-        "Abra Histórico para consultar as participações existentes e os seus grupos/edições.",
-        "No Dashboard, abra a consulta de formações e participação por Direcção. Escolha a formação e utilize Filtros para Direcções, período, ano, grupo, estado e pesquisa nominal; confirme em Aplicar filtros.",
-        "Pesquise uma Direcção na tabela. Clique em Direcção, Participaram ou Taxa no cabeçalho para ordenar; volte a clicar para inverter. A barra na Taxa representa a percentagem visível na mesma célula. Escolha 10, 20 ou 50 Direcções por página.",
-        "Clique numa Direcção ou num dos seus números para abrir a lista nominal correspondente sobre a tabela. As ligações Lista nominal, Participantes e Sem participação permitem consultar o universo filtrado. Clique em edição(ões) para abrir o detalhe de grupos, períodos, horas, assiduidade e notas numa segunda janela.",
-        "Feche os detalhes e as listas com × ou Escape para recuperar a tabela no mesmo estado. O botão i apresenta os critérios dos indicadores e as ressalvas do cadastro.",
-        "Abra a pessoa ou participação para consultar o registo exacto. Edicões legítimas diferentes permanecem separadas.",
-        "Exporte PDF ou Excel a partir da própria consulta, mantendo os filtros pretendidos."
-      ],
-      "important": "O denominador de cobertura é o cadastro das Direcções seleccionadas, não uma obrigação de frequência. Sem participação registada não significa ausência de formação fora da PMFE."
-    },
-    {
-      "id": "relatorios",
-      "title": "15. Relatórios, PDF e Excel",
-      "steps": [
-        "No Dashboard Executivo, abra Relatórios no menu principal e seleccione o período e os filtros.",
-        "Utilize a pré-visualização PDF para conferir o conteúdo antes de arquivar.",
-        "Quando autorizado, escolha a acção de gerar/arquivar o relatório para conservar a versão com os filtros usados.",
-        "Consulte os relatórios arquivados e descarregue o documento necessário.",
-        "Nas consultas, utilize as exportações Excel/PDF disponíveis. Confirme se o indicador se refere a pessoas, participações, certificados ou horas de participantes."
-      ],
-      "important": "As actividades datadas pela entrega/fim podem incluir formações iniciadas antes do período. Não compare universos temporais diferentes como se fossem iguais.",
-      "image": "relatorios.png",
-      "image_alt": "Página real de relatórios executivos e arquivo"
+      "important": "Um travessão significa que não existem dados ou um denominador válido para esse indicador no âmbito exportado. Não representa automaticamente um erro nem uma nota zero.",
+      "image": "exportacao-v2.png",
+      "image_alt": "Dashboard V2 dos resultados de uma avaliação preenchida, exportado pela PMFE.",
+      "example_case": {
+        "title": "Exportar Geral e comparar grupos",
+        "scenario": "Pretende um Excel com os grupos incluídos e o PDF da vista escolhida.",
+        "steps": [
+          "Seleccione formação e grupos na listagem ou abra um grupo específico.",
+          "Exporte o Excel e abra a primeira folha Dashboard.",
+          "Utilize o selector de grupo para ver Geral ou um grupo incluído.",
+          "Para o PDF, seleccione na plataforma o âmbito pretendido e exporte. Compare os mesmos valores.",
+          "Para distribuir questionários aos formandos, volte a Imprimir ficha: esse é outro documento, em branco."
+        ],
+        "result": "Os ficheiros mostram valores já apurados pela PMFE e identificam o âmbito.",
+        "check": "Uma exportação antiga precisa de ser descarregada novamente para reflectir alterações posteriores.",
+        "avoid": "Não recalcular Geral pela média simples dos grupos nem substituir a ficha em branco pelo Dashboard V2."
+      },
+      "figure_number": 19
     },
     {
       "id": "avaliacao",
-      "title": "16. Avaliação, reacção e provas",
+      "title": "37. Avaliação, reacção e provas",
       "steps": [
         "Em Gestão de Formações, abra Avaliação. Os acessos disponíveis variam conforme o perfil.",
         "Escolha a participação e o tipo de avaliação existente, como aprendizagem ou reacção.",
@@ -237,11 +1988,24 @@
         "Quando aplicável, utilize os formulários de provas, perguntas e tentativas para registar os elementos existentes.",
         "Consulte os resultados na participação, nos indicadores ou na ficha, respeitando a escala original."
       ],
-      "important": "Não registe respostas ou notas de ensaio na base que será activada. As avaliações de demonstração pertencem apenas às bases de teste."
+      "important": "Aprendizagem, satisfação, assiduidade e certificação são dimensões distintas. Não introduza resultados fictícios na base principal nem transforme automaticamente um resultado de avaliação numa entrega de certificado.",
+      "example_case": {
+        "title": "Escolher o tipo de avaliação certo",
+        "scenario": "Precisa de registar notas de aprendizagem e, separadamente, opiniões sobre a formação.",
+        "steps": [
+          "Abra Avaliação em Gestão de Formações.",
+          "Use Testes e satisfação para pontuações inicial/final do formando.",
+          "Use Avaliação da Formação para o questionário detalhado de apreciação da formação.",
+          "Consulte provas/tentativas ou resultados validados apenas pelos fluxos próprios disponíveis."
+        ],
+        "result": "Cada resultado fica no módulo e na unidade apropriados.",
+        "check": "Uma nota /20 não deve ser registada como resposta de satisfação /5.",
+        "avoid": "Não misturar aprendizagem e satisfação numa única nota sem regra aprovada."
+      }
     },
     {
       "id": "competencias",
-      "title": "17. Competências, 360° e desenvolvimento",
+      "title": "38. Competências, 360° e desenvolvimento",
       "steps": [
         "A partir dos acessos do módulo de Avaliação, consulte o catálogo de competências e os perfis funcionais.",
         "Quando autorizado, configure as competências e os elementos de um ciclo de avaliação.",
@@ -249,11 +2013,130 @@
         "Os participantes consultam as tarefas disponíveis em Minhas avaliações, conforme o respectivo acesso.",
         "Registe e acompanhe acções de desenvolvimento pelos formulários existentes e consulte os indicadores efectivamente disponíveis."
       ],
-      "important": "A aplicação não envia automaticamente mensagens externas por estes passos. Resultados de formação não demonstram, por si só, impacto no trabalho."
+      "important": "A aplicação não envia automaticamente mensagens externas por estes passos. Resultados de formação não demonstram, por si só, impacto no trabalho.",
+      "example_case": {
+        "title": "Consultar um ciclo 360° com confidencialidade",
+        "scenario": "Um responsável autorizado acompanha um ciclo de competências.",
+        "steps": [
+          "Abra o ciclo pelo acesso de Avaliação e confira pessoa, perfil e configuração.",
+          "Verifique os avaliadores autorizados e as tarefas atribuídas sem divulgar respostas individuais.",
+          "Aguarde o fecho e os requisitos mínimos de cobertura para consultar resultados.",
+          "Analise as competências e as lacunas divulgáveis para planear desenvolvimento."
+        ],
+        "result": "Os resultados só ficam disponíveis quando as regras de cobertura/confidencialidade o permitem.",
+        "check": "Sem divulgação suficiente, a plataforma não deve mostrar médias parciais inferíveis.",
+        "avoid": "Não utilizar o manual para contornar permissões ou identificar respostas de colegas."
+      }
+    },
+    {
+      "id": "kpis-confirmados",
+      "title": "39. Indicadores confirmados, competências e controlo de qualidade",
+      "steps": [
+        "Onde consultar: Gestão de Formações → Avaliação → Indicadores confirmados e 360°.",
+        "Abra cada indicador para consultar definição, cálculo, critérios e exemplo. No PDF, as definições ficam desenvolvidas."
+      ],
+      "important": "",
+      "indicators": [
+        {
+          "id": "kpi-064",
+          "name": "Aprendizagem validada /20",
+          "meaning": "Média de notas finais de avaliações validadas e ainda coerentes com a participação.",
+          "formula": "Soma das notas finais elegíveis ÷ quantidade de notas elegíveis.",
+          "criteria": "Participação concluída; avaliação Validado; nota e resultado validados iguais aos actuais.",
+          "example": "Notas 12 e 16 validadas → 14/20; uma nota alterada fica fora até nova validação.",
+          "reading": "Mais restritivo do que a média de apresentação do Dashboard."
+        },
+        {
+          "id": "kpi-065",
+          "name": "Aprovação validada",
+          "meaning": "Proporção de aprovados nas decisões académicas finais válidas.",
+          "formula": "Aprovados validados ÷ (Aprovados + Reprovados validados) × 100.",
+          "criteria": "Decisões finais ainda coerentes; pendentes, não aplicáveis e por validar ficam fora.",
+          "example": "8 aprovados e 2 reprovados válidos → 80%.",
+          "reading": "Não use o total de inscritos como denominador."
+        },
+        {
+          "id": "kpi-066",
+          "name": "Logística validada e reacção por dimensão",
+          "meaning": "Médias das avaliações/reacções validadas de cada dimensão.",
+          "formula": "Soma dos valores não vazios validados ÷ número desses valores, por dimensão.",
+          "criteria": "Logística vem da avaliação validada; organização, conteúdo, formador e utilidade vêm da reacção validada. Não mistura automaticamente o questionário anónimo.",
+          "example": "Conteúdo 4 e 5 validados → 4,5/5.",
+          "reading": "Uma resposta parcial não acrescenta zeros às outras dimensões."
+        },
+        {
+          "id": "kpi-067",
+          "name": "Índice de competência /5",
+          "meaning": "Resultado de um ciclo 360° fechado e com cobertura suficiente.",
+          "formula": "Por competência: média de cada tipo de avaliador × peso histórico do tipo; índice do ciclo: média ponderada pelas competências.",
+          "criteria": "Respeita configuração, mínimos de colegas, cobertura e confidencialidade. Sem condição de divulgação não apresenta resultados parciais.",
+          "example": "Notas 4 e 3 com pesos 50%/50% → 3,5, se cumpridos os requisitos.",
+          "reading": "Não representa horas, satisfação com curso ou aprovação académica."
+        },
+        {
+          "id": "kpi-068",
+          "name": "Lacuna de competência (gap)",
+          "meaning": "Distância positiva entre nível esperado e resultado elegível.",
+          "formula": "Máximo de (nível esperado − resultado da competência, 0).",
+          "criteria": "Disponível apenas quando o resultado é divulgável.",
+          "example": "Esperado 4, resultado 3 → gap 1; resultado 4,5 → gap 0.",
+          "reading": "Uma lacuna apoia o desenvolvimento; não é reprovação automática."
+        },
+        {
+          "id": "kpi-069",
+          "name": "Índice médio de competências",
+          "meaning": "Média dos índices de ciclos fechados elegíveis.",
+          "formula": "Soma dos índices disponíveis ÷ número de ciclos elegíveis.",
+          "criteria": "Conta ciclos, não pessoas únicas; respeita as permissões de gestão.",
+          "example": "Dois ciclos 3 e 4 → índice médio 3,5/5.",
+          "reading": "Uma pessoa com vários ciclos pode contribuir várias vezes."
+        },
+        {
+          "id": "kpi-070",
+          "name": "Validações académicas e participações a rever",
+          "meaning": "Totais por decisão e por validade da decisão face aos dados actuais.",
+          "formula": "Contagens de Aprovado, Reprovado, Pendente, Por validar, Não aplicável e decisões a rever.",
+          "criteria": "Uma decisão cuja dependência mudou não conta como actual; permanece identificada para revisão.",
+          "example": "Uma nota corrigida após validar pode colocar a participação A rever.",
+          "reading": "Conferir e validar novamente quando necessário; não reutilizar uma decisão desactualizada."
+        },
+        {
+          "id": "kpi-071",
+          "name": "Dados incluídos, excluídos e por confirmar",
+          "meaning": "Rastreabilidade da base utilizada por cada medida.",
+          "formula": "Contagem de registos incluídos/excluídos segundo os critérios do indicador.",
+          "criteria": "Pode variar por indicador: presença conhecida não significa nota conhecida ou certificado entregue.",
+          "example": "10 presenças válidas e 7 notas válidas são denominadores diferentes.",
+          "reading": "Não elimine registos apenas para os totais coincidirem."
+        },
+        {
+          "id": "kpi-072",
+          "name": "Grupos agendados e notificações pendentes",
+          "meaning": "Contagem de situações operacionais reais ainda pendentes.",
+          "formula": "Quantidade de condições de alerta distintas por tipo e registo.",
+          "criteria": "Depende da data actual, estado dos dados e permissões. Abrir o alerta não o resolve.",
+          "example": "Um certificado sem entrega reconhecida pode originar um alerta.",
+          "reading": "É controlo de trabalho; não é indicador de satisfação ou de impacto."
+        }
+      ],
+      "indicator_source": "indicators.analyse_indicators;competency_services.cycle_results;group_validation_metrics.metrics",
+      "example_case": {
+        "title": "Comparar uma média disponível com a média validada",
+        "scenario": "Uma nota foi alterada depois da validação original.",
+        "steps": [
+          "Confira o valor actual na participação.",
+          "Em Indicadores confirmados, consulte a inclusão/exclusão da nota.",
+          "Verifique se a validação ainda corresponde à nota e ao resultado actuais.",
+          "Encaminhe para nova conferência/validação pelo responsável antes de apresentar o valor como confirmado."
+        ],
+        "result": "Uma diferença entre médias pode ser explicada por critérios de elegibilidade distintos.",
+        "check": "Consulte o número de notas incluídas e as razões de exclusão.",
+        "avoid": "Não alterar uma média manualmente para coincidir com outra página."
+      }
     },
     {
       "id": "notificacoes",
-      "title": "18. Centro de notificações",
+      "title": "40. Centro de notificações",
       "steps": [
         "Abra a campainha para consultar pendências reais a que a sua conta tem acesso.",
         "O contador indica situações pendentes, como grupos agendados, validações por efectuar, assiduidade por confirmar ou certificados emitidos por entregar.",
@@ -263,11 +2146,25 @@
       ],
       "important": "Abrir uma notificação não resolve a pendência. A indicação desaparece quando os dados deixam de satisfazer a condição, não apenas por ter sido lida.",
       "image": "notificacoes.png",
-      "image_alt": "Centro de notificações com pendências reais da base de ensaio"
+      "image_alt": "Centro de notificações da PMFE, com as pendências existentes e os acessos autorizados.",
+      "example_case": {
+        "title": "Resolver um certificado pendente",
+        "scenario": "A campainha indica um certificado sem entrega reconhecida.",
+        "steps": [
+          "Abra a campainha e leia a situação.",
+          "Clique na notificação para abrir o registo correspondente.",
+          "Se a entrega já ocorreu, registe o facto pelo fluxo autorizado; se não ocorreu, mantenha pendente.",
+          "Actualize o centro depois da operação para consultar as condições actuais."
+        ],
+        "result": "O alerta reflecte os dados e deixa de existir quando a condição é resolvida.",
+        "check": "Abrir o alerta, por si só, não confirma entrega.",
+        "avoid": "Não marcar uma entrega fictícia apenas para retirar a notificação."
+      },
+      "figure_number": 20
     },
     {
       "id": "assistente",
-      "title": "19. Gerir Assistente e consultar este manual",
+      "title": "41. Gerir Assistente e consultar este manual",
       "steps": [
         "Abra Gerir Assistente para consultar os assuntos já publicados.",
         "Para um novo assunto, preencha o título, palavras de pesquisa, página de destino e passos de orientação.",
@@ -275,33 +2172,438 @@
         "O botão de ajuda apresenta as orientações existentes; não é um serviço de geração de respostas por IA.",
         "Use Manual de Utilização para consultar este guia e Descarregar PDF para o exportar."
       ],
-      "important": "A configuração dos guias continua a exigir o acesso existente de gestão do assistente. Este manual descreve apenas funcionalidades implementadas."
+      "important": "A configuração dos guias continua a exigir o acesso existente de gestão do assistente. Este manual descreve apenas funcionalidades implementadas.",
+      "example_case": {
+        "title": "Encontrar uma fórmula no manual",
+        "scenario": "Pretende compreender o KPI H/D sem conhecer análise de dados.",
+        "steps": [
+          "Abra Manual do Utilizador no menu ou em Gerir Assistente.",
+          "Pesquise Homens-Dia; o manual mostra as secções e abre a definição correspondente.",
+          "Leia definição, cálculo, critérios, exemplo e interpretação.",
+          "Limpe a pesquisa para recuperar o manual completo ou descarregue o PDF para consulta."
+        ],
+        "result": "A definição é encontrada sem percorrer todos os capítulos.",
+        "check": "A pesquisa não altera os dados da formação.",
+        "avoid": "Não interpretar o assistente de guias como um serviço que valida ou grava resultados automaticamente."
+      }
     },
     {
       "id": "administracao",
-      "title": "20. Administração, actividade e cópias de segurança",
+      "title": "42. Administração, actividade e cópias de segurança",
       "steps": [
         "Utilizadores autorizados consultam a Área administrativa para os acessos existentes de validação, documentos e revisão.",
         "Superutilizadores podem aceder à Administração para gerir os elementos permitidos pela aplicação.",
         "Utilize o Registo de actividade para consultar a rastreabilidade das operações registadas.",
         "A acção Cópia de segurança mantém a confirmação e o controlo de acesso existentes. Guarde os ficheiros em armazenamento autorizado.",
-        "Antes de uma alteração de base ou activação, confirme o procedimento próprio e preserve as cópias e configurações necessárias."
+        "Antes de uma alteração de base ou activação, confirme o procedimento próprio e preserve as cópias e configurações necessárias.",
+        "Validação de grupos, Auditoria, Documentação dos formandos, Pendências e divergências, Regularização documental e Contas e manutenção são ferramentas distintas. Abra a adequada à tarefa e ao seu acesso.",
+        "Uma pré-visualização administrativa não aplica alterações. Confira mecanográficos, campos anteriores/novos e pendências antes da confirmação autorizada. Casos ambíguos devem continuar pendentes.",
+        "No registo de actividade, confira autor, operação e referência. A existência de auditoria não permite apagar evidências nem substituir decisões protegidas."
       ],
-      "important": "A versão isolada não substitui a operacional. Não restaure uma base antiga por cima de gravações legítimas posteriores."
+      "important": "Guarde as cópias de segurança em local autorizado. Uma recuperação deve considerar as gravações posteriores; não restaure uma base antiga por cima de trabalho válido sem conferência.",
+      "example_case": {
+        "title": "Conferir uma alteração administrativa",
+        "scenario": "Foi proposta uma correcção de unidade orgânica para um funcionário.",
+        "steps": [
+          "Abra a ferramenta autorizada e identifique o mecanográfico.",
+          "Compare valor anterior e proposto na pré-visualização.",
+          "Mantenha pendentes os casos ambíguos e confirme só o âmbito aprovado.",
+          "Consulte a ficha e a auditoria depois da confirmação; preserve as cópias de segurança."
+        ],
+        "result": "A alteração confirmada fica rastreável sem reescrever formações ou certificados.",
+        "check": "Uma pré-visualização ainda não é uma importação aplicada.",
+        "avoid": "Não atribuir Norte/Sul nem fundir unidades apenas para atingir um total desejado."
+      }
+    },
+    {
+      "id": "exemplo-completo",
+      "title": "43. Exemplo guiado: da formação ao relatório",
+      "steps": [
+        "Pesquise a formação no catálogo e confirme que não está a duplicar um título. Abra Ver grupos e verifique se a realização já existe.",
+        "Se for nova, crie o grupo com dias efectivos, horas diárias, horário, pausa, local e formador. Exemplo de horário: 08h30–16h30 com 1 h de almoço corresponde a 7 h efectivas.",
+        "Seleccione os funcionários pelos mecanográficos. Confira capacidade e avisos; uma pessoa já inscrita no mesmo grupo não deve ser inscrita novamente.",
+        "Descarregue o modelo de assiduidade do grupo, preencha P/A nos dias e a decisão Sim/Não de certificado obtido. Verifique, reveja a pré-visualização e confirme a importação.",
+        "Consulte presenças, percentagens e horas no grupo. Uma segunda importação do mesmo ficheiro deve ser reconhecida sem criar novas participações; não crie outro grupo para repetir a carga.",
+        "Abra Testes e satisfação. Defina os máximos dos testes antes do primeiro resultado; preencha inicial/final e grave. Confira pares completos e evolução.",
+        "Imprima a ficha de avaliação da formação, distribua e recolha. Registe as fichas físicas recebidas, transcreva por clique e confirme uma a uma.",
+        "Confira resultados por pergunta, pendências e relatório provisório. Conclua a avaliação apenas depois de conferir e justificar as diferenças reais.",
+        "Registe a entrega dos certificados na participação correcta apenas quando efectivamente realizada. Um certificado obtido pode continuar por entregar.",
+        "Volte ao Dashboard e aplique os mesmos filtros. Consulte técnicos, horas, H/D, assiduidade, certificação e participação por Direcção; os resultados detalhados da satisfação e testes têm os seus próprios acessos.",
+        "Exporte o relatório de avaliação V2 e, quando necessário, o relatório executivo. Compare documentos do mesmo âmbito; não some pessoa-hora e carga horária certificada."
+      ],
+      "important": "Este percurso não exige anexar documentos como condição geral para preencher resultados. As confirmações, referências administrativas e validações específicas dos formulários continuam a aplicar-se.",
+      "example_case": {
+        "title": "Executar uma formação do princípio ao fim",
+        "scenario": "Um responsável organiza uma realização nova com dados administrativos confirmados.",
+        "steps": [
+          "Escolha o curso existente e prepare o grupo com datas, 7 h/dia, formador e local reais.",
+          "Inscreva as pessoas exactas e importe a assiduidade pelo modelo do próprio grupo.",
+          "Registe testes, depois recolha/transcreva/confira os questionários da formação.",
+          "Confirme os estados de certificados de forma independente e consulte os indicadores nos filtros correspondentes.",
+          "Exporte relatórios e fichas individuais apenas depois da conferência, guardando-os em local autorizado."
+        ],
+        "result": "O percurso cria resultados consistentes sem depender de anexos como condição geral.",
+        "check": "Cada etapa tem confirmação própria; terminar uma não confirma automaticamente as restantes.",
+        "avoid": "Não preencher os dados ilustrativos deste manual na base principal só para experimentar."
+      }
+    },
+    {
+      "id": "conferencia-ficheiros",
+      "title": "44. Conferência final de ficheiros e documentação",
+      "steps": [
+        "Antes de exportar, confira funcionário/grupo, período, filtros e estado provisório/final. Uma exportação não corrige a origem dos dados.",
+        "Depois de descarregar, confirme o nome, extensão e pasta. Abra efectivamente o ficheiro guardado; não confunda uma pré-visualização com gravação.",
+        "No Excel, confirme folha inicial, selector e âmbito. Nos ficheiros para importação, mantenha os identificadores e a estrutura do modelo do grupo.",
+        "No PDF, percorra todas as páginas, confira cortes, tabela, última linha, data/hora e paginação quando aplicáveis.",
+        "Nos anexos, confirme a pessoa, a participação e o tipo. Conserve o motivo de arquivamento/correcção. Não retire evidência histórica válida para simplificar a lista.",
+        "Quando detectar divergência, conserve o ficheiro, anote o âmbito e a mensagem e reveja a origem. Não altere o relatório fora da plataforma para esconder o problema.",
+        "Partilhe apenas com destinatários autorizados. Uma cópia de demonstração com dados ocultados não deve ser utilizada como documento oficial."
+      ],
+      "example_case": {
+        "title": "Conferir um PDF antes de o enviar ao responsável",
+        "scenario": "Conferir um PDF antes de o enviar ao responsável",
+        "steps": [
+          "Abra o ficheiro guardado e confirme o título e o âmbito.",
+          "Percorra todas as páginas e confirme que não há cortes ou páginas vazias inesperadas.",
+          "Compare os indicadores com a mesma vista da plataforma e confira se é provisório ou final.",
+          "Guarde a versão conferida no local autorizado e envie apenas ao destinatário correcto."
+        ],
+        "result": "O destinatário recebe um documento legível, identificável e consistente com a origem.",
+        "check": "Não misture um PDF de G1 com um Excel Geral ao conferir números.",
+        "avoid": "Não corrigir números manualmente no ficheiro para coincidirem com um âmbito diferente."
+      },
+      "tables": [
+        {
+          "id": "conferencia",
+          "title": "Lista final antes de partilhar um ficheiro",
+          "headers": [
+            "Verificação",
+            "Pergunta"
+          ],
+          "rows": [
+            [
+              "Identidade",
+              "É a pessoa, formação e grupo correctos?"
+            ],
+            [
+              "Âmbito",
+              "Período e filtros coincidem com o pedido?"
+            ],
+            [
+              "Estado",
+              "Está identificado como provisório ou final?"
+            ],
+            [
+              "Conteúdo",
+              "Números coincidem com a mesma vista da PMFE?"
+            ],
+            [
+              "Layout",
+              "Todas as páginas/linhas estão legíveis?"
+            ],
+            [
+              "Privacidade",
+              "O destinatário e a pasta estão autorizados?"
+            ]
+          ],
+          "note": "",
+          "widths": [
+            0.28,
+            0.72
+          ],
+          "number": 9
+        }
+      ]
     },
     {
       "id": "problemas",
-      "title": "21. Resolver problemas frequentes",
+      "title": "45. Resolver problemas frequentes",
       "steps": [
-        "Sem sugestões: confirme o acesso ao cadastro, acrescente caracteres ou use o mecanográfico completo. Numa selecção restrita, a pessoa pode não estar admitida pelo próprio campo.",
+        "Sem sugestões: confirme o acesso ao registo, acrescente caracteres ou use o mecanográfico completo. Numa selecção restrita, a pessoa pode não estar admitida pelo próprio campo.",
         "Excel rejeitado: descarregue o modelo do grupo correcto e confira código, grupo, dias, P/A em todas as colunas e referências para certificados Sim.",
         "Ficheiro já importado: consulte o grupo; não crie outro grupo para repetir a mesma importação.",
         "Dados divergentes ou pré-visualização expirada: reveja os registos e faça nova pré-visualização. A importação não substitui silenciosamente presenças já gravadas.",
         "Sem permissões: solicite análise ao responsável pelo acesso. Não utilize outra conta nem altere o ficheiro para contornar a restrição.",
         "Painel demasiado pequeno: use Abrir página completa. Se a sessão expirar, volte a autenticar-se e repita a consulta.",
-        "Notificações vazias: isso é normal quando não há pendências reais. Actualize a lista se acabou de concluir uma operação."
+        "Notificações vazias: isso é normal quando não há pendências reais. Actualize a lista se acabou de concluir uma operação.",
+        "Aparecem cinco caixas para quantidades em vez de opções para clicar: a avaliação usa Contagens agregadas. Se ainda não existem respostas nem contagens, um responsável pode mudar o método para Fichas individuais em Configuração da avaliação. Com dados guardados, não mude o método.",
+        "Recebidas preenchidas mas resultados vazios: o total físico não contém as respostas. Abra Registar ficha, seleccione as respostas, confira e confirme cada ficha.",
+        "Notas em traços no relatório: confirme se há fichas confirmadas e respostas de escala. Exporte um novo ficheiro do âmbito correcto. Não confunda recomendação Sim/Não com uma nota da escala.",
+        "Obtido e entregue têm totais diferentes: pode ser correcto. Confira a participação e a decisão de entrega; ter certificado obtido não comprova entrega.",
+        "Botão de voltar: utilize Voltar no cabeçalho e as opções de regresso após guardar para conservar o contexto. Actualize a página se estiver a consultar uma janela anterior à correcção."
       ],
-      "important": "Se persistir um erro, registe a página, o grupo/mecanográfico e a mensagem apresentada. Não confirme operações fictícias para verificar se o sistema funciona."
+      "important": "Se persistir um erro, registe a página, o grupo/mecanográfico e a mensagem apresentada. Não confirme operações fictícias para verificar se o sistema funciona.",
+      "example_case": {
+        "title": "Diagnosticar um valor que aparece em traço",
+        "scenario": "Um relatório não apresenta uma média esperada.",
+        "steps": [
+          "Confirme formação, grupo e filtros do relatório.",
+          "Verifique se existem respostas/notas elegíveis e se estão confirmadas no módulo correcto.",
+          "Confira o denominador, rascunhos e estados desconhecidos.",
+          "Exporte um ficheiro novo; se continuar diferente, registe a página, âmbito e mensagem para o responsável."
+        ],
+        "result": "A causa é investigada na origem sem criar números fictícios.",
+        "check": "— pode ser ausência de dados válidos e não um erro visual.",
+        "avoid": "Não substituir um traço por zero nem preencher respostas só para o cartão deixar de estar vazio."
+      }
+    }
+  ],
+  "edition": "Edição editorial · Novembro de 2026",
+  "image_caption": "Ecrã da PMFE com o design actual. Dados pessoais ocultados nas imagens do manual.",
+  "indicator_count": 72,
+  "editorial": {
+    "subtitle": "Guia operacional completo",
+    "organisation": "Empresa Pública de Água de Luanda, EPAL — EP",
+    "programme": "PROÁGUA",
+    "version": "23 de Novembro de 2026",
+    "audience": "Utilizadores, técnicos de formação, responsáveis de grupo e administradores autorizados.",
+    "status": "Manual de utilização da versão principal da PMFE. Documento de orientação operacional; não substitui decisões institucionais, regras de acesso ou homologações.",
+    "privacy": "Uso interno. As imagens e exemplos omitem identificadores pessoais quando aplicável. Os ficheiros de exemplo não devem ser importados como resultados reais.",
+    "maintenance": "O manual deve acompanhar as alterações efectivamente implementadas na aplicação. Confirme o âmbito, os filtros e a edição do documento antes de comparar resultados.",
+    "reading": "Leia primeiro a introdução e o percurso de trabalho; utilize o índice e a pesquisa para consultar tarefas específicas. Cada capítulo apresenta instruções e um exemplo guiado."
+  },
+  "frontmatter": [
+    {
+      "id": "introducao",
+      "title": "Introdução",
+      "paragraphs": [
+        "A PMFE reúne o registo dos funcionários da EPAL, o catálogo de formações, o planeamento de grupos, as participações, a assiduidade, as avaliações e a certificação. O objectivo deste manual é orientar a execução das tarefas, desde o primeiro acesso até à conferência e exportação dos resultados.",
+        "Este guia descreve o funcionamento existente. A informação é organizada por percurso de utilização, com exemplos, figuras, tabelas de referência e definições dos indicadores. A plataforma continua a exigir as permissões e confirmações próprias de cada operação."
+      ]
+    },
+    {
+      "id": "objectivos-manual",
+      "title": "Objectivos do manual",
+      "paragraphs": [
+        "Permitir que uma pessoa sem experiência em análise de dados consiga localizar uma formação, preparar um grupo, inscrever os funcionários correctos e registar dados consistentes.",
+        "Explicar como recolher e importar assiduidade, introduzir testes e avaliações, distinguir obtenção de entrega de certificados e interpretar os indicadores sem confundir pessoas, participações, respostas ou horas.",
+        "Guiar a impressão das listas e fichas, a produção de Excel/PDF e a gestão de documentos privados, com conferência, privacidade e rastreabilidade."
+      ]
+    },
+    {
+      "id": "destinatarios",
+      "title": "Destinatários e responsabilidades",
+      "paragraphs": [
+        "O utilizador de consulta pesquisa e lê os dados a que tem acesso. O técnico de formação prepara grupos e regista/confere informação de acordo com as permissões atribuídas. O responsável autorizado valida decisões e resolve pendências. O administrador gere contas, acessos e recuperação pelos mecanismos existentes.",
+        "Estes papéis descrevem responsabilidades de utilização; não atribuem automaticamente permissões. Uma opção não visível pode estar reservada a outro perfil. A existência de um funcionário no registo não cria uma conta de acesso."
+      ]
+    },
+    {
+      "id": "usar-manual",
+      "title": "Como utilizar o manual",
+      "paragraphs": [
+        "Percurso recomendado: login → menus e pesquisa → catálogo → locais/formadores → grupo → inscrições → listas de presença → assiduidade → testes → avaliação da formação → certificados/documentos → indicadores → relatórios e ficha individual PDF.",
+        "Utilize o índice geral para abrir o capítulo, o índice de figuras para localizar ecrãs/documentos e o índice de tabelas para consultar formatos e regras. Os índices do PDF indicam as páginas reais e permitem navegar por ligação.",
+        "Em cada exemplo, leia a situação, execute os passos, confira o resultado esperado e o erro a evitar. Os exemplos ilustrativos não autorizam introduzir dados fictícios na base principal. O PDF expande os exemplos e definições que podem aparecer recolhidos na consulta interna."
+      ]
+    },
+    {
+      "id": "convencoes",
+      "title": "Convenções, limites e cuidados",
+      "paragraphs": [
+        "Clique corresponde a seleccionar um botão ou ligação. Os percursos usam →. Zero é um valor conhecido; — ou Sem dados indica falta de informação elegível ou de denominador. Uma selecção de pessoas deve ser conferida pelo número mecanográfico.",
+        "Imprimir, exportar ou anexar um ficheiro não confirma automaticamente presenças, aprovação, emissão ou entrega. Dados desconhecidos devem permanecer identificados; não preencha valores apenas para um indicador apresentar um número.",
+        "Os formatos descritos são os existentes: a ficha em branco de avaliação da formação é PDF; o Excel dessa avaliação é a exportação dos resultados preenchidos. O modelo Excel de assiduidade é distinto da lista Excel para assinatura.",
+        "As imagens são exemplos de uma determinada vista e não constituem a aprovação de um resultado. As fórmulas documentadas seguem os serviços de cálculo da PMFE. Mantenha o mesmo âmbito ao comparar ecrã, Excel e PDF."
+      ]
+    }
+  ],
+  "figure_index": [
+    {
+      "number": 1,
+      "id": "fig-login",
+      "section": "login",
+      "title": "Ecrã de login actual da PMFE, sem credenciais preenchidas.",
+      "image": "login.png"
+    },
+    {
+      "number": 2,
+      "id": "fig-inicio",
+      "section": "inicio",
+      "title": "Menu principal da PMFE com o logótipo branco EPAL e o design aprovado.",
+      "image": "menu.png"
+    },
+    {
+      "number": 3,
+      "id": "fig-paineis",
+      "section": "paineis",
+      "title": "Consulta de participação por Direcção num painel sobre o Dashboard Executivo.",
+      "image": "painel.png"
+    },
+    {
+      "number": 4,
+      "id": "fig-pesquisa",
+      "section": "pesquisa",
+      "title": "Sugestões de funcionários com número mecanográfico e navegação por teclado",
+      "image": "pesquisa.png"
+    },
+    {
+      "number": 5,
+      "id": "fig-dashboard",
+      "section": "dashboard",
+      "title": "Dashboard Executivo com filtros, cartões e gráficos preservados",
+      "image": "dashboard.png"
+    },
+    {
+      "number": 6,
+      "id": "fig-catalogo",
+      "section": "catalogo",
+      "title": "Catálogo e grupos no Planeamento",
+      "image": "planeamento.png"
+    },
+    {
+      "number": 7,
+      "id": "fig-locais",
+      "section": "locais",
+      "title": "Lista actual de locais de formação na PMFE.",
+      "image": "locais.png"
+    },
+    {
+      "number": 8,
+      "id": "fig-listas-presenca",
+      "section": "listas-presenca",
+      "title": "Selecção do dia e acções de exportação da lista de presença.",
+      "image": "lista-presenca-ecra.png"
+    },
+    {
+      "number": 9,
+      "id": "fig-listas-presenca-9",
+      "section": "listas-presenca",
+      "title": "Lista diária de presença em PDF — exemplo com identificação ocultada.",
+      "image": "lista-presenca-pdf.png"
+    },
+    {
+      "number": 10,
+      "id": "fig-excel",
+      "section": "excel",
+      "title": "Pré-visualização real do Excel antes da confirmação de importação",
+      "image": "importacao.png"
+    },
+    {
+      "number": 11,
+      "id": "fig-documentos-anexos",
+      "section": "documentos-anexos",
+      "title": "Formulário real de documentos privados: tipo, participação, observações e ficheiro PDF.",
+      "image": "anexar-documentos.png"
+    },
+    {
+      "number": 12,
+      "id": "fig-fichas",
+      "section": "fichas",
+      "title": "Ficha individual com quatro cartões e oito colunas do histórico",
+      "image": "ficha.png"
+    },
+    {
+      "number": 13,
+      "id": "fig-ficha-individual-pdf",
+      "section": "ficha-individual-pdf",
+      "title": "Apresentação real da ficha individual para impressão/PDF, com identificação pessoal ocultada.",
+      "image": "ficha-pdf.png"
+    },
+    {
+      "number": 14,
+      "id": "fig-relatorios",
+      "section": "relatorios",
+      "title": "Página real de relatórios executivos e arquivo",
+      "image": "relatorios.png"
+    },
+    {
+      "number": 15,
+      "id": "fig-formatos-ficheiros",
+      "section": "formatos-ficheiros",
+      "title": "Primeira página da ficha oficial em branco de avaliação da formação; o documento conserva duas páginas.",
+      "image": "questionario-em-branco.png"
+    },
+    {
+      "number": 16,
+      "id": "fig-testes-satisfacao",
+      "section": "testes-satisfacao",
+      "title": "Grelha de testes inicial/final e satisfação, com dados pessoais ocultados.",
+      "image": "testes-satisfacao.png"
+    },
+    {
+      "number": 17,
+      "id": "fig-avaliacao-formacao",
+      "section": "avaliacao-formacao",
+      "title": "Registo por clique de uma ficha individual de avaliação da formação.",
+      "image": "avaliacao-formacao.png"
+    },
+    {
+      "number": 18,
+      "id": "fig-conferencia-avaliacao",
+      "section": "conferencia-avaliacao",
+      "title": "Totais e estado da avaliação do grupo antes da conferência.",
+      "image": "conferencia-avaliacao.png"
+    },
+    {
+      "number": 19,
+      "id": "fig-exportacoes-avaliacao",
+      "section": "exportacoes-avaliacao",
+      "title": "Dashboard V2 dos resultados de uma avaliação preenchida, exportado pela PMFE.",
+      "image": "exportacao-v2.png"
+    },
+    {
+      "number": 20,
+      "id": "fig-notificacoes",
+      "section": "notificacoes",
+      "title": "Centro de notificações da PMFE, com as pendências existentes e os acessos autorizados.",
+      "image": "notificacoes.png"
+    }
+  ],
+  "table_index": [
+    {
+      "number": 1,
+      "id": "lista-dia",
+      "section": "listas-presenca",
+      "title": "Exemplo de conferência da lista diária"
+    },
+    {
+      "number": 2,
+      "id": "assiduidade",
+      "section": "excel",
+      "title": "Exemplo ilustrativo de preenchimento diário"
+    },
+    {
+      "number": 3,
+      "id": "estados-certificado",
+      "section": "certificados",
+      "title": "Estados que devem permanecer separados"
+    },
+    {
+      "number": 4,
+      "id": "anexos",
+      "section": "documentos-anexos",
+      "title": "Associação dos documentos privados"
+    },
+    {
+      "number": 5,
+      "id": "ficha-pdf",
+      "section": "ficha-individual-pdf",
+      "title": "Conferência da ficha individual PDF"
+    },
+    {
+      "number": 6,
+      "id": "formatos",
+      "section": "formatos-ficheiros",
+      "title": "Formatos disponíveis e finalidade"
+    },
+    {
+      "number": 7,
+      "id": "testes",
+      "section": "testes-satisfacao",
+      "title": "Exemplo ilustrativo de normalização dos testes"
+    },
+    {
+      "number": 8,
+      "id": "escala-questionario",
+      "section": "avaliacao-formacao",
+      "title": "Escala do questionário oficial"
+    },
+    {
+      "number": 9,
+      "id": "conferencia",
+      "section": "conferencia-ficheiros",
+      "title": "Lista final antes de partilhar um ficheiro"
     }
   ]
 }

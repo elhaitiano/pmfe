@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load static %}
-{% block heading %}CONSULTAS E RELATÓRIOS{% endblock %}
+{% block heading %}Consultas e relatórios{% endblock %}
 {% block extra_styles %}<link rel="stylesheet" href="{% static 'pmf/consultations.css' %}">{% endblock %}
 {% block content %}<section class="cr-page"><header><h2>Consultar resultados</h2><p>Pesquise, confira os dados e exporte a selecção.</p></header>
 <form method="get" class="cr-filters" aria-label="Filtros de consulta">{{ form.non_field_errors }}{% for field in form %}<label>{{ field.label }}{{ field }}{{ field.errors }}</label>{% endfor %}<div class="cr-actions"><button class="gf-btn" type="submit">Consultar</button><a class="gf-btn alt" href="{% url 'consultations' %}">Limpar filtros</a></div></form>

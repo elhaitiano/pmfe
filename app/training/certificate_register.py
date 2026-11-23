@@ -63,7 +63,7 @@ def reuse_archived_hours():
         try:facts=certificate_facts([p.extract_text() or '' for p in PdfReader(io.BytesIO(raw)).pages])
         except Exception:continue
         if not facts['certificate_front'] or facts['course_period']!=[str(t.start),str(t.end)] or not facts['total_hours']:continue
-        candidates.setdefault(t.pk,[]).append({'archive_id':pdf.pk,'sha256':pdf.sha256,'paths':[pdf.source_reference],'facts':facts,'association':'Associação anterior validada por cadastro e período; conteúdo arquivado conferido por SHA-256'})
+        candidates.setdefault(t.pk,[]).append({'archive_id':pdf.pk,'sha256':pdf.sha256,'paths':[pdf.source_reference],'facts':facts,'association':'Associação anterior validada por registo e período; conteúdo arquivado conferido por SHA-256'})
     changes=[]
     with transaction.atomic():
         for pk,documents in candidates.items():

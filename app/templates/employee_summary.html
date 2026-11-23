@@ -31,7 +31,7 @@
 <div class="mt-5 rounded-2xl border border-amber-400/25 bg-amber-400/[.055] overflow-hidden">
   <div class="p-4 border-b border-amber-400/10">
     <div class="flex items-center gap-2 text-amber-300 font-black text-sm">
-      <span class="material-symbols-outlined">person_add</span>SEM HISTÓRICO DE FORMAÇÃO
+      <span class="material-symbols-outlined">person_add</span>Sem histórico de formação
     </div>
     <p class="text-xs text-slate-400 mt-2">
       Ainda não há participações importadas ou registadas para este funcionário.
@@ -39,7 +39,7 @@
   </div>
   {% if user.is_staff %}
   <div class="p-4">
-    <a class="gf-btn w-full !py-3" href="{% url 'training_create' employee.pk %}"><span class="material-symbols-outlined text-base">school</span>REGISTAR PRIMEIRA FORMAÇÃO</a>
+    <a class="gf-btn w-full !py-3" href="{% url 'training_create' employee.pk %}"><span class="material-symbols-outlined text-base">school</span>Registar primeira formação</a>
   </div>
   {% endif %}
 </div>

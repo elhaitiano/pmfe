@@ -207,7 +207,7 @@ def export_bytes(rows):
         for c in row:
             if isinstance(c.value,str):c.data_type='s'
     for col in s.columns:s.column_dimensions[col[0].column_letter].width=24
-    roster=w.create_sheet('Cadastro oficial');roster.append(['Mecanográfico','Formando','Direção','Categoria','Função','Telefone','Área'])
+    roster=w.create_sheet('Registo oficial');roster.append(['Mecanográfico','Formando','Direção','Categoria','Função','Telefone','Área'])
     for p in service.workers().order_by('name'):roster.append([p.number,p.name,p.direction,p.category,p.function,p.phone,p.area])
     for row in roster:
         for c in row:

@@ -223,7 +223,7 @@ def group_values(data):
 def create_group(course, data):
     values = dict(data)
     dates = sorted(values.get('dates', []))
-    if not dates:raise ValidationError('Indique os dias efectivos da turma.')
+    if not dates:raise ValidationError('Indique os dias efectivos do grupo.')
     if 'total_hours' in values:
         try:
             total=Decimal(str(values['total_hours']))
@@ -705,6 +705,7 @@ def attendance_excel(request,pk):
 
 
 def group_deletion_allowed(group):
+    if hasattr(group,'formation_survey'):return False
     if group.enrollments.filter(direct_assessment__isnull=False).exists() or hasattr(group, 'assessment_scale'):
         return False
     if hasattr(group,'planningdraft') or group.evaluation_cycles.exists():

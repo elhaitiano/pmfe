@@ -3,10 +3,7 @@ import secrets
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-ISOLATED_ROOT = BASE_DIR.parent.parent
-DATA_DIR = Path(os.environ.get('PMFE_ISOLATED_DATA_DIR') or os.environ.get('PMF_DATA_DIR') or BASE_DIR.parent / '.runtime' / 'pmfe-8088').resolve()
-if not DATA_DIR.is_relative_to(ISOLATED_ROOT.resolve()):
-    raise RuntimeError('Isolated candidate database path is outside its workspace.')
+DATA_DIR = Path(os.environ.get('PMF_DATA_DIR') or BASE_DIR.parent / '.runtime' / 'pmfe').resolve()
 from .release_lineage import require_compatible_database
 require_compatible_database(DATA_DIR / 'pmf.sqlite3', BASE_DIR / 'training' / 'migrations')
 DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -19,7 +16,7 @@ except FileExistsError:
     pass
 SECRET_KEY = key_file.read_text(encoding='utf-8')
 DEBUG = False
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '[::1]']
+ALLOWED_HOSTS = [v.strip() for v in os.environ.get('PMF_ALLOWED_HOSTS', '127.0.0.1,localhost,[::1]').split(',') if v.strip()]
 INSTALLED_APPS = ['django.contrib.admin', 'django.contrib.staticfiles', 'django.contrib.auth', 'django.contrib.contenttypes',
                   'django.contrib.sessions', 'django.contrib.messages', 'training']
 MIDDLEWARE = ['django.middleware.security.SecurityMiddleware',
@@ -98,8 +95,8 @@ PMF_VALIDATION_ENABLED = False
 PMF_CERTIFICATE_SOURCE_ROOT = ''
 PMF_DEMO_MODE = False
 
-SESSION_COOKIE_NAME = 'pmfe_clean_sessionid' if DATA_DIR.name == 'base-limpa' else 'pmfe_test_sessionid'
-CSRF_COOKIE_NAME = 'pmfe_clean_csrftoken' if DATA_DIR.name == 'base-limpa' else 'pmfe_test_csrftoken'
+SESSION_COOKIE_NAME = os.environ.get('PMF_SESSION_COOKIE_NAME', 'pmfe_clean_sessionid')
+CSRF_COOKIE_NAME = os.environ.get('PMF_CSRF_COOKIE_NAME', 'pmfe_clean_csrftoken')
 
 # Same-origin internal panels; external framing remains blocked.
 X_FRAME_OPTIONS = 'SAMEORIGIN'

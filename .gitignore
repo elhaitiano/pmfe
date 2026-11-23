@@ -84,9 +84,18 @@ Plataforma/
 **/exports/
 **/reports/
 **/documents/
+!app/templates/documents/
+!app/templates/documents/**
 *.backup*
 *.bak
 *.pdf
 app/catalogue-*.json
 app/PHASE*.json
 app/presentation-*.json
+
+# Required public, blank design resources (never participant documents).
+!app/training/resources/formation-evaluation-v1.pdf
+!app/training/resources/formation-evaluation-dashboard-v2.xlsx
+# Versioned deployment and collaboration documentation.
+!docs/
+!docs/**/*.md

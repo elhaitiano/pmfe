@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static %}
 {% block extra_styles %}<link rel="stylesheet" href="{% static 'pmf/historical-regularization.css' %}">{% endblock %}
-{% block heading %}REVER EXCEÇÃO DOCUMENTAL{% endblock %}
+{% block heading %}Rever exceção documental{% endblock %}
 {% block content %}<section class="historical-ui content p-10 space-y-6">
 <div class="glass rounded-xl p-6"><h2 class="text-xl font-bold">{{ record.employee.name }} — {{ record.employee.number|unlocalize }}</h2><p>{{ course }} · {{ field }}</p>
 {% if certificate_source_sha %}<a class="gf-btn" href="{% url 'historical_review_source_pdf' certificate_source_sha %}?view=1" target="_blank" rel="noopener">Consultar PDF de origem</a>{% endif %}

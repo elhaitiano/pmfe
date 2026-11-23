@@ -1,0 +1,9 @@
+<section class="gf-panel"><div class="gf-body"><div class="fs-inline" role="status" aria-live="polite">
+<span>Participantes <strong>{{ progress.participants }}</strong></span>
+<span>Fichas recebidas <strong>{{ progress.physical_received|default_if_none:'Por confirmar' }}</strong></span>
+<span>Introduzidas <strong>{{ progress.introduced }}</strong></span>
+<span>Confirmadas <strong>{{ progress.confirmed }}</strong></span>
+<span>Por confirmar <strong>{{ progress.pending_confirmation|default_if_none:'—' }}</strong></span>
+<span>Rascunhos <strong>{{ progress.drafts }}</strong></span>
+<span>Por introduzir <strong>{{ progress.unentered|default_if_none:'—' }}</strong></span>
+</div>{% if survey.state == 'open' and perms.training.change_formationsurvey %}<a href="{% url 'formation_survey_received' survey.pk %}">Confirmar fichas recebidas</a>{% endif %}</div></section>

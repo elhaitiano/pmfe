@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static l10n %}
 {% block heading %}
-FICHA INDIVIDUAL DO FORMANDO{% endblock %}
+Ficha individual do formando{% endblock %}
 {% block extra_styles %}
 <link rel="stylesheet" href="{% static 'pmf/ficha-original.css' %}?v=reporting-integers-20261023">
 {% endblock %}
@@ -107,7 +107,7 @@ FICHA INDIVIDUAL DO FORMANDO{% endblock %}
       <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 ficha-charts">
         <div class="glass-panel rounded-2xl p-7">
           <h3 class="font-bold tracking-wide flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary">psychology</span>MAPA DE COMPETÊNCIAS TÉCNICAS
+            <span class="material-symbols-outlined text-primary">psychology</span>Mapa de competências técnicas
           </h3>
           <p class="text-xs text-slate-500 mt-2">
             Notas finais por formação
@@ -137,7 +137,7 @@ FICHA INDIVIDUAL DO FORMANDO{% endblock %}
         </div>
         <section class="glass-panel rounded-2xl p-7 ficha-distribution">
           <h3 class="font-bold tracking-wide flex items-center gap-2 text-lg">
-            <span class="material-symbols-outlined text-primary">pie_chart</span>DISTRIBUIÇÃO DE CARGA HORÁRIA POR ÁREA
+            <span class="material-symbols-outlined text-primary">pie_chart</span>Distribuição de carga horária por área
           </h3>
           {% if stats.unclassified_participations %}<p class="text-sm text-slate-400 mt-3">{{ stats.unclassified_participations }} participações por classificar · {{ stats.unclassified_hours|floatformat:1 }} h incluídas no total, sem atribuição de área.</p>{% endif %}
           {% if has_hours %}
@@ -175,7 +175,7 @@ FICHA INDIVIDUAL DO FORMANDO{% endblock %}
       </section>
       <section class="glass-panel rounded-2xl p-7 md:p-9 ficha-history">
         <h3 class="font-bold tracking-wide flex items-center gap-2 text-lg">
-          <span class="material-symbols-outlined text-primary">history</span>HISTÓRICO RECENTE DE FORMAÇÃO
+          <span class="material-symbols-outlined text-primary">history</span>Histórico recente de formação
         </h3>
         <p class="text-xs text-slate-500 mt-2">
           Últimas cinco participações · <a class="text-primary" href="{% url 'employee_detail' employee.pk %}{% if edit_navigation.origin %}?return_to={{ edit_navigation.origin|urlencode }}{% endif %}">Consultar o histórico completo ({{ history_total }})</a>

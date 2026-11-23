@@ -96,7 +96,7 @@ def apply_plan(folder,source_root):
     previous=ConsolidationRun.objects.filter(key=key).first()
     if previous:return previous.report
     master=roster['source'];master_bytes=Path(master['path']).read_bytes()
-    if hashlib.sha256(master_bytes).hexdigest()!=master['sha256']:raise ValidationError('O cadastro oficial mudou desde a conferência.')
+    if hashlib.sha256(master_bytes).hexdigest()!=master['sha256']:raise ValidationError('O registo oficial mudou desde a conferência.')
     for sha,relative in read('FONTES_VERIFICADAS').items():
         path=folder.parent/'conferencia-integral-20261104/snapshot-mensal-atual.xlsx' if relative=='SNAPSHOT_MENSAL_ATUAL/snapshot-mensal-atual.xlsx' else io_path(source_root/relative)
         if hashlib.sha256(path.read_bytes()).hexdigest()!=sha:raise ValidationError('Uma fonte mudou desde a conferência: '+relative)
@@ -173,5 +173,5 @@ def apply_plan(folder,source_root):
     ConsolidationRun.objects.create(key=key,active=True,master_sha256=master['sha256'],report=report)
     audit.append(AuditEvent(actor=actor,action='HISTORICAL_CONSOLIDATION_APPLIED',detail=json.dumps({'key':key,'changes':dict(changes),'official_total':len(people),'certificates_untouched':True},ensure_ascii=False)))
     AuditEvent.objects.bulk_create(audit)
-    if report['official_source_total']!=report['official_integrated_total']:raise ValidationError('Cadastro não reconciliado com a fonte.')
+    if report['official_source_total']!=report['official_integrated_total']:raise ValidationError('Registo não reconciliado com a fonte.')
     return report

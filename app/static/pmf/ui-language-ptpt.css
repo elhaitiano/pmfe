@@ -1,0 +1,3 @@
+/* Keep authored sentence case and official acronyms; never transform stored values. */
+html body *{text-transform:none!important}
+html.epal-reference .epal-strategic-table thead th{ text-transform:none!important }

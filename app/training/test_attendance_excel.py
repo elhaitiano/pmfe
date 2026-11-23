@@ -25,7 +25,7 @@ class AttendanceExcelTests(TestCase):
         self.client.force_login(self.user)
 
     def people(self, count):
-        return [SimpleNamespace(employee=SimpleNamespace(number=f'00{i:03}',name=f'Técnico fictício {i:02} António Manuel',source_data={'Função':'Chefe de Secção'},function='Chefe de Secção',category='Categoria',direction='Direcção de demonstração',area='',phone='923000000',email=f'tecnico{i}@example.org')) for i in range(count)]
+        return [SimpleNamespace(employee=SimpleNamespace(number=f'00{i:03}',name=f'Técnico fictício {i:02} Formando de Exemplo para Testes',source_data={'Função':'Chefe de Secção'},function='Chefe de Secção',category='Categoria',direction='Direcção de demonstração',area='',phone='923000000',email=f'tecnico{i}@example.org')) for i in range(count)]
 
     def inspect(self, data):
         archive=ZipFile(io.BytesIO(data));sheet=ET.fromstring(archive.read('xl/worksheets/sheet1.xml'))
@@ -78,7 +78,7 @@ class AttendanceExcelTests(TestCase):
         self.assertEqual(response.status_code,200);self.assertIn('.xlsx',response['Content-Disposition'])
         self.assertTrue(b''.join(response.streaming_content).startswith(b'PK'))
         self.group.refresh_from_db();self.assertEqual(before,(self.group.revision,self.group.trainings.count(),Enrollment.objects.count()))
-        self.assertContains(self.client.get(reverse('group_detail',args=[self.group.pk])),'Gerar lista dos formandos em Excel')
+        self.assertContains(self.client.get(reverse('group_detail',args=[self.group.pk])),'Exportar lista dos formandos em Excel')
         self.assertEqual(self.client.get(url,{'date':'2026-10-02'}).status_code,400)
         self.assertEqual(self.client.get(url,{'date':'invalid'}).status_code,400)
         with reservation_transaction():

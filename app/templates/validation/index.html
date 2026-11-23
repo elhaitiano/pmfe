@@ -1,4 +1,4 @@
-{% extends 'base.html' %}{% block heading %}VERIFICAÇÃO DOCUMENTAL{% endblock %}{% block content %}
+{% extends 'base.html' %}{% block heading %}Verificação documental{% endblock %}{% block content %}
 <section class="glass rounded-xl p-6 m-6"><h2 class="text-xl font-bold">Informação por validar</h2><p>Verificação técnica de evidência. Não atribui aprovação administrativa.</p>
 <nav aria-label="Âmbito da revisão"><a class="gf-btn alt" href="?kind=training">Participações por validar</a><a class="gf-btn alt" href="?kind=training&amp;scope=duplicates">Duplicados preservados</a><a class="gf-btn alt" href="?kind=employee">Trabalhadores por validar</a></nav>
 <form method="get"><label>Registos <select name="kind"><option value="training" {% if kind == 'training' %}selected{% endif %}>Participações</option><option value="employee" {% if kind == 'employee' %}selected{% endif %}>Trabalhadores</option></select></label><button class="gf-btn">Consultar</button></form>

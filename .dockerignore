@@ -20,5 +20,7 @@ app/**/preview/
 app/**/private/
 app/**/reports/
 app/**/documents/
+!app/templates/documents/
+!app/templates/documents/**
 app/**/*.backup*
 app/**/*.bak

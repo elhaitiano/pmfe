@@ -1,0 +1,15 @@
+<section class="gf-panel"><div class="gf-body fs-actions">
+{% if survey.state == 'open' %}<strong>Avaliação em curso · Resultados provisórios</strong>
+{% if perms.training.close_formation_survey %}<button type="button" class="gf-btn" id="open-close-dialog">Concluir avaliação do grupo</button><noscript><a class="gf-btn" href="{% url 'formation_survey_decision' survey.pk 'close' %}">Concluir avaliação</a></noscript>{% endif %}
+{% else %}<strong>Avaliação concluída · {{ survey.closed_at|date:'d/m/y | H:i' }}</strong>{% if perms.training.reopen_formation_survey %}<a class="gf-btn alt" href="{% url 'formation_survey_decision' survey.pk 'reopen' %}">Reabrir avaliação</a>{% endif %}{% endif %}
+</div></section>
+{% if survey.state == 'open' and perms.training.close_formation_survey %}
+<dialog id="survey-close-dialog" class="fs-dialog" aria-labelledby="close-heading"><h2 id="close-heading">Concluir avaliação do grupo</h2><p>{{ survey.group.title }} · {{ survey.group.code }}</p>
+<p>Participantes: {{ progress.participants }} · Recebidas: {{ progress.physical_received|default_if_none:'Por confirmar' }} · Confirmadas: {{ progress.confirmed }} · Rascunhos: {{ progress.drafts }}</p>
+{% for warning in progress.warnings %}<p role="status">{{ warning }}</p>{% endfor %}
+<p>Data e hora de conclusão: registadas no momento da confirmação.</p>
+<form method="post" action="{% url 'formation_survey_decision' survey.pk 'close' %}">{% csrf_token %}<input type="hidden" name="token" value="{{ close_token }}"><input type="hidden" name="revision" value="{{ survey.revision }}">
+{% if progress.warnings %}<label><input type="checkbox" name="acknowledge" required> Conferi as diferenças indicadas</label><label class="gf-label">Justificação<textarea class="gf-field" name="reason" maxlength="2000" required rows="3"></textarea></label>{% endif %}
+<label><input type="checkbox" name="confirm" required> Confirmo a conclusão e os resultados</label><div class="fs-actions"><button class="gf-btn">Concluir avaliação</button><button type="button" class="gf-btn alt" id="cancel-close-dialog">Cancelar</button></div></form></dialog>
+<script>document.getElementById('open-close-dialog').onclick=()=>document.getElementById('survey-close-dialog').showModal();document.getElementById('cancel-close-dialog').onclick=()=>document.getElementById('survey-close-dialog').close();</script>
+{% endif %}
