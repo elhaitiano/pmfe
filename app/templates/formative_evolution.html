@@ -1,0 +1,22 @@
+{% load l10n %}
+<section class="journey-evolution" aria-label="Evolução do percurso formativo">
+  <article class="glass-panel journey-panel">
+    <h3>Formações por ano</h3><p class="journey-muted">Participações registadas · seleccione um ano para consultar.</p>
+    {% for item in journey.annual %}<a class="journey-bar-row" href="{{ item.url }}"><span>{{ item.label|unlocalize }}</span><span class="journey-track"><span style="width:{{ item.count_width|unlocalize }}%"></span></span><strong>{{ item.count }}</strong></a>{% empty %}<p class="journey-empty">Sem formações no âmbito seleccionado.</p>{% endfor %}
+  </article>
+  <article class="glass-panel journey-panel">
+    <h3>Horas de formação por ano</h3><p class="journey-muted">Horas de presença verificadas, por ano de início.</p>
+    {% for item in journey.annual %}<a class="journey-bar-row" href="{{ item.url }}"><span>{{ item.label|unlocalize }}</span><span class="journey-track"><span style="width:{{ item.hours_width|unlocalize }}%"></span></span><strong>{% if item.hours is not None %}{{ item.hours|floatformat:'-2' }} h{% else %}—{% endif %}</strong>{% if item.unknown_hours %}<small>{{ item.unknown_hours }} participação(ões) sem horas verificadas</small>{% endif %}</a>{% empty %}<p class="journey-empty">Sem horas registadas.</p>{% endfor %}
+    {% if journey.cross_year %}<p class="journey-muted">Há formações que atravessam anos. As horas são agrupadas pelo início da formação; não representam uma repartição diária pelos anos.</p>{% endif %}
+  </article>
+  <article class="glass-panel journey-panel">
+    <h3>Formações por categoria</h3><p class="journey-muted">Áreas das formações · não são competências de desempenho avaliadas.</p>
+    {% for item in journey.areas %}<a class="journey-bar-row" href="{{ item.url }}"><span>{{ item.label }}</span><span class="journey-track"><span style="width:{{ item.width|unlocalize }}%"></span></span><strong>{{ item.count }}</strong></a>{% empty %}<p class="journey-empty">Sem categorias para apresentar.</p>{% endfor %}
+  </article>
+  <article class="glass-panel journey-panel">
+    <h3>Certificados e estados</h3>
+    <dl class="journey-cert-totals"><div><dt>Obtidos</dt><dd>{% if stats.certificate_obtained_known %}{{ stats.certificates_obtained }}{% else %}—{% endif %}</dd></div><div><dt>Emitidos confirmados</dt><dd>{% if journey.issued_known %}{{ stats.certificates_issued }}{% else %}—{% endif %}</dd></div><div><dt>Entregues confirmados</dt><dd>{% if journey.delivered_known %}{{ stats.certificates_reported }}{% else %}—{% endif %}</dd></div></dl>
+    <p class="journey-muted">Pendências confirmadas · emissão: {{ stats.certification.to_issue }} · entrega: {{ stats.certification.to_deliver }}</p>
+    <details><summary>Consultar informação por confirmar</summary><p class="journey-muted">Obtenção: {{ stats.certification.obtained_unknown }} · Emissão: {{ stats.certification.issue_unknown }} · Entrega de emitidos: {{ stats.certification.delivery_unknown }}.</p><p class="journey-muted">Um estado desconhecido não é uma confirmação negativa. Concluir a formação não confirma emissão ou entrega.</p></details>
+  </article>
+</section>

@@ -373,7 +373,12 @@ def delivery_summary(training):
     state = display_state(training, getattr(training, 'document_state', None))
     from .source_achievement import achievement
     from .analytics import document_value
+    # attach() has already resolved the entire selection, including confirmed
+    # absence of a supplement. Do not repeat the audit query for every row.
+    source_achievement=getattr(training,'source_achievement',None)
+    if source_achievement is None and not getattr(training,'_achievement_attached',False) and fact(training,'evaluation'):
+        source_achievement=achievement(training.original if enabled() else training)
     label = lambda v: 'Sim' if v is True else 'Não' if v is False else 'Por confirmar'
     attendance_known = training.attendance_confirmed and training.attendance is not None
     participation = ('Comprovada' if training.attendance > 0 else 'Ausência confirmada') if attendance_known else 'Participação sem prova suficiente'
-    return {'training': training, 'grade': training.grade, 'grade_status': 'Registada' if training.grade is not None else 'Sem nota registada', 'participation': participation, 'attendance_known': attendance_known, 'issued': label(document_value(training,'issued')), 'learner': label(document_value(training,'learner_delivered')), 'hr': label(document_value(training,'hr_delivered')), 'state': state, 'verified_absences': training.absences if attendance_known else None, 'achievement': getattr(training, 'source_achievement', None) or achievement(training.original if enabled() else training) if fact(training, 'evaluation') else None}
+    return {'training': training, 'grade': training.grade, 'grade_status': 'Registada' if training.grade is not None else 'Sem nota registada', 'participation': participation, 'attendance_known': attendance_known, 'issued': label(document_value(training,'issued')), 'learner': label(document_value(training,'learner_delivered')), 'hr': label(document_value(training,'hr_delivered')), 'state': state, 'verified_absences': training.absences if attendance_known else None, 'achievement': source_achievement if fact(training, 'evaluation') else None}

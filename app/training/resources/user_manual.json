@@ -1148,14 +1148,18 @@
       "steps": [
         "Abra Fichas Individuais e pesquise o funcionário. Confira o mecanográfico antes de abrir a ficha.",
         "Consulte os quatro cartões: formações, horas, assiduidade e certificados.",
-        "A tabela recente mantém oito colunas. Abra a formação para chegar ao registo correspondente no histórico completo.",
+        "A ficha abre em A — Percurso Formativo 360º. A área B — Avaliação 360º de Desempenho mantém o módulo profissional separado, quando o acesso estiver autorizado. A área A funciona mesmo sem avaliações de desempenho.",
+        "Utilize a pesquisa por nome ou código da formação, o ano, a categoria e a ordenação cronológica. Os cartões, os gráficos e o histórico respeitam os filtros; Limpar repõe o percurso completo.",
+        "A tabela completa mantém oito colunas e apresenta dez participações por página. Utilize Anterior e Seguinte para consultar todo o percurso. Abra a formação para chegar ao registo correspondente no histórico original.",
+        "Abra Linha cronológica do percurso e seleccione uma formação para consultar resultados e estados de obtenção, emissão e entrega do certificado. A cronologia acompanha a página e os filtros do histórico.",
+        "Seleccione um ano ou categoria nos gráficos para filtrar a consulta. Os gráficos usam apenas anos existentes. As horas anuais são agrupadas pelo ano de início; quando uma formação atravessa anos, o ecrã identifica essa base temporal, sem inventar uma repartição diária.",
         "Consulte gráficos, avaliações e documentos disponíveis na ficha. Os registos sem dados ficam identificados, sem valores inventados.",
         "Utilize as acções autorizadas de edição, documentos ou impressão quando necessário.",
         "Na ficha para impressão/PDF, confira os dados administrativos e o histórico. As datas são abreviadas; a coluna Formação reserva espaço para o título. As horas frequentadas não devem ser confundidas com horas certificadas.",
         "No rodapé do PDF encontra a data e a hora da impressão, separadas por |, e a paginação. Utilize Imprimir / PDF ou Ficha PDF, conforme a acção disponível.",
-        "Os oito campos do histórico recente são Ano, Formação, Formador(a), Categoria, Período, Horas, Notas e Situação. Consulte o histórico completo para mais registos; não use apenas as últimas cinco participações para deduzir o total da pessoa."
+        "Os oito campos do histórico são Ano, Formação, Formador(a), Categoria, Período, Horas, Notas e Situação. O gráfico Resultados das Formações apresenta até seis notas do âmbito seleccionado; as restantes continuam disponíveis no histórico. Uma nota registada não é automaticamente uma avaliação validada nem comprova desempenho no terreno."
       ],
-      "important": "O cartão Certificados utiliza a obtenção confirmada, separadamente da entrega. A ficha mantém os quatro cartões e o histórico recente com oito colunas.",
+      "important": "O cartão Certificados utiliza a obtenção confirmada, separadamente da emissão e entrega. Desconhecido não significa zero. Não se criam competências ou avaliações a partir das notas das formações. A ficha mantém quatro cartões e oito colunas no histórico.",
       "image": "ficha.png",
       "image_alt": "Ficha individual com quatro cartões e oito colunas do histórico",
       "example_case": {

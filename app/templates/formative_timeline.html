@@ -1,0 +1,17 @@
+{% load l10n %}
+<details class="glass-panel journey-panel" id="percurso-cronologia">
+  <summary>Linha cronológica do percurso</summary><p class="journey-muted">Acompanha a pesquisa, os filtros e a página do histórico.</p>
+  <ol class="journey-timeline">
+    {% for t in journey.page %}<li><details><summary><span class="journey-date">{{ t.start|date:'d/m/y' }} – {{ t.end|date:'d/m/y' }}</span><strong>{{ t.ux_title|default:t.title }}</strong><span class="journey-muted">{{ t.area|default:'Sem categoria' }} · {% if t.journey_hours is not None %}{{ t.journey_hours|floatformat:'-2' }} h verificadas{% else %}Horas por confirmar{% endif %}</span></summary>
+      <div class="journey-participation"><dl>
+        <div><dt>Resultado registado</dt><dd>{{ t.presentation_result|default:'Por confirmar' }}</dd></div>
+        <div><dt>Nota registada</dt><dd>{{ t.ux_grade_label }}{% if t.journey_grade_validated %} · Avaliação validada{% else %} · Sem avaliação validada associada{% endif %}</dd></div>
+        <div><dt>Assiduidade</dt><dd>{% if t.journey_attendance is not None %}{{ t.journey_attendance|floatformat:1 }}%{% else %}Por confirmar{% endif %}{% if t.journey_attendance_differs %}<small class="journey-muted"> · Valor histórico divergente; apresentada a mesma base verificada do cartão.</small>{% endif %}</dd></div>
+        <div><dt>Certificado obtido</dt><dd>{{ t.journey_certificate.obtained|yesno:'Sim,Não,Por confirmar' }}{% if t.journey_certificate.eligible and t.journey_certificate.obtained is None %} · Elegibilidade confirmada{% endif %}</dd></div>
+        <div><dt>Certificado emitido</dt><dd>{{ t.journey_certificate.issued|yesno:'Sim,Não,Por confirmar' }}</dd></div>
+        <div><dt>Certificado entregue</dt><dd>{{ t.journey_certificate.delivered|yesno:'Sim,Não,Por confirmar' }}</dd></div>
+      </dl>{% for label in t.journey_certificate.pending %}<span class="journey-pending">{{ label }}</span>{% endfor %}
+      <a href="{% url 'employee_detail' employee.pk %}#participation-{{ t.pk|unlocalize }}">Consultar participação completa →</a></div>
+    </details></li>{% empty %}<li class="journey-empty">{% if journey.all_count %}Sem formações correspondentes aos filtros.{% else %}Ainda não existem formações registadas para este trabalhador.{% endif %}</li>{% endfor %}
+  </ol>
+</details>

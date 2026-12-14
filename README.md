@@ -40,7 +40,7 @@ O `main` antigo pode ter outra linhagem de migrações. Não reutilizar automati
 ## Trabalhar com o colaborador
 
 ```powershell
-git clone --branch integracao/pmfe-principal-docker-20261123 https://github.com/elhaitiano/pmfe.git
+git clone --depth 1 --single-branch --branch integracao/pmfe-principal-docker-20261123 https://github.com/elhaitiano/pmfe.git
 cd pmfe
 docker compose up --build -d
 ```
@@ -48,6 +48,19 @@ docker compose up --build -d
 Cada instalação tem a sua própria base. GitHub partilha código, não os dados em tempo real. Para trabalharem nos mesmos grupos e resultados, utilizem uma instância central com contas próprias e acesso autorizado.
 
 O desenvolvimento deve ocorrer em `app/` deste repositório. Depois de uma alteração aprovada e testada, actualizar com `docker compose up --build -d`. Evitar editar ficheiros dentro do contentor ou voltar a usar uma cópia antiga do código.
+
+### Actualização publicada em 14/12/2026
+
+- Área A — Percurso Formativo 360º integrada na ficha individual: quatro cartões, oito colunas, pesquisa, filtros, paginação, cronologia e gráficos com dados reais.
+- Área B — Avaliação 360º de Desempenho preservada, com as permissões e critérios existentes; ausência de avaliação não é convertida em zero.
+- Texto branco dos botões azuis «Lista de presença», preservando os botões secundários, o design e os efeitos.
+- Conteúdo do manual e testes actualizados para o percurso formativo.
+
+A clonagem acima obtém apenas o ramo de trabalho e a revisão recente, reduzindo a transferência inicial do histórico. A versão partilhada inclui as fontes, imagens, animações e modelos necessários; os entregáveis de investigação, caches OCR, bases, backups e arquivos Docker permanecem fora do Git. Não remover Chromium/Playwright ou os modelos de exportação: são utilizados pelos PDFs.
+
+O PDF para apreciação da Direcção é entregue separadamente como **versão preliminar 0.1**, com marca de água e rodapé. A emissão definitiva 1.0 exige autorização expressa. Esse ficheiro documental não substitui automaticamente o manual exportado pela aplicação.
+
+Numa cópia já existente, guardar primeiro alterações locais; depois seleccionar o ramo partilhado e actualizar com `git pull --ff-only`. Se houver divergências, conciliá-las antes de reconstruir os contentores. Não executar uma reposição forçada da cópia do colaborador.
 
 ## Validar noutra porta, preservando a instalação principal
 

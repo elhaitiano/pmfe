@@ -72,7 +72,7 @@ html.epal-reference td{background:transparent!important;font-size:12px}
 html.epal-reference tbody tr{background:#fff!important}
 html.epal-reference tbody tr:nth-child(even){background:#f8fbfe!important}
 html.epal-reference tbody tr:hover{background:#eff7fc!important}
-html.epal-reference :is(td a,.coverage-drill,.coverage-reset){color:#005bc0!important}
+html.epal-reference :is(td a:not(.gf-btn),.coverage-drill,.coverage-reset){color:#005bc0!important}
 html.epal-reference :is(.coverage-number,.coverage-count,.plan-pill,.batch-pill,.exec-chip){background:#eaf2fb!important;color:#35509a!important;border:1px solid #d6e4f1!important;border-radius:7px}
 html.epal-reference :is(.coverage-rate-track,.exec-progress,.progress-bar,.progress-track){background:#e6eef7!important;border-radius:999px!important}
 html.epal-reference :is(.coverage-rate-fill,.exec-progress>span,.progress-fill,.progress-bar-epal){background:linear-gradient(90deg,#41e4c0,#2e6eae 60%,#002b5c)!important;border-radius:999px}

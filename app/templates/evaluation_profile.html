@@ -3,9 +3,11 @@
 {% block heading %}Avaliação e competências 360º{% endblock %}
 {% block extra_styles %}
 <link rel="stylesheet" href="{% static 'pmf/evaluation-radar.css' %}?v=360-20261123">
+<link rel="stylesheet" href="{% static 'pmf/formative-journey.css' %}?v=20261123">
 {% endblock %}
 {% block content %}
 <section id="viewAvaliacao" class="content p-10 space-y-6">
+  {% include 'formative_tabs.html' with active='b' %}
   {% include 'evaluation_nav.html' %}
   <section class="eval-hero">
     <p class="text-xs text-secondary">EPAL · Desenvolvimento de competências</p>
@@ -25,7 +27,7 @@
   </div>
   {% if not history %}
   <section class="eval-panel eval-small profile-start" aria-labelledby="profile-start-title">
-    <h3 id="profile-start-title">Começar a avaliação de competências</h3>
+    <h3 id="profile-start-title">Ainda não avaliado</h3>
     <p>Ainda não existe um ciclo disponível para este técnico. A formação registada não contém respostas de avaliação 360º.</p>
     <ol class="profile-steps">
       <li><strong>1. Competências e função</strong><span>Definir o perfil, as metas e os pesos.</span><a href="{% url 'competency_catalog' %}">Configurar perfil</a></li>

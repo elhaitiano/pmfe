@@ -99,3 +99,16 @@ app/presentation-*.json
 # Versioned deployment and collaboration documentation.
 !docs/
 !docs/**/*.md
+
+# Local deliveries, OCR intermediates and image/container archives are not source.
+/entregaveis/
+/code-backups/
+**/ocr/
+**/cache-ocr/
+**/cache-imagens/
+**/source-cache/
+**/document-cache/
+*.tar
+*.tar.gz
+*.7z
+*.rar

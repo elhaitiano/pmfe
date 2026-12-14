@@ -144,8 +144,11 @@ def employee_data(request, pk=None):
     employee = get_object_or_404(Employee, pk=pk)
     validation.require_profile_access(request.user,employee)
     from .ux_presentation import display_rows, certificate_cards, competencies as clean_competencies
-    rows = display_rows(validation.history_queryset(employee.trainings.all()))
+    rows = display_rows(validation.history_queryset(employee.trainings.select_related('evaluation','reaction','document_state','course','group','employee').all()))
     fields = registration_header_fields(validation.display_employee(employee))
+    from .formative_journey import context as journey_context
+    journey=journey_context(request.GET,rows)
+    rows=journey['rows']
     screen_fields = [fields[i] for i in [0, 6, 2, 8, 3, 5, 1]]
     screen_fields += [('Tel.', ' | '.join((fields[i][1] or '—' for i in [7, 9]))), fields[10]]
     competencies = clean_competencies(rows)
@@ -154,7 +157,7 @@ def employee_data(request, pk=None):
     document_form = DocumentForm(employee=employee, prefix=None) if request.user.is_staff else None
     from .document_views import profile_context
     document_context=profile_context(request.user,employee,rows)
-    return render(request, 'employee_data.html', {'employee': validation.display_employee(employee) if employee is not None else None, 'data_fields': screen_fields, 'trainings': rows[:5], 'print_fields': fields, 'print_name': ' '.join(employee.name.split()[::max(1, len(employee.name.split()) - 1)]), 'today': timezone.localdate(), 'stats': statistics(rows), 'distribution': groups, 'history_total': len(rows), 'competencies': competencies, 'ux_certificates':certificate_cards(rows,request.user), 'ux_certificates':certificate_cards(rows,request.user), 'has_hours': any(r.completed_hours is not None and r.completed_hours>0 for r in rows), 'unconfirmed_certificates': sum((row.certified is None for row in rows)), 'document_form': document_form, 'private_documents': employee.documents.filter(active=True).select_related('training') if request.user.is_staff else [],**document_context})
+    return render(request, 'employee_data.html', {'employee': validation.display_employee(employee) if employee is not None else None, 'data_fields': screen_fields, 'trainings': journey['page'], 'print_fields': fields, 'print_name': ' '.join(employee.name.split()[::max(1, len(employee.name.split()) - 1)]), 'today': timezone.localdate(), 'stats': journey['stats'], 'distribution': groups, 'history_total': len(rows), 'competencies': competencies, 'ux_certificates':certificate_cards(rows,request.user), 'ux_certificates':certificate_cards(rows,request.user), 'has_hours': any(r.completed_hours is not None and r.completed_hours>0 for r in rows), 'unconfirmed_certificates': sum((row.certified is None for row in rows)), 'document_form': document_form, 'private_documents': employee.documents.filter(active=True).select_related('training') if request.user.is_staff else [],**document_context,'journey':journey})
 
 @login_required
 def employee_detail(request, pk):

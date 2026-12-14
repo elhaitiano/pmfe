@@ -1,0 +1,9 @@
+{% load l10n %}<form method="get" class="journey-filters" aria-label="Consultar o percurso formativo">
+  <label>Pesquisar formação<input name="formacao" value="{{ journey.query }}" maxlength="160" placeholder="Nome ou código da formação"></label>
+  <label>Ano<select name="ano"><option value="">Todos os anos</option>{% for y in journey.years %}<option value="{{ y|unlocalize }}" {% if y|stringformat:'s' == journey.year %}selected{% endif %}>{{ y|unlocalize }}</option>{% endfor %}</select></label>
+  <label>Categoria<select name="categoria"><option value="">Todas as categorias</option>{% for c in journey.categories %}<option value="{{ c }}" {% if c == journey.category %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+  <label>Ordem<select name="ordem"><option value="recentes" {% if journey.order == 'recentes' %}selected{% endif %}>Mais recentes primeiro</option><option value="antigas" {% if journey.order == 'antigas' %}selected{% endif %}>Mais antigas primeiro</option></select></label>
+  <div><button class="gf-btn">Aplicar</button><a class="gf-btn alt" href="{% url 'employee_data' employee.pk %}">Limpar</a></div>
+</form>
+<p class="journey-scope" role="status">{% if journey.filtered %}{{ journey.count }} de {{ journey.all_count }} participações · os cartões, gráficos e histórico respeitam os filtros.{% else %}Percurso completo · {{ journey.all_count }} participações registadas.{% endif %} As notas registadas não comprovam competências de desempenho.</p>
+{% if journey.duplicates %}<details class="journey-muted"><summary>{{ journey.duplicates|length }} repetição(ões) da mesma participação excluída(s) da contagem</summary><p>Registos originais preservados: {% for item in journey.duplicates %}#{{ item.record|unlocalize }}{% if not forloop.last %}; {% endif %}{% endfor %}. <a href="{% url 'employee_detail' employee.pk %}">Consultar o histórico</a>.</p></details>{% endif %}

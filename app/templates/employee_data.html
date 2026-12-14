@@ -4,6 +4,7 @@
 Ficha individual do formando{% endblock %}
 {% block extra_styles %}
 <link rel="stylesheet" href="{% static 'pmf/ficha-original.css' %}?v=reporting-integers-20261023">
+<link rel="stylesheet" href="{% static 'pmf/formative-journey.css' %}?v=20261123">
 {% endblock %}
 {% block content %}
 <!-- <p class="text-xs text-slate-500 mt-2">Certificados: {{ stats.certificates_issued }} emitidos confirmados · {{ stats.certificate_declarations }} declarações registadas · {{ stats.certificates_reported }} entregues ao participante · {{ stats.certificates_hr }} entregues aos RH. Uma declaração não conta como entrega confirmada.</p> -->
@@ -12,6 +13,7 @@ Ficha individual do formando{% endblock %}
 
 <section id="viewFicha" class="content p-10 space-y-6 ficha-view">
   {% if employee %}
+  {% include 'formative_tabs.html' with active='a' %}
   <div class="institutional-header">
     <div class="institutional-brand">
       <img class="institutional-logo" src="{% static 'pmf/epal-oficial.png' %}" alt="EPAL">
@@ -63,6 +65,7 @@ Ficha individual do formando{% endblock %}
           </div>
         </div>
       </section>
+      {% include 'formative_filters.html' %}
       <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 ficha-kpis">
         <div class="glass-panel rounded-2xl p-6 text-center">
           <span class="material-symbols-outlined text-primary text-3xl">library_books</span>
@@ -107,10 +110,10 @@ Ficha individual do formando{% endblock %}
       <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 ficha-charts">
         <div class="glass-panel rounded-2xl p-7">
           <h3 class="font-bold tracking-wide flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary">psychology</span>Mapa de competências técnicas
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">school</span>Resultados das Formações
           </h3>
           <p class="text-xs text-slate-500 mt-2">
-            Notas finais por formação
+            Até seis notas do âmbito seleccionado · consulte as restantes no histórico.
           </p>
           <div class="mt-6">
             {% for c in competencies %}
@@ -173,12 +176,13 @@ Ficha individual do formando{% endblock %}
           {% endif %}
         </section>
       </section>
-      <section class="glass-panel rounded-2xl p-7 md:p-9 ficha-history">
+      {% include 'formative_evolution.html' %}
+      <section class="glass-panel rounded-2xl p-7 md:p-9 ficha-history" id="historico-percurso">
         <h3 class="font-bold tracking-wide flex items-center gap-2 text-lg">
-          <span class="material-symbols-outlined text-primary">history</span>Histórico recente de formação
+          <span class="material-symbols-outlined text-primary">history</span>Histórico completo de formação
         </h3>
         <p class="text-xs text-slate-500 mt-2">
-          Últimas cinco participações · <a class="text-primary" href="{% url 'employee_detail' employee.pk %}{% if edit_navigation.origin %}?return_to={{ edit_navigation.origin|urlencode }}{% endif %}">Consultar o histórico completo ({{ history_total }})</a>
+          {{ journey.count }} participações no âmbito seleccionado · <a class="text-primary" href="#percurso-cronologia">Ver linha cronológica</a>
         </p>
         <div class="ficha-history-frame">
           <table class="ficha-history-table">
@@ -244,7 +248,7 @@ Ficha individual do formando{% endblock %}
               {% empty %}
               <tr>
                 <td colspan="8" class="py-10 text-center text-slate-500">
-                  Sem histórico registado para este formando.
+                  {% if journey.all_count %}Sem formações correspondentes aos filtros.{% else %}Sem histórico registado para este formando.{% endif %}
                 </td>
               </tr>
               {% endfor %}
@@ -252,8 +256,11 @@ Ficha individual do formando{% endblock %}
           </table>
         </div>
       </section>
-      {% include "employee_files.html" %}
-{% include 'ux_certificates.html' %}{% if ux_admin_visible %}<details class="ux-admin-details"><summary>Gerir documentos e estados</summary>{% include "documents/profile.html" %}</details>{% endif %}
+      {% include 'formative_pagination.html' %}
+      {% include 'formative_timeline.html' %}
+      <details class="glass-panel journey-panel"><summary>Documentos e certificados em arquivo</summary>
+      {% include "employee_files.html" %}{% include 'ux_certificates.html' %}
+      </details>{% if ux_admin_visible %}<details class="ux-admin-details"><summary>Gerir documentos e estados</summary>{% include "documents/profile.html" %}</details>{% endif %}
     </div>
   </div>
   {% for c in competencies %}
@@ -309,7 +316,7 @@ Ficha individual do formando{% endblock %}
   <div class="tt-body">
   </div>
 </div>
-{% include 'completion_certificates.html' %}
+<details class="glass-panel journey-panel"><summary>Critérios de conclusão e elegibilidade — histórico completo{% if operational_summary.pending_criteria %} · {{ operational_summary.pending_criteria }} por confirmar{% endif %}</summary><p class="journey-muted">Conferência do histórico completo, independente dos filtros desta consulta. Elegibilidade e obtenção são estados distintos.</p>{% include 'completion_certificates.html' %}</details>
 {% endblock %}
 {% block extra_scripts %}
 <script src="{% static 'pmf/ficha-original.js' %}" defer></script>

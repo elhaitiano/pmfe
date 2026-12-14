@@ -52,7 +52,7 @@ class DocumentTests(TestCase):
         self.assertContains(response, 'id="arquivos"')
         self.assertContains(response, 'Bilhete de Identidade')
         html = response.content.decode()
-        self.assertLess(html.index('Histórico recente de formação'), html.index('id="arquivos"'))
+        self.assertLess(html.index('Histórico completo de formação'), html.index('id="arquivos"'))
         response = self.upload(kind='identity', return_to='files', file=SimpleUploadedFile('bilhete-privado.pdf', PDF, content_type='application/pdf'))
         self.assertRedirects(response, profile_url + '#arquivos')
         document = PrivateDocument.objects.get()

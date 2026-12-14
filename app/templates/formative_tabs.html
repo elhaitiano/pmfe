@@ -1,0 +1,4 @@
+<nav class="journey-tabs" aria-label="Visão 360º do trabalhador">
+  <a href="{% url 'employee_data' employee.pk %}" {% if active == 'a' %}aria-current="page"{% endif %}><span class="material-symbols-outlined" aria-hidden="true">school</span>A — Percurso Formativo 360º</a>
+  {% if user.is_staff %}<a href="{% url 'evaluation_profile' employee.pk %}" {% if active == 'b' %}aria-current="page"{% endif %}><span class="material-symbols-outlined" aria-hidden="true">radar</span>B — Avaliação 360º de Desempenho</a>{% endif %}
+</nav>
